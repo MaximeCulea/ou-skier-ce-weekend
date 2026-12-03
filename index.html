@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ski ce week-end</title>
+<title>Où skier ce week-end ?</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d4fd8">
@@ -136,7 +136,8 @@ details.fold>summary .rc{color:var(--mut);font-size:14px;text-align:right}
 .opt{font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 12px}
 .prog i{display:block;height:100%;background:var(--ok)}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.set{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.set>.panel{flex:1 1 330px}
 .panel{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line)}
 .panel h3{font-size:22px;margin-bottom:8px}
 label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
@@ -160,8 +161,19 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .msg{padding:12px 14px;border-radius:10px;background:var(--blue2);margin-bottom:12px}
 .msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
 details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
-.credit{font-size:15px;color:var(--ink);margin-top:18px}
+.foot{background:#0d1321;color:#c9d2e3}
+.foot a{color:#fff}
+.credit{font-size:15px;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.credit svg{width:28px;height:28px;border-radius:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);vertical-align:middle;margin-left:4px;position:relative;cursor:help;box-shadow:0 0 0 3px color-mix(in srgb,var(--line) 40%,transparent)}
+.dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.dot:hover::after,.dot:focus::after{content:attr(data-tip);position:absolute;left:-6px;top:calc(100% + 8px);width:max-content;max-width:min(260px,70vw);background:#0d1321;color:#fff;font:500 13px/1.35 Barlow,sans-serif;padding:6px 10px;border-radius:8px;z-index:5;white-space:normal;letter-spacing:0}
+.more{color:var(--blue);font-weight:600;white-space:nowrap}
+.src{width:100%;border-collapse:collapse;font-size:15px}
+.src th,.src td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.src th{font-weight:600;white-space:nowrap}
+.src td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.src td.d{color:var(--mut)}
 @media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr)}.step .btn{grid-row:auto;grid-column:2;justify-self:start}.dt th,.dt td{padding:6px 4px}.dt{font-size:13px}details.fold>summary{grid-template-columns:minmax(0,1fr) 20px}details.fold>summary .rc{grid-column:1;grid-row:2;text-align:left}details.fold>summary::after{grid-column:2}}
 @media(prefers-reduced-motion:no-preference){.row .bar i,.prog i{transition:width .5s ease}}
@@ -171,7 +183,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 <header class="bar" id="bar"><div class="wrap barin">
   <a class="brand" href="#top" aria-label="Où skier ce week-end ? Haut de page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><h1>Où skier ce week-end ?</h1></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <nav class="nav" id="nav" aria-label="Actions"><button class="nbtn" id="rf">Actualiser <small id="age"></small></button><a href="#reglages">Réglages</a><a href="#guide">Guide</a></nav>
+  <nav class="nav" id="nav" aria-label="Actions"><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a></nav>
 </div></header>
 <div class="stale" id="stale" hidden><div class="wrap"><span id="stxt"></span> <button class="btn sm" id="rf2">Actualiser maintenant</button></div></div>
 <section class="band top" id="top">
@@ -249,6 +261,19 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap">
+    <details class="fold" id="donnees">
+      <summary><h2>Données</h2><span class="rc" id="dsum"></span></summary>
+      <div class="fold-in">
+        <div class="inl" style="align-items:center;margin-bottom:10px"><button class="btn pri" id="rf">Actualiser les données</button><span class="hint" id="dage" style="margin:0"></span></div>
+        <div class="scroll"><table class="src"><thead><tr><th>Donnée</th><th>Source</th><th>Mise à jour</th></tr></thead><tbody id="srcs"></tbody></table></div>
+        <h3 style="margin-top:18px;font-size:22px">Comment la note est calculée</h3>
+        <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est estimée sur toute la station (40 % le bas, 60 % le haut) et comparée entre tes stations : celle qui en a le plus prend 100, les autres en proportion, et au-delà de ta « neige suffisante » toutes sont à égalité. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, la route retire des points selon ton arbitrage.</p>
+        <p class="hint">Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé de la station (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
+      </div>
+    </details>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
     <details class="fold" id="guide">
       <summary><h2>Guide de démarrage</h2><span class="rc" id="gsum"></span></summary>
       <div class="fold-in">
@@ -260,10 +285,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   </div></section>
 
   <footer class="band foot"><div class="wrap">
-    <p id="upd"></p>
-    <p>Comment la note est calculée : sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est estimée sur toute la station (40 % le bas, 60 % le haut) et comparée entre tes stations : celle qui en a le plus prend 100, les autres en proportion, et au-delà de ta « neige suffisante » toutes sont à égalité. Ensuite, deux seuils éliminatoires s'appliquent : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, la route retire des points selon ton arbitrage.</p>
-    <p>Météo : <a href="https://open-meteo.com/">Open-Meteo</a>, calculée à l'altitude du bas et du sommet. Adresse : API Adresse (data.gouv.fr) ou OpenStreetMap. Trajets : <a href="https://project-osrm.org/">OSRM</a>, sans trafic ni conditions hivernales. Les hauteurs de neige viennent du modèle météo, pas des relevés officiels des stations. Les altitudes et coordonnées des stations sont approximatives.</p>
-    <p class="credit">Imaginé et conçu par <a href="https://github.com/MaximeCulea">Maxime Culea</a> · <a href="https://github.com/MaximeCulea/ou-skier-ce-weekend">Code source</a> · Saison 2026-2027</p>
+    <p class="credit"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><span>Imaginé et conçu par <a href="https://github.com/MaximeCulea">Maxime Culea</a></span><span>·</span><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend">Code source</a><span>·</span><span>Saison 2026-2027</span></p>
   </div></footer>
 </main>
 
@@ -303,6 +325,11 @@ S.done=S.done||{};S.touched=S.touched||{};S.ui=S.ui||{};
 normW();
 let WX=null,DRV={},VIEW=null,CUST=null,updAt=null;
 const OPEN=new Set(),PAN={};
+let LIVE={},LIVE_AT=null;
+fetch('data/live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render()}}).catch(()=>{});
+function liveDot(f){const l=LIVE[f.id],fresh=l&&l.at&&(Date.now()-new Date(l.at))<6*36e5;
+  const tip=fresh?'Relevé sur le site de la station à '+new Date(l.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' : ouverture des pistes et neige mesurée':(l?'Dernier relevé de la station trop ancien : neige estimée par le modèle':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
+  return '<span class="dot'+(fresh?' on':'')+'" role="img" tabindex="0" title="'+esc(tip)+'" aria-label="'+esc(tip)+'" data-tip="'+esc(tip)+'"></span>'}
 
 function normW(){const t=CRIT.reduce((s,[k])=>s+(+S.w[k]||0),0);
   if(!t){S.w={...DEFW};return}
@@ -457,7 +484,6 @@ function render(){
   if(!VIEW&&best)VIEW=best.day.k;
   ['best','sat','sun'].forEach(j=>{$('v-'+j).setAttribute('aria-pressed',j===VIEW);if(j!=='best'){const d=DAYS.find(x=>x.k===j);$('v-'+j).textContent=d.label+' '+d.D.getDate()+(best&&best.day.k===j?' · conseillé':'')}});
   renderHero(all,best);renderRank(all);renderCards(all,best);renderFavs();renderGuide();renderSum();
-  $('upd').textContent=updAt?'Prévisions récupérées à '+updAt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.':'';
   const n=[];
   if(!S.addr&&S.favs.length)n.push('Ajoute ton point de départ dans Réglages pour tenir compte du temps de route.');
   if(WE.ahead>5)n.push('Le week-end est encore loin : prévision à confirmer d’ici jeudi.');
@@ -572,17 +598,21 @@ function renderCards(all,best){
     const open=OPEN.has(f.id),P=PAN[f.id]||(PAN[f.id]={wx:true,nt:false,info:false});
     const tb=(k,l)=>'<button data-pan="'+k+'" data-f="'+esc(f.id)+'" aria-pressed="'+P[k]+'" aria-expanded="'+P[k]+'">'+l+'</button>';
     return '<details class="sta" data-f="'+esc(f.id)+'"'+(open?' open':'')+'><summary>'+
-      '<h3>'+esc(f.name)+'</h3>'+
+      '<h3>'+esc(f.name)+' '+liveDot(f)+'</h3>'+
       '<span class="scr"><b>'+r0(top.total)+'</b><span>'+esc((bk?top.day.label:'Sam. ou dim.'))+'</span></span>'+
-      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut</span>'+
+      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
       (top.tags.length?'<span class="tags">'+top.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+
       '</summary><div class="sin">'+
-      '<div class="seg sm" style="margin-top:4px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'<button class="lk" data-pan="info" data-f="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− Infos pratiques':'+ Infos pratiques')+'</button></div>'+
+      '<div class="seg sm" style="margin-top:4px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+
       (P.info?links(f):'')+(P.wx?wxTable(f,rs,bk):'')+(P.nt?noteTable(rs,bk):'')+
       '</div></details>'}).join('');
 }
 $('cards').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.sta'))return;d.open?OPEN.add(d.dataset.f):OPEN.delete(d.dataset.f)},true);
-$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-pan]');if(!b)return;const P=PAN[b.dataset.f];P[b.dataset.pan]=!P[b.dataset.pan];render()});
+$('cards').addEventListener('click',e=>{
+  const m=e.target.closest('[data-info]');
+  if(m){e.preventDefault();e.stopPropagation();const P=PAN[m.dataset.info];P.info=!P.info;OPEN.add(m.dataset.info);render();return}
+  const b=e.target.closest('[data-pan]');if(!b)return;const P=PAN[b.dataset.f],k=b.dataset.pan,was=P[k];
+  P.wx=false;P.nt=false;P[k]=!was;render()});
 
 function renderFavs(){
   $('favs').innerHTML=S.favs.map(f=>'<span class="chip">'+esc(f.name)+'<button data-rm="'+esc(f.id)+'" aria-label="Retirer '+esc(f.name)+'">×</button></span>').join('');
@@ -640,7 +670,7 @@ $('geo').addEventListener('click',()=>{
   $('addrinfo').textContent='Localisation en cours…';
   navigator.geolocation.getCurrentPosition(async p=>{const lat=p.coords.latitude,lon=p.coords.longitude;let label=null;
     try{const r=await getJSON('https://api-adresse.data.gouv.fr/reverse/?lon='+lon+'&lat='+lat);if(r.features&&r.features[0])label=r.features[0].properties.label}catch(e){}
-    if(!label){try{const r=await getJSON('https://nominatim.openstreetmap.org/reverse?format=json&accept-language=fr&lat='+lat+'&lon='+lon);if(r.display_name)label=r.display_name.split(',').slice(0,3).join(',')}catch(e){}}
+    if(!label){try{const r=await getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=fr&lat='+lat+'&lon='+lon);const a=r.address||{};const street=[a.house_number,a.road||a.pedestrian||a.square].filter(Boolean).join(' '),city=[a.postcode,a.city||a.town||a.village||a.municipality].filter(Boolean).join(' ');label=[street,city].filter(Boolean).join(', ')||(r.display_name||'').split(',').slice(0,3).join(',')}catch(e){}}
     setAddr({label:label||'Ma position ('+lat.toFixed(3)+', '+lon.toFixed(3)+')',lat,lon})},
   err=>{$('addrinfo').textContent=err.code===1?'Localisation refusée : autorise-la dans ton navigateur, ou tape ton adresse.':'Position introuvable pour le moment, tape ton adresse.'},{enableHighAccuracy:false,timeout:10000})});
 
@@ -672,14 +702,28 @@ renderCtl();
 $('reset').addEventListener('click',()=>{S.w={...DEFW};S.route=DEFR;S.g={...DEFG};save();renderCtl();render()});
 ['best','sat','sun'].forEach(k=>$('v-'+k).addEventListener('click',()=>{VIEW=k;render()}));
 async function fullRefresh(){
-  const b=$('rf');b.disabled=true;$('age').textContent='en cours…';
+  const b=$('rf');b.disabled=true;b.textContent='Actualisation…';
   try{Object.keys(sessionStorage).filter(k=>k.startsWith('skiwe.wx.')).forEach(k=>sessionStorage.removeItem(k))}catch(e){}
   if(S.addr){try{localStorage.removeItem('skiwe.drv.'+S.addr.lat+','+S.addr.lon)}catch(e){}}
-  $('nav').classList.remove('open');$('burger').setAttribute('aria-expanded','false');
-  $('note').innerHTML='';await refresh(true);b.disabled=false;tick();
+  $('note').innerHTML='';await refresh(true);b.disabled=false;b.textContent='Actualiser les données';tick();
 }
 $('rf').addEventListener('click',fullRefresh);$('rf2').addEventListener('click',fullRefresh);
+function fmtT(d){return d?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—'}
+function fmtD2(s){return s?new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'—'}
+function renderSrc(){
+  const nL=Object.keys(LINKS).length,nLive=Object.keys(LIVE).length;
+  const rows=[
+   ['Météo','<a href="https://open-meteo.com/">Open-Meteo</a>, calculée à l\u2019altitude du bas et du sommet de chaque station',updAt?'aujourd\u2019hui '+fmtT(updAt):'—'],
+   ['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
+   ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—'],
+   ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
+   ['Ouverture et neige mesurée','Bulletins des stations (Lumiplan et sites officiels), relevés automatiquement',nLive?(LIVE_AT?'relevé '+fmtT(new Date(LIVE_AT)):'actif'):'pas encore actif']];
+  $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
+}
 function tick(){
+  renderSrc();
+  $('dsum').textContent=updAt?'Météo récupérée à '+fmtT(updAt)+(LINKS_AT?' · liens vérifiés le '+fmtD2(LINKS_AT):''):'';
+  $('dage').textContent=updAt?'Dernière récupération de la météo : '+fmtT(updAt)+'.':'';
   if(!updAt){$('age').textContent='';$('stale').hidden=true;return}
   const m=Math.round((Date.now()-updAt)/6e4);
   $('age').textContent=m<1?'à l’instant':m<60?'il y a '+m+' min':'il y a '+Math.floor(m/60)+' h';
@@ -696,7 +740,7 @@ const onScroll=()=>$('bar').classList.toggle('compact',scrollY>30);addEventListe
 $('guide').open=S.ui.guide!=null?S.ui.guide:!allReq();
 $('reglages').open=!(S.favs.length&&S.addr);
 $('guide').addEventListener('toggle',()=>{S.ui.guide=$('guide').open;save()});
-function onHash(){const h=location.hash.slice(1);if(h==='guide'||h==='reglages'){$(h).open=true;$(h).scrollIntoView({behavior:'smooth',block:'start'})}}
+function onHash(){const h=location.hash.slice(1);if(h==='guide'||h==='reglages'||h==='donnees'){$(h).open=true;$(h).scrollIntoView({behavior:'smooth',block:'start'})}}
 window.addEventListener('hashchange',onHash);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();onHash()}});
 

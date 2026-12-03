@@ -1,0 +1,71 @@
+# Où skier ce week-end ?
+
+Tableau de bord personnel qui dit **où** et **quand** (samedi ou dimanche) aller skier, parmi ses stations favorites.
+
+En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
+
+## Ce que fait l'app
+
+- **Verdict** en haut de page : la meilleure combinaison station + jour, avec un profil de la montagne (températures et rafales en bas et au sommet).
+- **Classement** des stations favorites, ouvert par défaut sur le jour conseillé.
+- **Tuiles station** repliables :
+  - *Détail station* : météo à 9 h, 11 h, 13 h, 15 h et sur la journée, pour le sommet et le bas, samedi et dimanche.
+  - *Détail de la note* : score de chaque critère, seuils, route, note finale.
+  - *+ d'infos pratiques* : site officiel, forfaits, plan des pistes, ouverture, horaires.
+  - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
+- **Réglages** : stations, point de départ (autocomplétion et géolocalisation), 100 points de critères, seuils éliminatoires, arbitrage de la route.
+- **Données** : sources, heure de mise à jour, bouton d'actualisation.
+- **Guide de démarrage** avec étapes cochées automatiquement.
+
+## Calcul de la note
+
+Sur les heures de ski (9 h à 16 h) :
+
+1. **Critères (100 points répartis par l'utilisateur)**
+   - Soleil : 75 % sommet, 25 % bas (nébulosité et durée d'ensoleillement, pénalité pluie).
+   - Vent : rafales, 80 % sommet, 20 % bas ; pénalité dès 10 km/h.
+   - Froid : température max en bas et moyenne au sommet ; idéal sous −3 °C en bas et vers −8 à −18 °C en haut.
+   - Neige : neige estimée de la station (40 % bas, 60 % haut), **comparée entre les stations favorites**, plafonnée à « neige suffisante » (60 cm par défaut).
+2. **Seuils éliminatoires** (multiplicateurs)
+   - Rafales au sommet au-dessus de la limite (60 km/h par défaut) : jusqu'à −70 %.
+   - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
+3. **Route** : la station la plus proche sert de référence ; chaque tranche de 30 min en plus retire N points (10 par défaut).
+
+## Sources de données
+
+| Donnée | Source | Remarque |
+| --- | --- | --- |
+| Météo | [Open-Meteo](https://open-meteo.com/) | Un point par altitude (bas et sommet), paramètre `elevation`. |
+| Hauteur de neige | Open-Meteo (modèle) | Estimation, ne connaît pas la neige de culture. Sera remplacée par les relevés des stations. |
+| Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
+| Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
+| Liens pratiques | `data/stations.json` | Vérifiés à la main sur les sites officiels. |
+| Ouverture et neige mesurée | `data/live.json` (à venir) | Relevé automatique des bulletins Lumiplan et des sites des stations. |
+
+## Structure
+
+```
+index.html           Application complète (HTML, CSS, JS, sans dépendance ni build)
+data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)
+data/live.json       Relevés automatiques des stations (généré, à venir)
+favicon.svg          Logo et favicon
+apple-touch-icon.png Icône écran d'accueil iOS
+CLAUDE.md            Contexte et conventions pour les sessions de développement
+```
+
+Hébergement : GitHub Pages, branche `main`, dossier racine.
+
+## Développer
+
+Aucune installation : ouvrir `index.html` via un petit serveur local (les fichiers `data/*.json` sont chargés en `fetch`, ce qui ne marche pas en `file://`).
+
+```sh
+python3 -m http.server 8000
+# puis http://localhost:8000
+```
+
+Les réglages de l'utilisateur sont stockés dans `localStorage` (clé `skiwe.v1`), la météo en cache 30 min dans `sessionStorage`.
+
+---
+
+Imaginé et conçu par [Maxime Culea](https://github.com/MaximeCulea).
