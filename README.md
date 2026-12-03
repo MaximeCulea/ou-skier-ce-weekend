@@ -36,7 +36,7 @@ Sur les heures de ski (9 h à 16 h) :
 
 | Donnée | Source | Remarque |
 | --- | --- | --- |
-| Météo | [Open-Meteo](https://open-meteo.com/) | Un point par altitude (bas et sommet), paramètre `elevation`. |
+| Météo | [Open-Meteo](https://open-meteo.com/) | Un point par altitude (bas et sommet), paramètre `elevation`. Température ressentie (`apparent_temperature`) affichée, pas notée. |
 | Hauteur de neige | Relevé de la station, sinon Open-Meteo (modèle) | Le modèle ne connaît pas la neige de culture : il ne sert que sans relevé. |
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
