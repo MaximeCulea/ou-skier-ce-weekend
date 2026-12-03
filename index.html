@@ -182,15 +182,16 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .hridge{background:var(--blue);line-height:0;margin-top:-2px}
 .hridge svg{display:block;width:100%;height:clamp(36px,6vw,70px)}
-.strate{padding:0 max(4vw,16px) 14px;border-bottom:1px solid var(--line)}
+.strate{padding:0 max(4vw,16px)}
+.pre{border-top:1px solid var(--line);padding:20px max(4vw,16px)}
 .chl{position:relative;height:30px;overflow:hidden}.chl:empty{height:6px}
 .chl span{position:absolute;top:2px;transform:translateX(-50%);font:600 13px/1.1 Barlow,sans-serif;color:var(--ink);white-space:nowrap;text-align:center}
 .chl small{font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}
-.pf{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
-.pf li{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.pf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 24px}
+.pf li{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--ink)}.pf svg{margin-top:2px}.pf li>span{display:flex;flex-direction:column}
 .pf svg{width:16px;height:16px;color:var(--blue);flex:none}
 .pf small{color:var(--mut);font-size:13px}
-@media(max-width:600px){.pf{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.pf li{align-items:flex-start}.pf svg{margin-top:2px}.pf li>span{display:flex;flex-direction:column}}
+@media(max-width:760px){.pf{grid-template-columns:1fr 1fr;gap:10px 12px}}
 .foot{background:#0d1321;color:#c9d2e3}
 .foot a{color:#fff}
 .foot{position:relative;overflow:hidden}
@@ -235,7 +236,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 </section>
 
 <div class="hridge" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 70" preserveAspectRatio="none"></svg></div>
-<section class="strate" id="strate" aria-label="Ton week-end en bref"><div class="wrap"><div class="chl" id="chl" aria-hidden="true"></div><ul class="pf" id="pf"></ul></div></section>
+<section class="strate" id="strate" aria-hidden="true"><div class="wrap"><div class="chl" id="chl" aria-hidden="true"></div></div></section>
 <main>
   <section class="band" id="sec-rank"><div class="wrap">
     <div id="note"></div>
@@ -322,6 +323,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     </details>
   </div></section>
 
+  <section class="pre" aria-label="Ton week-end en bref"><div class="wrap"><ul class="pf" id="pf"></ul></div></section>
   <footer class="foot">
     <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
@@ -585,7 +587,8 @@ function renderHero(all,best){
     else vs='C’est aussi la plus proche : '+hm(best.drive)+' de route.'}
   const dd=other?(best.total-other.total):0;
   const cmp=other?' ('+r0(best.total)+' contre '+r0(other.total)+')':'';
-  const dayTxt=other?(dd<5?'Samedi ou dimanche, c’est presque pareil ici'+cmp+'.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points'+cmp+'.'):'';
+  const same=other&&r0(best.total)===r0(other.total);
+  const dayTxt=other?(same?'Samedi ou dimanche, c’est identique ici.':dd<5?'Samedi ou dimanche, c’est presque pareil ici'+cmp+'.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points'+cmp+'.'):'';
   h.innerHTML='<p class="vday">'+esc(best.day.label+' '+best.day.D.getDate())+' · note '+r0(best.total)+'/100</p><p class="big vname">'+esc(best.f.name)+'</p>'+
     '<div class="tags">'+best.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</div>'+
     '<p class="vwhy">'+esc(dayTxt)+'</p>'+(other?dayDiff(best,other):'')+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
