@@ -194,16 +194,14 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 .chl small{display:block;font-weight:500;opacity:.8;font-size:12px}
 .foot{background:#0d1321;color:#c9d2e3}
 .foot a{color:#fff}
-.fin{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:28px max(4vw,16px) 40px;overflow:hidden}
-.fb{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.foot{position:relative;overflow:hidden}
+.fin{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:32px max(4vw,16px) 56px}
+.fb{display:flex;gap:14px;align-items:center}
 .fb>svg{width:44px;height:44px;border-radius:12px;flex:none}
 .fl{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;font:700 20px "Barlow Condensed",sans-serif;align-items:center}
 .fl a{text-decoration:none}.fl a:hover{text-decoration:underline}.fl span{opacity:.4;font-weight:400}
 .fs{margin:4px 0 0;font-size:14px}
-.gh{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:0 14px;min-height:44px;text-decoration:none;font-weight:600}
-.gh svg{width:20px;height:20px}
-.fm{position:absolute;bottom:0;width:260px;height:104px;fill:rgba(255,255,255,.045)}.fm.l{left:-20px}.fm.r{right:-20px}
-.fc{background:#080c16;color:#8d98ad;font-size:13px;padding:12px max(4vw,16px);text-align:center}
+.fm{position:absolute;left:0;bottom:0;width:100%;height:88%;fill:rgba(255,255,255,.045)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);vertical-align:middle;margin-left:4px;position:relative;cursor:help;box-shadow:0 0 0 3px color-mix(in srgb,var(--line) 40%,transparent)}
 .dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
 .dot:hover::after,.dot:focus::after{content:attr(data-tip);position:absolute;left:-6px;top:calc(100% + 8px);width:max-content;max-width:min(260px,70vw);background:#0d1321;color:#fff;font:500 13px/1.35 Barlow,sans-serif;padding:6px 10px;border-radius:8px;z-index:5;white-space:normal;letter-spacing:0}
@@ -328,13 +326,11 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   </div></section>
   <div class="chain" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 90" preserveAspectRatio="none"></svg><div class="chl" id="chl"></div></div>
   <footer class="foot">
+    <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fl"><a href="#donnees">Données</a><span>/</span><a href="#reglages">Réglages</a><span>/</span><a href="#guide">Guide</a></p>
-        <p class="fs">Imaginé et conçu par <a href="https://github.com/MaximeCulea">Maxime Culea</a>, en Haute-Savoie.</p></div></div>
-      <a class="gh" href="https://github.com/MaximeCulea/ou-skier-ce-weekend"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Code source</a>
-      <svg class="fm l" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 120V70l40-30 30 22 50-52 60 60 40-24 80 74Z"/></svg><svg class="fm r" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 120l70-56 40 26 60-70 50 46 30-18 50 44v28Z"/></svg>
+        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
     </div>
-    <div class="fc"><div class="wrap">Saison 2026-2027 · météo Open-Meteo, trajets OSRM, bulletins des pistes Lumiplan et Portes du Soleil</div></div>
   </footer>
 </main>
 
