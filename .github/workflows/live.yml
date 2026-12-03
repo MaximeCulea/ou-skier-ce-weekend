@@ -1,9 +1,11 @@
-name: Relevé des stations
+name: Relevé des bulletins des pistes
 
 on:
   schedule:
-    # Toutes les heures de 7 h à 17 h (heure de Paris en hiver = UTC+1)
-    - cron: "5 6-16 * * *"
+    # Heures en UTC (Paris en hiver = UTC+1). Plus le week-end approche, plus c'est fréquent.
+    - cron: "30 7 * * 1-3"          # lundi au mercredi : 8 h 30
+    - cron: "30 7,19 * * 4"         # jeudi : 8 h 30 et 20 h 30
+    - cron: "30 1,7,13,19 * * 5,6,0" # vendredi au dimanche : toutes les 6 h
   workflow_dispatch:
   push:
     branches: [main]

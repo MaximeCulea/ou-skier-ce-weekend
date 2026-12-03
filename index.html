@@ -87,12 +87,12 @@ details.sta>summary{list-style:none;cursor:pointer;display:grid;grid-template-co
 details.sta>summary::-webkit-details-marker{display:none}
 details.sta>summary::after,details.fold>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 4px 0;grid-column:3;grid-row:1/3}
 details.sta[open]>summary::after,details.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
-.sta h3{font-size:26px}
+.sta h3{font-size:26px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sta h3 .tags{margin:0;font-family:Barlow,sans-serif;letter-spacing:0}
 .sta .alt{color:var(--mut);font-size:14px;grid-column:1}
 .sta .scr{grid-row:1/3;grid-column:2;text-align:right;line-height:1}
 .sta .scr b{font:700 36px "Barlow Condensed",sans-serif;color:var(--blue);display:block}
 .sta .scr span{font-size:13px;color:var(--mut);white-space:nowrap}
-.sta .tags{grid-column:1/3}
 .sin{padding:0 16px 16px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:4px}
 .info a,.info div{display:block;background:var(--card);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px}
@@ -267,8 +267,8 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
         <div class="inl" style="align-items:center;margin-bottom:10px"><button class="btn pri" id="rf">Actualiser les données</button><span class="hint" id="dage" style="margin:0"></span></div>
         <div class="scroll"><table class="src"><thead><tr><th>Donnée</th><th>Source</th><th>Mise à jour</th></tr></thead><tbody id="srcs"></tbody></table></div>
         <h3 style="margin-top:18px;font-size:22px">Comment la note est calculée</h3>
-        <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est estimée sur toute la station (40 % le bas, 60 % le haut) et comparée entre tes stations : celle qui en a le plus prend 100, les autres en proportion, et au-delà de ta « neige suffisante » toutes sont à égalité. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, la route retire des points selon ton arbitrage.</p>
-        <p class="hint">Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé de la station (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
+        <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est notée en bas (40 %) et en haut (60 %), mesurée sur le bulletin des pistes quand il existe, sinon estimée par le modèle. Chaque niveau est comparé à la meilleure de tes stations : en haut, au-delà de ta « neige suffisante », toutes sont à égalité ; en bas, dès la moitié de ce seuil. Une station sans neige au village perd donc des points, même avec beaucoup de neige au sommet. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, la route retire des points selon ton arbitrage.</p>
+        <p class="hint">Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé du bulletin des pistes (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
       </div>
     </details>
   </div></section>
@@ -309,7 +309,7 @@ function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
 const KEY='skiwe.v1';
-const DEFW={sun:50,wind:20,cold:20,snow:10},DEFR=10,DEFG={gust:60,snow:15,enough:60};
+const DEFW={sun:50,wind:20,cold:20,snow:10},DEFR=5,DEFG={gust:60,snow:15,enough:60};
 const CRIT=[["sun","Soleil","surtout au sommet"],["wind","Vent","moins il y en a, mieux c'est"],["cold","Froid","neige qui reste bonne"],["snow","Neige","hauteur au-dessus du minimum"]];
 const PRESETS=[["Équilibré",{sun:50,wind:20,cold:20,snow:10}],["Grand soleil",{sun:65,wind:15,cold:15,snow:5}],["Pas de vent",{sun:40,wind:35,cold:15,snow:10}],["Bonne neige",{sun:35,wind:20,cold:20,snow:25}]];
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}};
@@ -321,6 +321,7 @@ S.w=S.w||{...DEFW};
 if(S.route==null)S.route=S.w.route!=null?S.w.route:DEFR;delete S.w.route;
 S.g={...DEFG,...(S.g||{})};
 if(!S.v3){S.g.snow=DEFG.snow;S.v3=1}
+if(!S.v4){if(S.route===10)S.route=DEFR;S.v4=1}
 S.done=S.done||{};S.touched=S.touched||{};S.ui=S.ui||{};
 normW();
 let WX=null,DRV={},VIEW=null,CUST=null,updAt=null;
@@ -329,13 +330,13 @@ let LIVE={},LIVE_AT=null;
 /* live station data: published hourly by .github/workflows/live.yml on the live-data branch */
 const LIVE_URLS=['https://raw.githubusercontent.com/MaximeCulea/ou-skier-ce-weekend/live-data/live.json','data/live.json'];
 (async()=>{for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render();else tick();return}}catch(e){}}})();
-function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.now()-new Date(LIVE_AT),a=Date.now()-new Date(l.at);return g<4*36e5&&a<30*36e5?l:null}
+function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.now()-new Date(LIVE_AT),a=Date.now()-new Date(l.at);return g<26*36e5&&a<30*36e5?l:null}
 const hhmm=s=>new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 function liveLine(l){const p=[];if(l.lifts)p.push(l.lifts.open+'/'+l.lifts.total+' remontées');if(l.slopes)p.push(l.slopes.open+'/'+l.slopes.total+' pistes');
   let s=p.length?'Aujourd\u2019hui : '+p.join(', ')+' ouvertes':'';if(l.hours)s+=(s?' · ':'')+l.hours.from.replace(':','h')+'–'+l.hours.to.replace(':','h');
   if(l.snowBase!=null)s+=(s?' · ':'')+'neige mesurée '+(l.snowBase===l.snowTop?l.snowTop+' cm':l.snowBase+' cm en bas, '+l.snowTop+' cm en haut');return s}
 function liveDot(f){const l=liveFor(f.id),stale=!l&&LIVE[f.id],fresh=!!l;
-  const tip=fresh?'Relevé sur le bulletin de la station (mis à jour à '+hhmm(l.at)+') : ouverture du domaine et neige mesurée':(stale?'Dernier relevé de la station trop ancien : neige estimée par le modèle météo':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
+  const tip=fresh?'Relevé sur le bulletin des pistes (mis à jour le '+new Date(l.at).toLocaleDateString('fr-FR',{weekday:'long'})+' à '+hhmm(l.at)+') : ouverture du domaine et neige mesurée':(stale?'Dernier relevé de la station trop ancien : neige estimée par le modèle météo':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
   return '<span class="dot'+(fresh?' on':'')+'" role="img" tabindex="0" title="'+esc(tip)+'" aria-label="'+esc(tip)+'" data-tip="'+esc(tip)+'"></span>'}
 
 function normW(){const t=CRIT.reduce((s,[k])=>s+(+S.w[k]||0),0);
@@ -407,8 +408,10 @@ function score(f,day){
   const sSun=.75*sky(t)+.25*sky(b);
   const g=.8*t.gust+.2*b.gust,sWind=clamp(100-(g-10)*1.6);
   const cb=clamp(100-(b.tMax+3)*9),tt=t.tSki,ct=tt>-8?clamp(100-(tt+8)*8):tt<-18?clamp(100-(-18-tt)*6):100,sCold=.4*cb+.6*ct;
-  const L=liveFor(f.id),measured=!!(L&&L.snowBase!=null&&L.snowTop!=null);
-  const snow=measured?(.4*L.snowBase+.6*L.snowTop)/100:.4*b.snow+.6*t.snow;
+  const L=liveFor(f.id),measured=!!(L&&L.snow&&L.snow.length);
+  let snB=b.snow*100,snT=t.snow*100;
+  if(measured){const pts=[...L.snow].sort((x,y)=>x.alt-y.alt),low=pts.length>1?pts.slice(0,-1):pts;snT=pts[pts.length-1].cm;snB=low.reduce((s,p)=>s+p.cm,0)/low.length}
+  const snow=(.4*snB+.6*snT)/100;
   const windF=t.gust<=S.g.gust?1:Math.max(.3,1-(t.gust-S.g.gust)/40);
   const tags=[];
   if(b.cloud>=70&&t.cloud<=35)tags.push(['good','Mer de nuages, soleil au-dessus']);
@@ -421,14 +424,16 @@ function score(f,day){
   if(b.tMax>6)tags.push(['warn','Doux, neige lourde en bas']);
   else if(t.tSki<=-6&&g<40)tags.push(['','Bien froid au sommet']);
   if(t.fresh>=5)tags.push(['','Neige fraîche '+Math.round(t.fresh)+' cm']);
-  return {f,day,b,t,snow,measured,sSun,sWind,sCold,windF,tags}
+  return {f,day,b,t,snow,snB,snT,measured,sSun,sWind,sCold,windF,tags}
 }
 /* snow: compared between stations, capped at "enough", gate only when really short */
 function snowPass(list){
   const en=S.g.enough/100,mn=S.g.snow/100,W=S.w;
-  DAYS.forEach(d=>{const L=list.filter(r=>r.day.k===d.k),top=Math.max(0,...L.map(r=>Math.min(r.snow,en)));
+  const enC=S.g.enough,enB=enC/2;
+  DAYS.forEach(d=>{const L=list.filter(r=>r.day.k===d.k),bB=Math.max(0,...L.map(r=>Math.min(r.snB,enB))),bT=Math.max(0,...L.map(r=>Math.min(r.snT,enC)));
     L.forEach(r=>{
-      r.sSnow=top>0?Math.min(r.snow,en)/top*100:100;
+      // bas plafonné à la moitié de « neige suffisante », haut au plafond ; chacun comparé à la meilleure de tes stations
+      r.sSnow=.4*(bB>0?Math.min(r.snB,enB)/bB*100:100)+.6*(bT>0?Math.min(r.snT,enC)/bT*100:100);
       r.snowF=r.snow>=mn?1:.5+.5*(mn>0?r.snow/mn:1);
       r.base=(W.sun*r.sSun+W.wind*r.sWind+W.cold*r.sCold+W.snow*r.sSnow)/100;
       r.met=r.base*r.windF*r.snowF;
@@ -548,7 +553,7 @@ function renderRank(all){
   if(!rows.length){$('rank').innerHTML='<p class="hint">Ton classement apparaîtra ici dès ta première station ajoutée.</p>';return}
   $('rank').innerHTML=rows.map((r,i)=>'<div class="row"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(r.f.name)+(VIEW==='best'?' <span class="tag">'+esc(r.day.label)+'</span>':'')+'</span><span class="sc">'+r0(r.total)+'</span>'+
     '<span class="bar"><i style="width:'+clamp(r.total)+'%"></i></span>'+
-    '<span class="meta">Soleil '+dec(r.t.sunH)+' h au sommet · rafales '+r0(r.t.gust)+' km/h · '+deg(r.t.tSki)+' en haut · neige '+(r.measured?'':'~')+r0(r.snow*100)+' cm'+(r.measured?' mesurée':'')+(r.drive!=null?' · '+hm(r.drive)+' de route':'')+'</span>'+
+    '<span class="meta">Soleil '+dec(r.t.sunH)+' h au sommet · rafales '+r0(r.t.gust)+' km/h · '+deg(r.t.tSki)+' en haut · neige '+(r.measured?'':'~')+r0(r.snB)+' / '+r0(r.snT)+' cm'+(r.measured?' mesurée':'')+(r.drive!=null?' · '+hm(r.drive)+' de route'+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':''):'')+'</span>'+
     (r.tags.length?'<span class="meta tags">'+r.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</div>').join('');
 }
 
@@ -587,7 +592,7 @@ function noteTable(rs,bk){
   const row=(l,fn,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><th>'+l+'</th>'+rs.map(r=>'<td'+hi(r)+'>'+fn(r)+'</td>').join('')+'</tr>';
   return '<div class="scroll"><table class="dt"><thead><tr><th></th>'+rs.map(r=>'<th'+hi(r)+'>'+esc(r.day.sh+' '+r.day.D.getDate())+(r.day.k===bk?'<span class="best">conseillé</span>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     '<tr class="grp"><th colspan="'+(rs.length+1)+'">Critères (score sur 100 × tes points)</th></tr>'+
-    row('Soleil · '+S.w.sun+' pts',r=>r0(r.sSun))+row('Vent · '+S.w.wind+' pts',r=>r0(r.sWind))+row('Froid · '+S.w.cold+' pts',r=>r0(r.sCold))+row('Neige · '+S.w.snow+' pts',r=>r0(r.sSnow))+row('<small>neige '+(rs[0].measured?'mesurée':'estimée')+' (40 % bas, 60 % haut)</small>',r=>r0(r.snow*100)+' cm')+
+    row('Soleil · '+S.w.sun+' pts',r=>r0(r.sSun))+row('Vent · '+S.w.wind+' pts',r=>r0(r.sWind))+row('Froid · '+S.w.cold+' pts',r=>r0(r.sCold))+row('Neige · '+S.w.snow+' pts',r=>r0(r.sSnow))+row('<small>neige '+(rs[0].measured?'mesurée':'estimée')+' bas / haut</small>',r=>r0(r.snB)+' / '+r0(r.snT)+' cm')+
     row('Note météo',r=>r0(r.base),'sub')+
     '<tr class="grp"><th colspan="'+(rs.length+1)+'">Seuils et route</th></tr>'+
     row('Rafales > '+S.g.gust+' km/h',r=>r.windF<1?'<span class="wv">'+pct(r.windF)+'</span>':'—')+
@@ -606,13 +611,12 @@ function renderCards(all,best){
     const open=OPEN.has(f.id),P=PAN[f.id]||(PAN[f.id]={wx:true,nt:false,info:false});
     const tb=(k,l)=>'<button data-pan="'+k+'" data-f="'+esc(f.id)+'" aria-pressed="'+P[k]+'" aria-expanded="'+P[k]+'">'+l+'</button>';
     return '<details class="sta" data-f="'+esc(f.id)+'"'+(open?' open':'')+'><summary>'+
-      '<h3>'+esc(f.name)+' '+liveDot(f)+'</h3>'+
+      '<h3>'+esc(f.name)+' '+liveDot(f)+(top.tags.length?'<span class="tags">'+top.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
       '<span class="scr"><b>'+r0(top.total)+'</b><span>'+esc((bk?top.day.label:'Sam. ou dim.'))+'</span></span>'+
       '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut'+(liveFor(f.id)?'<br>'+esc(liveLine(liveFor(f.id))):'')+' · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
-      (top.tags.length?'<span class="tags">'+top.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+
       '</summary><div class="sin">'+
-      '<div class="seg sm" style="margin-top:4px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+
-      (P.info?links(f):'')+(P.wx?wxTable(f,rs,bk):'')+(P.nt?noteTable(rs,bk):'')+
+      (P.info?links(f):'')+
+      '<div class="seg sm" style="margin-top:12px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+(P.wx?wxTable(f,rs,bk):'')+(P.nt?noteTable(rs,bk):'')+
       '</div></details>'}).join('');
 }
 $('cards').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.sta'))return;d.open?OPEN.add(d.dataset.f):OPEN.delete(d.dataset.f)},true);
@@ -725,7 +729,7 @@ function renderSrc(){
    ['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
    ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—'],
    ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
-   ['Ouverture et neige mesurée','Bulletins des stations (Lumiplan, Portes du Soleil), relevés toutes les heures de 7 h à 17 h ('+nLive+' stations)',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>4*36e5?' (ancien)':''):'pas encore de relevé']];
+   ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, toutes les 12 h le jeudi, toutes les 6 h du vendredi au dimanche ('+nLive+' stations) · <a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/actions/workflows/live.yml">lancer un relevé</a>',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
 }
 function tick(){

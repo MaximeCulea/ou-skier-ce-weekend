@@ -25,11 +25,11 @@ Sur les heures de ski (9 h à 16 h) :
    - Soleil : 75 % sommet, 25 % bas (nébulosité et durée d'ensoleillement, pénalité pluie).
    - Vent : rafales, 80 % sommet, 20 % bas ; pénalité dès 10 km/h.
    - Froid : température max en bas et moyenne au sommet ; idéal sous −3 °C en bas et vers −8 à −18 °C en haut.
-   - Neige : neige estimée de la station (40 % bas, 60 % haut), **comparée entre les stations favorites**, plafonnée à « neige suffisante » (60 cm par défaut).
+   - Neige : bas (40 %) et haut (60 %) notés séparément, mesurés sur le bulletin des pistes sinon estimés ; chaque niveau **comparé à la meilleure des stations favorites**, plafonné à « neige suffisante » en haut (60 cm par défaut) et à la moitié en bas. « Bas » = moyenne des points de mesure hors sommet.
 2. **Seuils éliminatoires** (multiplicateurs)
    - Rafales au sommet au-dessus de la limite (60 km/h par défaut) : jusqu'à −70 %.
    - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
-3. **Route** : la station la plus proche sert de référence ; chaque tranche de 30 min en plus retire N points (10 par défaut).
+3. **Route** : la station la plus proche sert de référence ; chaque tranche de 30 min en plus retire N points (5 par défaut).
 
 ## Sources de données
 
@@ -40,7 +40,7 @@ Sur les heures de ski (9 h à 16 h) :
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
 | Liens pratiques | `data/stations.json` | Vérifiés à la main sur les sites officiels. |
-| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé toutes les heures (7 h – 17 h) par `.github/workflows/live.yml` : bulletins Lumiplan et page d'ouverture des Portes du Soleil. Voyant vert dans la tuile. |
+| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : chaque matin du lundi au mercredi, toutes les 12 h le jeudi, toutes les 6 h du vendredi au dimanche. Lançable à la main (onglet Actions, « Run workflow »). Voyant vert dans la tuile. |
 
 ## Structure
 
@@ -49,7 +49,7 @@ index.html           Application complète (HTML, CSS, JS, sans dépendance ni b
 data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)
 scripts/scrape_live.py       Extracteur (Python, bibliothèque standard)
 scripts/test_scrape_live.py  Tests de l'extracteur
-.github/workflows/live.yml   Relevé horaire, publié sur la branche live-data
+.github/workflows/live.yml   Relevé planifié (et manuel), publié sur la branche live-data
 favicon.svg          Logo et favicon
 apple-touch-icon.png Icône écran d'accueil iOS
 CLAUDE.md            Contexte et conventions pour les sessions de développement
@@ -57,7 +57,7 @@ CLAUDE.md            Contexte et conventions pour les sessions de développement
 
 Hébergement : GitHub Pages, branche `main`, dossier racine.
 
-## Relevé des stations
+## Relevé des bulletins des pistes
 
 La source de chaque station est dans `data/stations.json`, clé `live` :
 
