@@ -25,11 +25,12 @@ Sur les heures de ski (9 h à 16 h) :
    - Soleil : 75 % sommet, 25 % bas (nébulosité et durée d'ensoleillement, pénalité pluie).
    - Vent : rafales, 80 % sommet, 20 % bas ; pénalité dès 10 km/h.
    - Froid : température max en bas et moyenne au sommet ; idéal sous −3 °C en bas et vers −8 à −18 °C en haut.
-   - Neige : bas (40 %) et haut (60 %) notés séparément, mesurés sur le bulletin des pistes sinon estimés ; chaque niveau **comparé à la meilleure des stations favorites**, plafonné à « neige suffisante » en haut (60 cm par défaut) et à la moitié en bas. « Bas » = moyenne des points de mesure hors sommet.
+   - Neige : bas (40 %) et haut (60 %) notés séparément, mesurés sur le bulletin des pistes sinon estimés ; chaque niveau **comparé à la meilleure des stations favorites**, plafonné à « neige suffisante » en haut (60 cm par défaut) et à la moitié en bas. « Bas » = point de mesure le plus bas du bulletin (avec un seul point, le bas vient du modèle).
+   - Répartition par défaut : soleil 40, vent 20, froid 20, neige 20.
 2. **Seuils éliminatoires** (multiplicateurs)
    - Rafales au sommet au-dessus de la limite (60 km/h par défaut) : jusqu'à −70 %.
    - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
-3. **Route** : la station la plus proche sert de référence ; chaque tranche de 30 min en plus retire N points (5 par défaut).
+3. **Route** : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
 
 ## Sources de données
 
