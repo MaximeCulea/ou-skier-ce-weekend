@@ -7,11 +7,10 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
 ## Ce que fait l'app
 
 - **Verdict** en haut de page : la meilleure combinaison station + jour, avec un profil de la montagne (températures et rafales en bas et au sommet).
-- **Classement** des stations favorites, ouvert par défaut sur le jour conseillé.
-- **Tuiles station** repliables :
+- **Classement** des stations favorites, ouvert par défaut sur le jour conseillé. Chaque ligne est la tuile de la station, qui se déplie sur place :
   - *Détail station* : météo à 9 h, 11 h, 13 h, 15 h et sur la journée, pour le sommet et le bas, samedi et dimanche. Limite pluie/neige estimée (isotherme 0 °C − 300 m).
   - *Détail de la note* : score de chaque critère, seuils, route, note finale.
-  - *+ d'infos pratiques* : site officiel, forfaits, plan des pistes, ouverture, horaires.
+  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires.
   - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
 - **Réglages** : stations, point de départ (autocomplétion et géolocalisation), 100 points de critères, seuils éliminatoires, arbitrage de la route.
 - **Données** : sources, heure de mise à jour, bouton d'actualisation.
