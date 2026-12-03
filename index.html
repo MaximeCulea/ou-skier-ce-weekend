@@ -93,6 +93,11 @@ a{color:var(--blue)}
 .pk label{display:inline;margin:0 8px 0 0;font-weight:400}
 .pk select{font:16px Barlow,sans-serif;min-height:40px;max-width:100%;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
 .pkp{margin-bottom:8px}
+.fvs{display:grid;gap:8px;margin-top:10px}
+.fv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.fvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fv label{margin:6px 0 4px;font-size:14px}
+.fv select{width:100%;font:16px Barlow,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sin{padding:4px 14px 14px}
 @media(max-width:600px){.sta .hd{grid-template-columns:1.4em minmax(0,1fr) auto 12px;gap:6px 8px;padding:12px}.sta h3{font-size:21px}.sta .n{font-size:22px}}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:4px}
@@ -218,11 +223,18 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
       <div class="fold-in">
         <div class="set">
           <div class="panel">
-            <h3>Mes stations</h3>
+            <h3>Point de départ</h3>
+            <label for="addr">Ton adresse</label>
+            <input type="text" id="addr" placeholder="Commence à taper : 12 rue Royale, Annecy" autocomplete="off">
+            <div class="sugg" id="asugg"></div>
+            <div class="inl" style="margin-top:8px"><button class="btn" id="geo">Me localiser</button></div>
+            <p class="hint" id="addrinfo">Sans adresse, la route n'entre pas dans le classement.</p>
+            <h3 style="margin-top:22px">Mes stations et mes parkings</h3>
+            <p class="hint" style="margin:0 0 6px">Pour chaque station, choisis où tu te gares : le temps de route est calculé jusque-là.</p>
             <label for="q">Ajouter une station</label>
             <input type="text" id="q" placeholder="Ex. Flaine, Megève, Verbier…" autocomplete="off">
             <div class="sugg" id="sugg"></div>
-            <div class="chips" id="favs"></div>
+            <div class="fvs" id="favs"></div>
             <details class="sub" id="custom" style="margin-top:10px">
               <summary>Station absente de la liste ?</summary>
               <div class="inl"><input type="text" id="cq" placeholder="Nom du village"><button class="btn" id="cgo">Chercher</button></div>
@@ -233,12 +245,6 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
               </div>
               <button class="btn pri" id="cadd" style="margin-top:10px" disabled>Ajouter cette station</button>
             </details>
-            <h3 style="margin-top:18px">Point de départ</h3>
-            <label for="addr">Ton adresse</label>
-            <input type="text" id="addr" placeholder="Commence à taper : 12 rue Royale, Annecy" autocomplete="off">
-            <div class="sugg" id="asugg"></div>
-            <div class="inl" style="margin-top:8px"><button class="btn" id="geo">Me localiser</button></div>
-            <p class="hint" id="addrinfo">Sans adresse, la route n'entre pas dans le classement.</p>
           </div>
           <div class="panel">
             <h3>Ce qui compte : 100 points</h3>
@@ -375,7 +381,10 @@ async function fetchWx(force){
 }
 
 /* destination = chosen parking (data/stations.json) or the station point */
-function parkingOf(f){const ps=(LINKS[f.id]||{}).parkings;if(!ps||!ps.length)return null;const id=(S.park||{})[f.id];return ps.find(p=>p.id===id)||ps[0]}
+function parkingOf(f){const ps=(LINKS[f.id]||{}).parkings||[],id=(S.park||{})[f.id];
+  if(id==='center')return null;
+  if(id==='custom'){const c=(S.parkC||{})[f.id];if(c)return {id:'c'+c.lat.toFixed(4)+','+c.lon.toFixed(4),name:c.name,lat:c.lat,lon:c.lon,custom:true,note:'Lieu choisi par toi'}}
+  return ps.find(p=>p.id===id)||ps[0]||null}
 function destOf(f){const P=parkingOf(f);return P?{lat:P.lat,lon:P.lon,key:f.id+'@'+P.id}:{lat:f.lat,lon:f.lon,key:f.id}}
 async function fetchDrives(){
   DRV={};if(!S.addr||!S.favs.length)return;
@@ -463,6 +472,7 @@ const STEPS=[
  {id:'s2',t:'Ajoute les autres stations à comparer',d:'Même opération pour chaque station : le classement compare tous tes favoris.',auto:()=>S.favs.length>=2,go:'q'},
  {id:'s3',t:'Station absente ? Ajoute-la à la main',d:'Ouvre « Station absente de la liste ? », cherche le village, choisis-le, puis indique l’altitude du bas et du sommet.',opt:true,go:'cq'},
  {id:'s4',t:'Indique ton point de départ',d:'Commence à taper ton adresse et choisis-la dans la liste, ou touche « Me localiser ».',auto:()=>!!S.addr,go:'addr'},
+ {id:'s4b',t:'Choisis ton parking pour chaque station',d:'Dans « Mes stations et mes parkings » : un parking connu, le centre de la station ou n’importe quel lieu. Le temps de route va jusque-là.',opt:true,auto:()=>!!(S.park&&Object.keys(S.park).length),go:'favs'},
  {id:'s5',t:'Répartis tes 100 points',d:'Choisis un profil (Équilibré, Grand soleil…) ou ajuste avec + et − : les autres critères s’adaptent, le total reste à 100.',auto:()=>!!S.touched.w,go:'presets'},
  {id:'s6',t:'Fixe tes seuils éliminatoires',d:'Rafales maximum au sommet et neige minimum en bas : au-delà, la station plonge au classement.',auto:()=>!!S.touched.g,go:'gctl'},
  {id:'s7',t:'Règle l’arbitrage de la route',d:'Combien de points de météo en plus il faut pour que 30 min de route en plus vaillent le coup.',auto:()=>!!S.touched.route,go:'rctl'}];
@@ -489,7 +499,7 @@ $('steps').addEventListener('click',e=>{
 function goTo(id){
   $('reglages').open=true;if(id==='cq')$('custom').open=true;
   const el=$(id);el.scrollIntoView({behavior:'smooth',block:'center'});
-  const f=el.matches('input,button')?el:el.querySelector('input,button');if(f)setTimeout(()=>f.focus({preventScroll:true}),350)}
+  const f=el.matches('input,button,select')?el:el.querySelector('input,button,select');if(f)setTimeout(()=>f.focus({preventScroll:true}),350)}
 
 /* ---------- rendering ---------- */
 function render(){
@@ -555,13 +565,11 @@ function passOf(f){return (LINKS[f.id]||{}).pass||null}
 function parkBlock(f){
   const v=LINKS[f.id]||{},ps=v.parkings||[],P=parkingOf(f),pa=v.pass;let h='<div class="pk">';
   if(pa)h+='<div class="pkp"><b>Forfait adulte 1 jour</b> '+esc(euro(pa.day))+' · '+esc(pa.area)+' · saison '+esc(pa.season)+' · <a href="'+esc(pa.src)+'" target="_blank" rel="noopener">source ↗</a></div>';
-  if(ps.length){
-    h+='<label for="pk-'+esc(f.id)+'"><b>Mon parking</b></label><select id="pk-'+esc(f.id)+'" data-park="'+esc(f.id)+'">'+ps.map(p=>'<option value="'+esc(p.id)+'"'+(P&&P.id===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select>'+
-      '<p class="hint" style="margin:4px 0 0">'+esc([P.price,P.note].filter(Boolean).join(' · '))+
+  if(P)h+='<div><b>Mon parking</b> '+esc(P.name)+'<p class="hint" style="margin:4px 0 0">'+esc([P.price,P.note].filter(Boolean).join(' · '))+
       (P.booking?' · <a href="'+esc(P.booking)+'" target="_blank" rel="noopener">Réserver ↗</a>':'')+
       (v.parkingsInfo?' · <a href="'+esc(v.parkingsInfo)+'" target="_blank" rel="noopener">Tous les parkings ↗</a>':'')+
-      ' · le temps de route est calculé jusqu\u2019à ce parking.</p>'}
-  else h+='<p class="hint" style="margin:0">Parkings pas encore référencés pour cette station : le temps de route va jusqu\u2019au centre de la station.</p>';
+      ' · <a href="#" data-goto="pk-'+esc(f.id)+'">changer</a></p></div>';
+  else h+='<p class="hint" style="margin:0">Temps de route calculé jusqu\u2019au centre de la station · <a href="#" data-goto="pk-'+esc(f.id)+'">choisir un parking</a></p>';
   return h+'</div>'}
 function links(f){
   const v=LINKS[f.id]||{},site=v.site||f.site||OFFICIAL[f.id];
@@ -635,18 +643,46 @@ function renderList(all,best){
 }
 function toggleSta(id){if(OPEN.has(id))OPEN.delete(id);else{OPEN.add(id);const P=PAN[id];if(P&&!P.wx&&!P.nt)P.wx=true}render()}
 $('rank').addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]');if(g){e.preventDefault();goTo(g.dataset.goto);return}
   const m=e.target.closest('[data-info]');
   if(m){e.preventDefault();e.stopPropagation();const P=PAN[m.dataset.info];P.info=!P.info;render();return}
   const b=e.target.closest('[data-pan]');
   if(b){const P=PAN[b.dataset.f],k=b.dataset.pan,was=P[k];P.wx=false;P.nt=false;P[k]=!was;render();return}
   if(e.target.closest('a,button'))return;
   const h=e.target.closest('[data-toggle]');if(h)toggleSta(h.dataset.toggle)});
-$('rank').addEventListener('change',async e=>{const s=e.target.closest('[data-park]');if(!s)return;S.park=S.park||{};S.park[s.dataset.park]=s.value;save();try{await fetchDrives()}catch(e){}render()});
 $('rank').addEventListener('keydown',e=>{const h=e.target.closest('[data-toggle]');if(h&&e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleSta(h.dataset.toggle);setTimeout(()=>{const n=document.querySelector('[data-toggle="'+CSS.escape(h.dataset.toggle)+'"]');if(n)n.focus()},0)}});
 
-function renderFavs(){
-  $('favs').innerHTML=S.favs.map(f=>'<span class="chip">'+esc(f.name)+'<button data-rm="'+esc(f.id)+'" aria-label="Retirer '+esc(f.name)+'">×</button></span>').join('');
+const PEDIT=new Set();
+function renderFavs(force){
+  if(!force&&$('favs').contains(document.activeElement)&&document.activeElement.matches('input'))return;
+  $('favs').innerHTML=S.favs.map(f=>{const id=esc(f.id),ps=(LINKS[f.id]||{}).parkings||[],cur=(S.park||{})[f.id],P=parkingOf(f),c=(S.parkC||{})[f.id];
+    const sel=cur==='center'?'center':cur==='custom'&&c?'custom':(P&&!P.custom?P.id:'center');
+    const opts=ps.map(p=>'<option value="'+esc(p.id)+'"'+(sel===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+
+      '<option value="center"'+(sel==='center'?' selected':'')+'>Centre de la station</option>'+
+      (c?'<option value="custom"'+(sel==='custom'?' selected':'')+'>'+esc(c.name)+'</option>':'')+'<option value="search">Autre lieu…</option>';
+    const edit=PEDIT.has(f.id);
+    return '<div class="fv"><div class="fvh"><b>'+esc(f.name)+'</b><button class="btn sm" data-rm="'+id+'" aria-label="Retirer '+esc(f.name)+'">Retirer</button></div>'+
+      '<label for="pk-'+id+'">Parking</label><select id="pk-'+id+'" data-park="'+id+'">'+opts+'</select>'+
+      (edit?'<input type="text" data-pq="'+id+'" placeholder="Chercher un parking ou un lieu…" autocomplete="off" style="margin-top:6px"><div class="sugg" data-ps="'+id+'"></div>':'')+
+      (P&&!edit?'<p class="hint" style="margin:4px 0 0">'+esc([P.price,P.note].filter(Boolean).join(' · '))+(P.booking?' · <a href="'+esc(P.booking)+'" target="_blank" rel="noopener">Réserver ↗</a>':'')+'</p>':'')+
+      '</div>'}).join('');
 }
+async function placeSearch(v){let res=[];
+  try{const r=await getJSON('https://api-adresse.data.gouv.fr/search/?autocomplete=1&limit=5&q='+encodeURIComponent(v));
+    res=(r.features||[]).map(f=>({label:f.properties.label,sub:f.properties.context||'',lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}))}catch(e){}
+  try{const r=await getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=fr,ch,it&accept-language=fr&q='+encodeURIComponent(v));
+    res=res.concat(r.map(x=>({label:x.display_name.split(',').slice(0,2).join(','),sub:x.display_name.split(',').slice(2,4).join(',').trim(),lat:+x.lat,lon:+x.lon})))}catch(e){}
+  return res.slice(0,7)}
+let PQ={},pqT=null;
+async function setPark(id,val){S.park=S.park||{};S.park[id]=val;save();try{await fetchDrives()}catch(e){}render();renderFavs(true)}
+$('favs').addEventListener('change',e=>{const s=e.target.closest('[data-park]');if(!s)return;const id=s.dataset.park;
+  if(s.value==='search'){PEDIT.add(id);renderFavs(true);const i=document.querySelector('[data-pq="'+CSS.escape(id)+'"]');if(i)i.focus();return}
+  PEDIT.delete(id);setPark(id,s.value)});
+$('favs').addEventListener('input',e=>{const i=e.target.closest('[data-pq]');if(!i)return;const id=i.dataset.pq,v=i.value.trim();clearTimeout(pqT);
+  const box=document.querySelector('[data-ps="'+CSS.escape(id)+'"]');if(v.length<3){box.innerHTML='';return}
+  pqT=setTimeout(async()=>{const res=await placeSearch(v);PQ[id]=res;box.innerHTML=res.length?res.map((x,k)=>'<button data-pc="'+k+'" data-pf="'+esc(id)+'">'+esc(x.label)+(x.sub?' <span class="hint">'+esc(x.sub)+'</span>':'')+'</button>').join(''):'<p class="hint">Aucun lieu trouvé.</p>'},300)});
+$('favs').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;const id=b.dataset.pf,x=PQ[id][+b.dataset.pc];
+  S.parkC=S.parkC||{};S.parkC[id]={name:x.label.split(',')[0],lat:x.lat,lon:x.lon};PEDIT.delete(id);setPark(id,'custom')});
 
 function setNote(t,err){$('note').innerHTML='<div class="msg'+(err?' err':'')+'">'+esc(t)+'</div>'}
 

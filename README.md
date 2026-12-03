@@ -10,10 +10,10 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
 - **Classement** des stations favorites, ouvert par défaut sur le jour conseillé. Chaque ligne est la tuile de la station, qui se déplie sur place :
   - *Détail station* : météo à 9 h, 11 h, 13 h, 15 h et sur la journée, pour le sommet et le bas, samedi et dimanche. Limite pluie/neige estimée (isotherme 0 °C − 300 m).
   - *Détail de la note* : score de chaque critère, seuils, route, note finale.
-  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires, **prix du forfait adulte 1 jour** et **choix du parking** (tarif, lien de réservation). Le temps de route va jusqu'au parking choisi.
+  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires, **prix du forfait adulte 1 jour** et **parking choisi** (tarif, lien de réservation, lien « changer » vers les réglages). Le temps de route va jusqu'au parking choisi.
   - Sur « Samedi » ou « Dimanche », seules les données de ce jour sont affichées ; « Meilleur jour » montre les deux.
   - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
-- **Réglages** : stations, point de départ (autocomplétion et géolocalisation), 100 points de critères, seuils éliminatoires, arbitrage de la route.
+- **Réglages** : point de départ (autocomplétion et géolocalisation), puis stations avec **un parking par station** (parking connu, centre de la station ou n'importe quel lieu cherché), 100 points de critères, seuils éliminatoires, arbitrage de la route.
 - **Données** : sources, heure de mise à jour, bouton d'actualisation.
 - **Guide de démarrage** avec étapes cochées automatiquement.
 
