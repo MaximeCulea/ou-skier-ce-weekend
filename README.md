@@ -41,7 +41,7 @@ Sur les heures de ski (9 h à 16 h) :
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
 | Liens pratiques, forfaits, parkings | `data/stations.json` | Vérifiés à la main (sites officiels, offices de tourisme, guides cités dans `src`). Coordonnées des parkings : OpenStreetMap ou pointées par Maxime. |
-| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : 8 h 30 du lundi au mercredi, 8 h 30 et 19 h le jeudi, 7 h, 9 h, 13 h et 19 h du vendredi au dimanche. Lançable à la main (onglet Actions, « Run workflow »). Voyant vert dans la tuile. |
+| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : 8 h 30 du lundi au mercredi, 8 h 30 et 19 h le jeudi, 7 h, 9 h, 13 h et 19 h du vendredi au dimanche. Lançable à la main par le propriétaire du dépôt uniquement (onglet Actions, « Run workflow ») : aucun lien public dans l'app. Voyant vert dans la tuile. |
 
 ## Structure
 

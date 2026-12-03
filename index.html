@@ -784,7 +784,7 @@ function renderSrc(){
    ['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
    ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—'],
    ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
-   ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, deux fois le jeudi, à 7 h, 9 h, 13 h et 19 h du vendredi au dimanche ('+nLive+' stations) · <a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/actions/workflows/live.yml">lancer un relevé</a>',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
+   ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, deux fois le jeudi, à 7 h, 9 h, 13 h et 19 h du vendredi au dimanche ('+nLive+' stations)',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
 }
 function tick(){
