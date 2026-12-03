@@ -10,15 +10,15 @@
         "season": "2026-2027",
         "src": "https://www.alti-mag.com/domaines-skiables/flaine"
       },
-      "map": "https://www.flaine.com/en/piste-map/",
-      "open": "https://www.flaine.com/en/weather-opening/",
+      "map": "https://www.flaine.com/plan-des-pistes/",
+      "open": "https://www.flaine.com/meteo-ouverture/",
       "hours": "https://bulletinv3.lumiplan.pro/bulletin.php?station=flaine&lang=fr&isSoir=false&isMarge=false",
       "lumiplan": "flaine",
       "live": {
         "type": "lumiplan",
         "code": "flaine"
       },
-      "parkingsInfo": "https://www.flaine.com/en/parkings-et-navettes/",
+      "parkingsInfo": "https://www.flaine.com/parkings-et-navettes/",
       "parkings": [
         {
           "id": "p1",
@@ -38,7 +38,8 @@
           "booking": null,
           "note": "Pas de réservation possible"
         }
-      ]
+      ],
+      "tickets": "https://www.flaine.com/forfaits-ski/"
     },
     "les-carroz": {
       "site": "https://lescarroz.com",
@@ -207,7 +208,7 @@
     },
     "les-gets": {
       "site": "https://www.lesgets.com",
-      "pass": "https://pass.lesgets.com/"
+      "tickets": "https://pass.lesgets.com/"
     },
     "chatel": {
       "live": {

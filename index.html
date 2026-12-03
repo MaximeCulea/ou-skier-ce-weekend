@@ -84,7 +84,7 @@ a{color:var(--blue)}
 .sta h3{font-size:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .sta h3 .tags{margin:0;font-family:Barlow,sans-serif;letter-spacing:0}
 .sta .alt{display:block;color:var(--mut);font-size:14px;margin-top:4px}
-.sta .it+.it::before{content:" · "}.sta .lv1{display:block}.sta .lv1.mo{display:none}.sta .more{display:inline-block;margin-top:2px}.mo,.ni{display:none}
+.sta .it+.it::before{content:" · "}.sta .lv1{display:block}.sta .lv1.mo{display:none}.sta .more{display:table;margin-top:2px}.mo,.ni{display:none}
 .big{font-weight:700}
 .sta .scr{text-align:right;line-height:1;align-self:start}
 .sta .scr b{font:700 34px "Barlow Condensed",sans-serif;color:var(--blue);display:block}
@@ -112,6 +112,7 @@ a{color:var(--blue)}
 @media(max-width:600px){
 .sta .hd{grid-template-columns:minmax(0,1fr) auto 12px;gap:6px 8px;padding:12px}.sta .n{display:none}.ni{display:inline;color:var(--blue);margin-right:2px}
 .dm{display:none!important}.mo,.sta .lv1.mo{display:block}.sta .more{margin-top:4px}
+.nt .nc{min-width:0}.nt .ng{gap:6px 8px}.nt .nc small{font-size:11px}.nt .nc b{font-size:19px}.nt .nc.tot b{font-size:24px}.nt .no{font-size:15px}
 .kpi{grid-column:1/-1!important;grid-template-columns:repeat(4,auto)!important;justify-content:space-between;background:var(--blue2);border-radius:10px;padding:8px 10px;margin-top:4px}.sta .gauge{grid-column:1/-1}
 .sta .scr b{font-size:30px}.sta .inf,.sin{padding:0 12px 12px}
 .sta .info{grid-template-columns:1fr;gap:0;border-radius:10px;overflow:hidden;background:var(--card)}
@@ -134,6 +135,15 @@ a{color:var(--blue)}
 .dt .tot th{font-weight:700;color:var(--ink)}
 .dt .sub td{font-weight:600}
 .dt.wx thead th{white-space:normal;font-size:13px;color:var(--mut);font-weight:600}
+.nt{display:grid;gap:10px}
+.ntd{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ntd.day{border-color:var(--blue);background:var(--blue2)}
+.nth{margin:0 0 6px;font:700 18px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.ntr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px}.ng{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 10px}
+.nc{display:flex;flex-direction:column;min-width:48px}.nc small{font-size:12px;color:var(--mut);white-space:nowrap}
+.nc b{font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}.nc i{font-style:normal;font-weight:500;font-size:13px;color:var(--mut)}
+.nc em{display:block;height:3px;background:var(--line);border-radius:2px;margin-top:3px;overflow:hidden}.nc u{display:block;height:100%;background:var(--blue)}
+.nc.bad b{color:var(--red)}.nc.tot b{font-size:28px;color:var(--blue)}
+.no{color:var(--mut);font:600 17px Barlow,sans-serif;padding-bottom:4px}
 .dt.wx thead th.lv{color:var(--ink);font:700 18px 'Barlow Condensed',sans-serif;text-align:left;padding-left:0;border-bottom:0}
 .wxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px;margin-top:6px}
 .dt .dsum th,.dt .dsum td{background:var(--blue2);font-weight:600;color:var(--ink)}
@@ -194,7 +204,7 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
 details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .hridge{background:var(--blue);line-height:0;margin-top:-2px}
-.hridge svg{display:block;width:100%;height:clamp(36px,6vw,70px)}
+.hridge svg{display:block;width:100%;height:clamp(40px,7vw,80px);overflow:visible}.hridge path{will-change:transform}
 .strate{padding:0 max(4vw,16px)}
 .pre{border-top:1px solid var(--line);padding:20px max(4vw,16px)}
 .chl{position:relative;height:30px;overflow:hidden}.chl:empty{height:6px}
@@ -638,7 +648,7 @@ function gq(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
 let LINKS={},LINKS_AT=null;
 fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(async j=>{if(j&&j.stations){LINKS=j.stations;LINKS_AT=j.checked;try{await fetchDrives()}catch(e){}if(WX)render()}}).catch(()=>{});
 const euro=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
-function passOf(f){return (LINKS[f.id]||{}).pass||null}
+function passOf(f){const p=(LINKS[f.id]||{}).pass;return p&&typeof p==='object'?p:null}
 function parkBlock(f){
   const v=LINKS[f.id]||{},ps=v.parkings||[],P=parkingOf(f),pa=v.pass;let h='<div class="pk">';
   if(pa)h+='<div class="pkp"><b>Forfait adulte 1 jour</b> '+esc(euro(pa.day))+' · '+esc(pa.area)+' · saison '+esc(pa.season)+' · <a href="'+esc(pa.src)+'" target="_blank" rel="noopener">source ↗</a></div>';
@@ -649,11 +659,11 @@ function parkBlock(f){
   else h+='<p class="hint" style="margin:0">Temps de route calculé jusqu\u2019au centre de la station · <a href="#" data-goto="pk-'+esc(f.id)+'">choisir un parking</a></p>';
   return h+'</div>'}
 function links(f){
-  const v=LINKS[f.id]||{},site=v.site||f.site||OFFICIAL[f.id];
+  const v=LINKS[f.id]||{},site=v.site||f.site||OFFICIAL[f.id],tk=v.tickets||(typeof v.pass==='string'?v.pass:null);
   const it=(t,d,u,ok)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>'+esc(t)+' ↗</b>'+esc(d)+(ok?'':' <span class="hint">(recherche)</span>')+'</a>';
   return '<div class="info">'+
     (site?it('Site officiel',site.replace(/^https?:\/\/(www\.)?/,''),site,true):'')+
-    it('Forfaits en ligne','Acheter ou recharger',v.pass||gq(f.name+' forfait ski achat en ligne site officiel'),!!v.pass)+
+    it('Forfaits en ligne','Acheter ou recharger',tk||gq(f.name+' forfait ski achat en ligne site officiel'),!!tk)+
     it('Plan des pistes','Plan de la saison',v.map||gq(f.name+' plan des pistes'),!!v.map)+
     it('Ouverture du domaine','Pistes et remontées ouvertes',v.open||gq(f.name+' état des pistes ouverture remontées'),!!v.open)+
     it('Horaires des remontées',v.hours?'Remontée par remontée':'En général 9 h – 16 h 30',v.hours||gq(f.name+' horaires remontées mécaniques'),!!v.hours)+
@@ -677,18 +687,18 @@ function wxTable(f,rs,bk){
 const snowLine=r=>{const v=r.t.fl;return v>0?'~'+(Math.max(0,Math.round((v-300)/100)*100)).toLocaleString('fr-FR')+' m':'—'};
 const gs=g=>'<span'+(g>S.g.gust?' class="wv"':'')+'>'+r0(g)+'</span>';
 function noteTable(rs,bk){
-  const hi=r=>r.day.k===bk?' class="day"':'';
-  const row=(l,fn,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><th>'+l+'</th>'+rs.map(r=>'<td'+hi(r)+'>'+fn(r)+'</td>').join('')+'</tr>';
-  return '<div class="scroll"><table class="dt"><thead><tr><th></th>'+rs.map(r=>'<th'+hi(r)+'>'+esc(r.day.sh+' '+r.day.D.getDate())+(r.day.k===bk?'<span class="best">conseillé</span>':'')+'</th>').join('')+'</tr></thead><tbody>'+
-    '<tr class="grp"><th colspan="'+(rs.length+1)+'">Critères (score sur 100 × tes points)</th></tr>'+
-    row('Soleil · '+S.w.sun+' pts',r=>r0(r.sSun))+row('Vent · '+S.w.wind+' pts',r=>r0(r.sWind))+row('Froid · '+S.w.cold+' pts',r=>r0(r.sCold))+row('Neige · '+S.w.snow+' pts',r=>r0(r.sSnow))+row('<small>neige '+(rs[0].measured?'mesurée':'estimée')+' bas / haut</small>',r=>r0(r.snB)+' / '+r0(r.snT)+' cm')+
-    row('Note météo',r=>r0(r.base),'sub')+
-    '<tr class="grp"><th colspan="'+(rs.length+1)+'">Seuils et route</th></tr>'+
-    row('Rafales > '+S.g.gust+' km/h',r=>r.windF<1?'<span class="wv">'+pct(r.windF)+'</span>':'—')+
-    row('Neige < '+S.g.snow+' cm',r=>r.snowF<1?'<span class="wv">'+pct(r.snowF)+'</span>':'—')+
-    row('Route ('+S.route+' pts / 30 min)',r=>r.drive!=null?'−'+r0(r.pen)+' <span class="hint">('+hm(r.drive)+')</span>':'—')+
-    row('Note finale',r=>r0(r.total),'tot')+
-    '</tbody></table></div>';
+  const c=(l,v,max,sc,cls)=>'<span class="nc'+(cls?' '+cls:'')+'"><small>'+l+'</small><b>'+v+(max!=null?'<i>/'+max+'</i>':'')+'</b>'+(sc!=null?'<em><u style="width:'+clamp(sc)+'%"></u></em>':'')+'</span>';
+  const op=x=>'<span class="no" aria-hidden="true">'+x+'</span>';
+  const KS=[['sun','Soleil','sSun'],['wind','Vent','sWind'],['cold','Froid','sCold'],['snow','Neige','sSnow']];
+  return '<div class="nt">'+rs.map(r=>{
+    const parts=KS.map(([k,l,f])=>c(l,r0(r[f]*S.w[k]/100),S.w[k],r[f]));
+    const g=[];
+    if(r.windF<1)g.push(c('Rafales > '+S.g.gust,'−'+r0(r.base*(1-r.windF)),null,null,'bad'));
+    if(r.snowF<1)g.push(c('Neige < '+S.g.snow+' cm','−'+r0(r.base*r.windF*(1-r.snowF)),null,null,'bad'));
+    if(r.drive!=null&&r.pen>0.5)g.push(c('Route '+hm(r.drive),'−'+r0(r.pen),null,null,'bad'));
+    return '<div class="ntd'+(r.day.k===bk?' day':'')+'"><p class="nth">'+esc(r.day.label+' '+r.day.D.getDate())+(r.day.k===bk?' <span class="best">conseillé</span>':'')+'</p><div class="ntr">'+
+      '<span class="ng">'+parts.join(op('+'))+'</span><span class="ng">'+op('=')+c('Météo',r0(r.base),null,null,'sub')+g.join('')+op('=')+c('Note',r0(r.total),null,null,'tot')+'</span></div></div>'}).join('')+
+    '<p class="hint">Points gagnés par critère, sur tes '+S.w.sun+'/'+S.w.wind+'/'+S.w.cold+'/'+S.w.snow+' points. Neige '+(rs[0].measured?'mesurée':'estimée')+' bas / haut : '+r0(rs[0].snB)+' / '+r0(rs[0].snT)+' cm.</p></div>';
 }
 function renderList(all,best){
   const rowFor=f=>{const rs=all.filter(r=>r.f.id===f.id);if(!rs.length)return null;
@@ -891,10 +901,19 @@ function renderPre(){
     front+=' L'+(x-w*.42).toFixed(1)+' '+(64-(i%2)*4)+' L'+(x-w*.16).toFixed(1)+' '+(y+18).toFixed(1)+' L'+(x-w*.04).toFixed(1)+' '+(y+5).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+w*.07).toFixed(1)+' '+(y+10).toFixed(1)+' L'+(x+w*.22).toFixed(1)+' '+(y+22).toFixed(1);
     back+=' L'+(x-w*.5).toFixed(1)+' '+(52-(i%3)*4)+' L'+(x-w*.24).toFixed(1)+' '+(y+8).toFixed(1)+' L'+(x-w*.1).toFixed(1)+' '+(y-4).toFixed(1)+' L'+(x+w*.2).toFixed(1)+' '+(y+14).toFixed(1)});
   front+=' L1000 62 L1000 70 Z';back+=' L1000 46 L1000 70 Z';
-  $('chain').innerHTML='<path d="'+back+'" style="fill:color-mix(in srgb,var(--bg) 35%,var(--blue))"/><path d="'+front+'" style="fill:var(--bg)"/>';
+  let far='M0 70 L0 34';pk.forEach((f,i)=>{const x=X(i)+1000/m*.38,y=Y(f)-12;far+=' L'+(x-1000/m*.3).toFixed(1)+' '+(y+20).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+1000/m*.2).toFixed(1)+' '+(y+16).toFixed(1)});far+=' L1000 30 L1000 70 Z';
+  $('chain').innerHTML='<path class="pxf" d="'+far+'" style="fill:color-mix(in srgb,var(--bg) 16%,var(--blue))"/><path class="pxb" d="'+back+'" style="fill:color-mix(in srgb,var(--bg) 35%,var(--blue))"/><path d="'+front+'" style="fill:var(--bg)"/>';
+  parallax();
   const room=(document.documentElement.clientWidth||1000)/m>=120;
   $('chl').innerHTML=n&&room?pk.map((f,i)=>'<span style="left:'+(X(i)/10)+'%">'+esc(f.name)+'<small>'+esc(f.top.toLocaleString('fr-FR'))+' m</small></span>').join(''):'';
 }
+/* parallax: far ridges lag behind while the hero scrolls away */
+let pxT=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function parallax(){if(RM.matches)return;const h=$('chain');if(!h)return;const y=Math.min(Math.max(scrollY,0),900);
+  const a=h.querySelector('.pxf'),b=h.querySelector('.pxb'),fg=$('svg');
+  if(a)a.style.transform='translate('+(-y*.02).toFixed(1)+'px,'+(y*.045).toFixed(1)+'px)';if(b)b.style.transform='translateY('+(y*.022).toFixed(1)+'px)';
+  if(fg){const sun=fg.querySelector('circle');if(sun)sun.style.transform='translateY('+(y*.04).toFixed(1)+'px)'}}
+addEventListener('scroll',()=>{if(!pxT)pxT=requestAnimationFrame(()=>{pxT=0;parallax()})},{passive:true});
 addEventListener('resize',()=>{clearTimeout(window.__rp);window.__rp=setTimeout(renderPre,150)});
 function tick(){
   renderSrc();renderPre();
