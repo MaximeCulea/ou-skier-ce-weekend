@@ -268,7 +268,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
         <div class="scroll"><table class="src"><thead><tr><th>Donnée</th><th>Source</th><th>Mise à jour</th></tr></thead><tbody id="srcs"></tbody></table></div>
         <h3 style="margin-top:18px;font-size:22px">Comment la note est calculée</h3>
         <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est notée en bas (40 %) et en haut (60 %), mesurée sur le bulletin des pistes quand il existe, sinon estimée par le modèle. Chaque niveau est comparé à la meilleure de tes stations : en haut, au-delà de ta « neige suffisante », toutes sont à égalité ; en bas, dès la moitié de ce seuil. Une station sans neige au village perd donc des points, même avec beaucoup de neige au sommet. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, la route retire des points selon ton arbitrage.</p>
-        <p class="hint">Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé du bulletin des pistes (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
+        <p class="hint">La limite pluie/neige est estimée à partir de l’isotherme 0 °C d’Open-Meteo, moins 300 m. Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé du bulletin des pistes (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
       </div>
     </details>
   </div></section>
@@ -579,13 +579,15 @@ function wxTable(f,rs,bk){
   const tbl=k=>{const [pk,alt,lab,cols]=C[k];
     const head='<tr><th class="lv" colspan="5">'+lab+' · '+alt+' m</th></tr><tr><th></th>'+cols.map(([l])=>'<th>'+l+'</th>').join('')+'</tr>';
     const body=rs.map(r=>{const d=r.day;
-      return '<tr class="grp"><th colspan="5">'+esc(d.label+' '+d.D.getDate())+' · note '+r0(r.total)+(d.k===bk?' · conseillé':'')+'</th></tr>'+
+      return '<tr class="grp"><th colspan="5">'+esc(d.label+' '+d.D.getDate())+' · note '+r0(r.total)+(d.k===bk?' · conseillé':'')+' · limite pluie/neige '+snowLine(r)+'</th></tr>'+
         SLOTS.map(H=>{const x=hourly(w[k],d.date,H);return '<tr><th>'+H+' h</th>'+cols.map(([,fn])=>'<td>'+(x?fn(x):'—')+'</td>').join('')+'</tr>'}).join('')+
         '<tr class="dsum"><th>Journée</th>'+cols.map(([,,dfn])=>'<td>'+dfn(r[pk])+'</td>').join('')+'</tr>'}).join('');
     return '<table class="dt wx"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'};
   return '<div class="wxg">'+tbl('top')+tbl('base')+'</div>'+
     '<p class="hint">Soleil : minutes de soleil dans l’heure (′). Journée : 9 h–16 h, températures min/max sur 24 h. Rafales en km/h, en rouge au-dessus de ta limite ('+S.g.gust+'). '+(liveFor(f.id)?esc(liveLine(liveFor(f.id)))+'.':'Neige estimée par le modèle : '+r0(rs[0].b.snow*100)+' cm en bas, '+r0(rs[0].t.snow*100)+' cm en haut.')+'</p>';
 }
+/* rain/snow limit ≈ 0 °C isotherm − 300 m, ski hours average, rounded to 100 m */
+const snowLine=r=>{const v=r.t.fl;return v>0?'~'+(Math.max(0,Math.round((v-300)/100)*100)).toLocaleString('fr-FR')+' m':'—'};
 const gs=g=>'<span'+(g>S.g.gust?' class="wv"':'')+'>'+r0(g)+'</span>';
 function noteTable(rs,bk){
   const hi=r=>r.day.k===bk?' class="day"':'';
@@ -613,7 +615,7 @@ function renderCards(all,best){
     return '<details class="sta" data-f="'+esc(f.id)+'"'+(open?' open':'')+'><summary>'+
       '<h3>'+esc(f.name)+' '+liveDot(f)+(top.tags.length?'<span class="tags">'+top.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
       '<span class="scr"><b>'+r0(top.total)+'</b><span>'+esc((bk?top.day.label:'Sam. ou dim.'))+'</span></span>'+
-      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut'+(liveFor(f.id)?'<br>'+esc(liveLine(liveFor(f.id))):'')+' · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
+      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut · limite pluie/neige '+snowLine(top)+(liveFor(f.id)?'<br>'+esc(liveLine(liveFor(f.id))):'')+' · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
       '</summary><div class="sin">'+
       (P.info?links(f):'')+
       '<div class="seg sm" style="margin-top:12px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+(P.wx?wxTable(f,rs,bk):'')+(P.nt?noteTable(rs,bk):'')+
@@ -622,7 +624,7 @@ function renderCards(all,best){
 $('cards').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.sta'))return;d.open?OPEN.add(d.dataset.f):OPEN.delete(d.dataset.f)},true);
 $('cards').addEventListener('click',e=>{
   const m=e.target.closest('[data-info]');
-  if(m){e.preventDefault();e.stopPropagation();const P=PAN[m.dataset.info];P.info=!P.info;OPEN.add(m.dataset.info);render();return}
+  if(m){e.preventDefault();e.stopPropagation();const id=m.dataset.info,P=PAN[id];if(!OPEN.has(id)){P.wx=false;P.nt=false;P.info=true}else P.info=!P.info;OPEN.add(id);render();return}
   const b=e.target.closest('[data-pan]');if(!b)return;const P=PAN[b.dataset.f],k=b.dataset.pan,was=P[k];
   P.wx=false;P.nt=false;P[k]=!was;render()});
 
@@ -729,7 +731,7 @@ function renderSrc(){
    ['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
    ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—'],
    ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
-   ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, toutes les 12 h le jeudi, toutes les 6 h du vendredi au dimanche ('+nLive+' stations) · <a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/actions/workflows/live.yml">lancer un relevé</a>',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
+   ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, deux fois le jeudi, à 7 h, 9 h, 13 h et 19 h du vendredi au dimanche ('+nLive+' stations) · <a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/actions/workflows/live.yml">lancer un relevé</a>',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
 }
 function tick(){
