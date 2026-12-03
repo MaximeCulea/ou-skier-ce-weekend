@@ -17,7 +17,7 @@
    COLOUR snow white ground, piste blue #1d4fd8 dominant, sun yellow #ffc21a, red #d62839 for warnings
    TYPE Barlow Condensed for signage, Barlow for text
    LAYOUT verdict, ranking on the advised day, folded station tiles, settings, guide last */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0d1321,#eef2fa);--mut:light-dark(#5b6476,#9aa6bd);--line:light-dark(#e2e6ee,#24304a);--card:light-dark(#f4f7fc,#121b2e);--blue:light-dark(#1d4fd8,#5b8cff);--blue2:light-dark(#e6eeff,#16244a);--sun:#ffc21a;--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#15803d,#4ade80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0d1321,#eef2fa);--mut:light-dark(#5b6476,#9aa6bd);--line:light-dark(#e2e6ee,#24304a);--card:light-dark(#f4f7fc,#152039);--blue:light-dark(#1d4fd8,#5b8cff);--blue2:light-dark(#e6eeff,#16244a);--sun:#ffc21a;--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -81,9 +81,11 @@ a{color:var(--blue)}
 .sta .hd{display:grid;grid-template-columns:2em minmax(0,1fr) auto 16px;gap:6px 12px;align-items:center;padding:12px 14px;cursor:pointer;border-radius:14px}
 .sta .hd:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sta .n{font:700 26px "Barlow Condensed",sans-serif;color:var(--blue);align-self:start;line-height:1.1}
-.sta h3{font-size:24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sta h3{font-size:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .sta h3 .tags{margin:0;font-family:Barlow,sans-serif;letter-spacing:0}
 .sta .alt{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.sta .it+.it::before{content:" · "}.sta .lv1{display:block}.sta .more::before{content:" · ";color:var(--mut)}.mo,.ni{display:none}
+.big{font-weight:700}
 .sta .scr{text-align:right;line-height:1;align-self:start}
 .sta .scr b{font:700 34px "Barlow Condensed",sans-serif;color:var(--blue);display:block}
 .sta .scr span{font-size:13px;color:var(--mut);white-space:nowrap}
@@ -107,7 +109,17 @@ a{color:var(--blue)}
 .fv label{margin:6px 0 4px;font-size:14px}
 .fv select{width:100%;font:16px Barlow,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sin{padding:4px 14px 14px}
-@media(max-width:600px){.sta .hd{grid-template-columns:1.4em minmax(0,1fr) auto 12px;gap:6px 8px;padding:12px}.sta h3{font-size:21px}.sta .n{font-size:22px}}
+@media(max-width:600px){
+.sta .hd{grid-template-columns:minmax(0,1fr) auto 12px;gap:6px 8px;padding:12px}.sta .n{display:none}.ni{display:inline;color:var(--blue);margin-right:2px}
+.dm{display:none!important}.mo{display:block}.sta .more{display:inline-block;margin-top:4px}.sta .more::before{content:none}
+.kpi{grid-column:1/-1!important;grid-template-columns:repeat(4,auto)!important;justify-content:space-between;background:var(--blue2);border-radius:10px;padding:8px 10px;margin-top:4px}.sta .gauge{grid-column:1/-1}
+.sta .scr b{font-size:30px}.sta .inf,.sin{padding:0 12px 12px}
+.sta .info{grid-template-columns:1fr;gap:0;border-radius:10px;overflow:hidden;background:var(--card)}
+.sta .info a,.sta .info div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-radius:0;border-bottom:1px solid var(--line);padding:11px 12px;color:var(--mut);font-size:13px;text-align:right}
+.sta .info a:last-child{border-bottom:0}.sta .info a b,.sta .info div b{display:inline;font-size:15px;text-align:left;flex:none}
+.band{padding:18px 14px}details.fold>summary{padding:12px;min-height:48px}.fold-in{padding:0 12px 12px}.panel{padding:12px}.set{gap:10px}
+.pk{padding:10px}h2{font-size:26px}
+}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:4px}
 .info a,.info div{display:block;background:var(--card);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px}
 .info a b,.info div b{display:block;font-size:15px;color:var(--blue)}
@@ -122,7 +134,7 @@ a{color:var(--blue)}
 .dt .tot th{font-weight:700;color:var(--ink)}
 .dt .sub td{font-weight:600}
 .dt.wx thead th{white-space:normal;font-size:13px;color:var(--mut);font-weight:600}
-.dt.wx thead th.lv{color:var(--ink);font:700 20px 'Barlow Condensed',sans-serif;text-align:left;padding-left:0;border-bottom:0}
+.dt.wx thead th.lv{color:var(--ink);font:700 18px 'Barlow Condensed',sans-serif;text-align:left;padding-left:0;border-bottom:0}
 .wxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px;margin-top:6px}
 .dt .dsum th,.dt .dsum td{background:var(--blue2);font-weight:600;color:var(--ink)}
 .dt.wx .grp th{padding-top:12px}
@@ -141,10 +153,11 @@ details.fold>summary .rc{color:var(--mut);font-size:14px;text-align:right}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .step.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .step.done .st{color:var(--mut)}
-details.fold.slim>summary{min-height:48px;padding-block:8px}details.fold.slim>summary h2{font-size:21px}
+details.fold.slim>summary{min-height:48px;padding-block:8px}
 body.nofav #sec-set{padding-top:clamp(20px,3.5vw,44px)!important}
 body.nofav #sec-rank,body.nofav #sec-data,body.nofav .nav a[href="#donnees"]{display:none}
-.why{margin-top:14px}.why>summary{font-size:17px}
+.why{margin-top:14px}
+details.sub>summary{font:700 18px/1.1 "Barlow Condensed",Barlow,sans-serif}
 .chk{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0;color:#fff}
 .step.done .chk{background:var(--ok);border-color:var(--ok)}
 .chk svg{width:20px;height:20px;opacity:0}
@@ -377,6 +390,7 @@ const LIVE_URLS=['https://raw.githubusercontent.com/MaximeCulea/ou-skier-ce-week
 (async()=>{for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render();else tick();return}}catch(e){}}})();
 function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.now()-new Date(LIVE_AT),a=Date.now()-new Date(l.at);return g<26*36e5&&a<30*36e5?l:null}
 const hhmm=s=>new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function liveShort(l){return l.lifts?l.lifts.open+'/'+l.lifts.total+' remontées ouvertes':l.slopes?l.slopes.open+'/'+l.slopes.total+' pistes ouvertes':''}
 function liveLine(l){const p=[];if(l.lifts)p.push(l.lifts.open+'/'+l.lifts.total+' remontées');if(l.slopes)p.push(l.slopes.open+'/'+l.slopes.total+' pistes');
   let s=p.length?'Aujourd\u2019hui : '+p.join(', ')+' ouvertes':'';if(l.hours)s+=(s?' · ':'')+l.hours.from.replace(':','h')+'–'+l.hours.to.replace(':','h');
   return s}
@@ -689,8 +703,10 @@ function renderList(all,best){
     const open=OPEN.has(f.id),P=PAN[f.id]||(PAN[f.id]={wx:true,nt:false,info:false}),L=liveFor(f.id);
     const tb=(k,l)=>'<button data-pan="'+k+'" data-f="'+id+'" aria-pressed="'+P[k]+'">'+l+'</button>';
     const PK=parkingOf(f),PA=passOf(f);
-    const meta=f.base+' → '+f.top+' m'+(r.drive!=null?' · '+hm(r.drive)+' de route'+(PK?' jusqu\u2019à '+PK.name.split(/[,(]/)[0].trim():'')+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':''):'')+(PA?' · forfait '+euro(PA.day)+(PA.season!=='2026-2027'?' ('+PA.season+')':''):'')+
-      ' · pluie/neige '+snowLine(r);
+    const it=(x,c)=>'<span class="it'+(c?' '+c:'')+'">'+x+'</span>';
+    const meta=(r.drive!=null?it(esc(hm(r.drive))+' de route'+(PK?'<span class="dm"> jusqu\u2019à '+esc(PK.name.split(/[,(]/)[0].trim())+'</span>':'')+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':'')):'')+
+      it(esc(f.base+' → '+f.top+' m'),'dm')+(PA?it('forfait '+esc(euro(PA.day))+(PA.season!=='2026-2027'?' ('+esc(PA.season)+')':''),'dm'):'')+it('pluie/neige '+esc(snowLine(r)),'dm');
+    const ls=L?liveShort(L):'';
     const kp=(l,v,bad,tip,x)=>'<span'+(bad?' class="bad"':'')+' title="'+esc(tip)+'"><small>'+l+'</small><b>'+v+'</b>'+(x?'<small>'+x+'</small>':'')+'</span>';
     const kpi='<div class="kpi">'+kp('Soleil',dec(r.t.sunH)+' h',false,'Heures de soleil au sommet, de 9 h à 16 h')+kp('Rafales',r0(r.t.gust)+' km/h',r.windF<1,'Rafales max au sommet (ta limite : '+S.g.gust+' km/h)')+
       kp('T° sommet',deg(r.t.tSki),false,'Température moyenne au sommet sur les heures de ski, et température ressentie avec le vent','ressenti '+deg(r.t.fSki))+kp('Neige bas / haut',(r.measured?'':'~')+r0(r.snB)+'/'+r0(r.snT)+' cm',r.snowF<1,r.measured?'Mesurée sur le bulletin des pistes':'Estimée par le modèle météo')+'</div>';
@@ -698,8 +714,8 @@ function renderList(all,best){
     return '<article class="sta'+(open?' open':'')+'" data-f="'+id+'">'+
       '<div class="hd" role="button" tabindex="0" aria-expanded="'+open+'" data-toggle="'+id+'">'+
         '<span class="n">'+(i+1)+'</span>'+
-        '<div class="mid"><h3>'+esc(f.name)+' '+liveDot(f)+(tg.length?'<span class="tags">'+tg.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
-          '<span class="alt">'+esc(meta)+(L?'<br>'+esc(liveLine(L)):'')+' · <a href="#" class="more" data-info="'+id+'" aria-expanded="'+P.info+'">'+(P.info?'− d’infos pratiques':'+ d’infos pratiques')+'</a></span></div>'+
+        '<div class="mid"><h3><span class="ni">'+(i+1)+'.</span>'+esc(f.name)+' '+liveDot(f)+(tg.length?'<span class="tags">'+tg.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
+          '<span class="alt">'+meta+(L?'<span class="lv1 dm">'+esc(liveLine(L))+'</span>'+(ls?'<span class="lv1 mo">'+esc(ls)+'</span>':''):'')+'<a href="#" class="more" data-info="'+id+'" aria-expanded="'+P.info+'">'+(P.info?'− d’infos pratiques':'+ d’infos pratiques')+'</a></span></div>'+
         '<span class="scr"><b>'+r0(r.total)+'</b><span>'+esc(r.day.label)+'</span></span>'+
         '<span class="chev" aria-hidden="true"></span>'+
         kpi+'<span class="gauge"><i class="'+gc+'" style="width:'+clamp(r.total)+'%"></i></span>'+
