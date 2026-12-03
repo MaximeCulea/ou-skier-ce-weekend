@@ -333,7 +333,7 @@ function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.n
 const hhmm=s=>new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 function liveLine(l){const p=[];if(l.lifts)p.push(l.lifts.open+'/'+l.lifts.total+' remontées');if(l.slopes)p.push(l.slopes.open+'/'+l.slopes.total+' pistes');
   let s=p.length?'Aujourd\u2019hui : '+p.join(', ')+' ouvertes':'';if(l.hours)s+=(s?' · ':'')+l.hours.from.replace(':','h')+'–'+l.hours.to.replace(':','h');
-  if(l.snowBase!=null)s+=(s?' · ':'')+'neige mesurée '+l.snowBase+' cm en bas, '+l.snowTop+' cm en haut';return s}
+  if(l.snowBase!=null)s+=(s?' · ':'')+'neige mesurée '+(l.snowBase===l.snowTop?l.snowTop+' cm':l.snowBase+' cm en bas, '+l.snowTop+' cm en haut');return s}
 function liveDot(f){const l=liveFor(f.id),stale=!l&&LIVE[f.id],fresh=!!l;
   const tip=fresh?'Relevé sur le bulletin de la station (mis à jour à '+hhmm(l.at)+') : ouverture du domaine et neige mesurée':(stale?'Dernier relevé de la station trop ancien : neige estimée par le modèle météo':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
   return '<span class="dot'+(fresh?' on':'')+'" role="img" tabindex="0" title="'+esc(tip)+'" aria-label="'+esc(tip)+'" data-tip="'+esc(tip)+'"></span>'}
