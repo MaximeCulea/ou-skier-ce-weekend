@@ -566,9 +566,9 @@ function drawFig(r){
   const cloud=cl>0?'<g fill="#e8eefc" opacity="'+(.35+.6*cl).toFixed(2)+'"><ellipse cx="'+(cx-14)+'" cy="'+(cy+14)+'" rx="26" ry="11"/><ellipse cx="'+(cx-2)+'" cy="'+(cy+6)+'" rx="15" ry="12"/><ellipse cx="'+(cx+16)+'" cy="'+(cy+15)+'" rx="18" ry="9"/></g>':'';
   const yBp=yB-6,yA=a=>yBp+(a-r.f.base)/((r.f.top-r.f.base)||1)*(yT-yBp),L=r.t.fl>0?Math.max(0,Math.round((r.t.fl-300)/100)*100):null;
   let rain='';
-  if(L!=null&&L>r.f.base){const y=L>=r.f.top?yT-14:yA(L),lab=L>=r.f.top?'Pluie jusqu’au sommet':'Pluie/neige ~'+L.toLocaleString('fr-FR')+' m';
+  if(L!=null&&L>r.f.base){const y=L>=r.f.top?yT-14:yA(L),lab=L>=r.f.top?'Pluie jusqu’au sommet':'Pluie/neige ~'+L.toLocaleString('fr-FR')+' m';const ly=y<pad+76?19:-9;
     rain='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(13,19,33,.45)" stroke-width="3"/><line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/>'+
-      '<rect x="'+(W-16-lab.length*7.2)+'" y="'+(y-24)+'" width="'+(lab.length*7.2+12)+'" height="20" rx="10" fill="rgba(13,19,33,.72)"/><text x="'+(W-10)+'" y="'+(y-9)+'" text-anchor="end" style="font-size:12px">'+esc(lab)+'</text>'}
+      '<rect x="'+(W-16-lab.length*7.2)+'" y="'+(y+ly-15)+'" width="'+(lab.length*7.2+12)+'" height="20" rx="10" fill="rgba(13,19,33,.72)"/><text x="'+(W-10)+'" y="'+(y+ly)+'" text-anchor="end" style="font-size:12px">'+esc(lab)+'</text>'}
   const topBad=r.windF<1,baseBad=r.snowF<1||(r.b.precip>1&&r.b.tSki>1)||r.b.tMax>6,dc=b=>b?'#d62839':'#16a34a';
   s.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+sunR+'" fill="#ffc21a" opacity="'+(.3+.7*(1-r.t.cloud/100)).toFixed(2)+'"/>'+cloud+
     '<path d="'+ridge+'" fill="rgba(255,255,255,.92)"/><path d="'+ridge+'" fill="none" stroke="rgba(13,19,33,.15)"/>'+rain+
