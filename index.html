@@ -190,7 +190,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 <header class="bar" id="bar"><div class="wrap barin">
   <a class="brand" href="#top" aria-label="Où skier ce week-end ? Haut de page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><h1>Où skier ce week-end ?</h1></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <nav class="nav" id="nav" aria-label="Actions"><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a></nav>
+  <nav class="nav" id="nav" aria-label="Actions"><a href="#donnees">Données <small id="age"></small></a><a href="#reglages">Réglages</a><a href="#guide">Guide</a></nav>
 </div></header>
 <div class="stale" id="stale" hidden><div class="wrap"><span id="stxt"></span> <button class="btn sm" id="rf2">Actualiser maintenant</button></div></div>
 <section class="band top" id="top">
@@ -216,6 +216,19 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     <div class="rank" id="rank"></div>
   </div></section>
 
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <details class="fold" id="donnees" open>
+      <summary><h2>Données</h2><span class="rc" id="dsum"></span></summary>
+      <div class="fold-in">
+        <div class="inl" style="align-items:center;margin-bottom:10px"><button class="btn pri" id="rf">Actualiser les données</button><span class="hint" id="dage" style="margin:0"></span></div>
+        <div class="scroll"><table class="src"><thead><tr><th>Donnée</th><th>Source</th><th>Mise à jour</th></tr></thead><tbody id="srcs"></tbody></table></div>
+        <h3 style="margin-top:18px;font-size:22px">Comment la note est calculée</h3>
+        <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est notée en bas (40 %) et en haut (60 %), mesurée sur le bulletin des pistes quand il existe, sinon estimée par le modèle. Chaque niveau est comparé à la meilleure de tes stations : en haut, au-delà de ta « neige suffisante », toutes sont à égalité ; en bas, dès la moitié de ce seuil. Le bas, c’est le point de mesure le plus bas du bulletin (le village ou le pied des pistes) : une station sans neige en bas perd donc des points, même avec beaucoup de neige au sommet. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, chaque demi-heure de route retire un nombre fixe de points (5 par défaut), sans lien avec la météo.</p>
+        <p class="hint">La limite pluie/neige est estimée à partir de l’isotherme 0 °C d’Open-Meteo, moins 300 m. Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé du bulletin des pistes (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
+      </div>
+    </details>
+  </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <details class="fold" id="reglages">
@@ -260,19 +273,6 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
             <button class="btn" id="reset" style="margin-top:10px">Réglages par défaut</button>
           </div>
         </div>
-      </div>
-    </details>
-  </div></section>
-
-  <section class="band" style="padding-top:0"><div class="wrap">
-    <details class="fold" id="donnees">
-      <summary><h2>Données</h2><span class="rc" id="dsum"></span></summary>
-      <div class="fold-in">
-        <div class="inl" style="align-items:center;margin-bottom:10px"><button class="btn pri" id="rf">Actualiser les données</button><span class="hint" id="dage" style="margin:0"></span></div>
-        <div class="scroll"><table class="src"><thead><tr><th>Donnée</th><th>Source</th><th>Mise à jour</th></tr></thead><tbody id="srcs"></tbody></table></div>
-        <h3 style="margin-top:18px;font-size:22px">Comment la note est calculée</h3>
-        <p>Sur les heures de ski (9 h à 16 h), tes 100 points sont répartis entre soleil (surtout au sommet), vent, froid et neige. La neige est notée en bas (40 %) et en haut (60 %), mesurée sur le bulletin des pistes quand il existe, sinon estimée par le modèle. Chaque niveau est comparé à la meilleure de tes stations : en haut, au-delà de ta « neige suffisante », toutes sont à égalité ; en bas, dès la moitié de ce seuil. Le bas, c’est le point de mesure le plus bas du bulletin (le village ou le pied des pistes) : une station sans neige en bas perd donc des points, même avec beaucoup de neige au sommet. Deux seuils éliminatoires s'appliquent ensuite : des rafales au sommet au-dessus de ta limite (jusqu'à −70 %) ou une neige sous ton minimum (jusqu'à −50 %). Enfin, chaque demi-heure de route retire un nombre fixe de points (5 par défaut), sans lien avec la météo.</p>
-        <p class="hint">La limite pluie/neige est estimée à partir de l’isotherme 0 °C d’Open-Meteo, moins 300 m. Limites : les trajets ne tiennent pas compte du trafic ni des conditions hivernales ; les altitudes et coordonnées des stations sont approximatives ; sans relevé du bulletin des pistes (voyant gris), la hauteur de neige est une estimation du modèle météo.</p>
       </div>
     </details>
   </div></section>
