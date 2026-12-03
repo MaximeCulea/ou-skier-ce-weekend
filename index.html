@@ -624,7 +624,9 @@ function renderCards(all,best){
 $('cards').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.sta'))return;d.open?OPEN.add(d.dataset.f):OPEN.delete(d.dataset.f)},true);
 $('cards').addEventListener('click',e=>{
   const m=e.target.closest('[data-info]');
-  if(m){e.preventDefault();e.stopPropagation();const id=m.dataset.info,P=PAN[id];if(!OPEN.has(id)){P.wx=false;P.nt=false;P.info=true}else P.info=!P.info;OPEN.add(id);render();return}
+  if(m){e.preventDefault();e.stopPropagation();const id=m.dataset.info,P=PAN[id];if(!OPEN.has(id)){P.wx=false;P.nt=false;P.info=true}else P.info=!P.info;OPEN.add(id);render();
+    // certains navigateurs mobiles rebasculent le <details> après le clic : on force l'ouverture
+    requestAnimationFrame(()=>{const d=document.querySelector('details.sta[data-f="'+CSS.escape(id)+'"]');if(d&&!d.open){d.open=true}});return}
   const b=e.target.closest('[data-pan]');if(!b)return;const P=PAN[b.dataset.f],k=b.dataset.pan,was=P[k];
   P.wx=false;P.nt=false;P[k]=!was;render()});
 
