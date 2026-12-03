@@ -1,10 +1,15 @@
 {
   "checked": "2026-12-03",
-  "note": "Liens pratiques vérifiés sur les sites officiels. live = source du relevé automatique (scripts/scrape_live.py) : bulletin Lumiplan (code) ou page d'ouverture d'un site Woody (url).",
+  "note": "Liens pratiques, prix du forfait adulte à la journée et parkings vérifiés sur les sites officiels ou guides cités (src). live = source du relevé automatique (scripts/scrape_live.py).",
   "stations": {
     "flaine": {
       "site": "https://www.flaine.com",
-      "pass": "https://www.grand-massif.com/en/skipass-prices/",
+      "pass": {
+        "day": 60.7,
+        "area": "Flaine",
+        "season": "2026-2027",
+        "src": "https://www.alti-mag.com/domaines-skiables/flaine"
+      },
       "map": "https://www.flaine.com/en/piste-map/",
       "open": "https://www.flaine.com/en/weather-opening/",
       "hours": "https://bulletinv3.lumiplan.pro/bulletin.php?station=flaine&lang=fr&isSoir=false&isMarge=false",
@@ -12,37 +17,113 @@
       "live": {
         "type": "lumiplan",
         "code": "flaine"
-      }
+      },
+      "parkingsInfo": "https://www.flaine.com/en/parkings-et-navettes/",
+      "parkings": [
+        {
+          "id": "p1",
+          "name": "P1 Flaine Front de Neige",
+          "lat": 46.00438,
+          "lon": 6.69029,
+          "price": "5 € jusqu’à 12 h, 10 € jusqu’à 24 h",
+          "booking": null,
+          "note": "Pas de réservation possible"
+        },
+        {
+          "id": "p2",
+          "name": "P2 Flaine Forum",
+          "lat": 46.00663,
+          "lon": 6.68733,
+          "price": "5 € jusqu’à 12 h",
+          "booking": null,
+          "note": "Pas de réservation possible"
+        }
+      ]
     },
     "les-carroz": {
       "site": "https://lescarroz.com",
-      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+      "pass": {
+        "day": 63,
+        "area": "Grand Massif",
+        "season": "2026-2027",
+        "src": "https://hautesavoiemontblanc-tourisme.com/en/offers/le-grand-massif-samoens-en-5887862/"
+      }
     },
     "samoens": {
       "site": "https://samoens.com",
-      "pass": "https://www.grand-massif.com/en/skipass-prices/",
+      "pass": {
+        "day": 63,
+        "area": "Grand Massif",
+        "season": "2026-2027",
+        "src": "https://hautesavoiemontblanc-tourisme.com/en/offers/le-grand-massif-samoens-en-5887862/"
+      },
       "live": {
         "type": "lumiplan",
         "code": "samoens"
       }
     },
     "morillon": {
-      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+      "pass": {
+        "day": 63,
+        "area": "Grand Massif",
+        "season": "2026-2027",
+        "src": "https://hautesavoiemontblanc-tourisme.com/en/offers/le-grand-massif-samoens-en-5887862/"
+      }
     },
     "le-grand-bornand": {
       "site": "https://www.legrandbornand.com",
-      "pass": "https://pass.legrandbornand.com/fr/",
+      "pass": {
+        "day": 52,
+        "area": "Le Grand-Bornand",
+        "season": "2026-2027",
+        "src": "https://skipass.com/stations/access-domaine-le-grand-bornand.html"
+      },
       "map": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
       "open": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
       "hours": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
       "live": {
         "type": "lumiplan",
         "code": "grandbornand"
-      }
+      },
+      "parkingsInfo": "https://en.legrandbornand.com/stay/transport/car-parks/",
+      "parkings": [
+        {
+          "id": "rosay",
+          "name": "Le Rosay (village), télécabine",
+          "lat": 45.94329,
+          "lon": 6.43428,
+          "price": "Gratuit",
+          "booking": null,
+          "note": "Stationnement réglementé"
+        },
+        {
+          "id": "charmieux",
+          "name": "Le Charmieux (Chinaillon)",
+          "lat": 45.970362,
+          "lon": 6.451587,
+          "price": "Gratuit",
+          "booking": null,
+          "note": "Desservi par le ski-bus"
+        },
+        {
+          "id": "mulaterie",
+          "name": "La Mulaterie (Chinaillon)",
+          "lat": 45.975552,
+          "lon": 6.460562,
+          "price": "Gratuit",
+          "booking": null,
+          "note": "Accès au centre du Chinaillon par ascenseur"
+        }
+      ]
     },
     "la-clusaz": {
       "site": "https://www.laclusaz.com",
-      "pass": "https://forfait.laclusaz.com/en/",
+      "pass": {
+        "day": 56.5,
+        "area": "La Clusaz-Manigod",
+        "season": "2026-2027",
+        "src": "https://www.alti-mag.com/domaines-skiables/la-clusaz-manigod"
+      },
       "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
       "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
       "hours": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
@@ -50,10 +131,45 @@
       "live": {
         "type": "lumiplan",
         "code": "la-clusaz"
-      }
+      },
+      "parkingsInfo": "https://www.laclusaz.com/en/the-resort/practical-information/parking-lots-and-car-parks/",
+      "parkings": [
+        {
+          "id": "salon",
+          "name": "Salon des Dames (entrée du village, couvert)",
+          "lat": 45.90669,
+          "lon": 6.41937,
+          "price": "Payant en saison",
+          "booking": "https://forfait.laclusaz.com/en/parking",
+          "note": "Offres parking + forfait en ligne"
+        },
+        {
+          "id": "cret-merle",
+          "name": "Crêt du Merle",
+          "lat": 45.89475,
+          "lon": 6.44082,
+          "price": "Gratuit (24 h max)",
+          "booking": null,
+          "note": "Déconseillé en hiver par la commune"
+        },
+        {
+          "id": "juments",
+          "name": "Combe des Juments",
+          "lat": 45.88615,
+          "lon": 6.43394,
+          "price": "Gratuit (24 h max)",
+          "booking": null,
+          "note": ""
+        }
+      ]
     },
     "manigod": {
-      "pass": "https://forfait.laclusaz.com/en/",
+      "pass": {
+        "day": 56.5,
+        "area": "La Clusaz-Manigod",
+        "season": "2026-2027",
+        "src": "https://www.alti-mag.com/domaines-skiables/la-clusaz-manigod"
+      },
       "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
       "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
       "live": {
@@ -63,7 +179,12 @@
     },
     "les-saisies": {
       "site": "https://www.lessaisies.com",
-      "pass": "https://skipass.lessaisies.com/",
+      "pass": {
+        "day": 52,
+        "area": "Espace Diamant",
+        "season": "2026-2027",
+        "src": "https://www.lessaisies.com/app/uploads/les-saisies/2026/09/DP-LESSAISIES-HIVER-2027-BD-1.pdf"
+      },
       "map": "https://www.lessaisies.com/plans-station-et-pistes/",
       "open": "https://www.lessaisies.com/infos-live/",
       "hours": "https://www.lessaisies.com/decouvrir/le-ski-alpin-pour-tous/remontees-mecaniques-hiver/",
@@ -73,7 +194,12 @@
       }
     },
     "megeve": {
-      "pass": "https://forfait.megeve.com/hiver/",
+      "pass": {
+        "day": 65,
+        "area": "Évasion Mont-Blanc",
+        "season": "2026-2027",
+        "src": "https://www.alti-mag.com/tarifs-forfaits-de-ski/tarifs-forfaits-ski-alpes"
+      },
       "live": {
         "type": "lumiplan",
         "code": "megeve"
@@ -95,7 +221,34 @@
         "url": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/"
       },
       "open": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/",
-      "hours": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/"
+      "hours": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/",
+      "pass": {
+        "day": 57,
+        "area": "Avoriaz",
+        "season": "2025-2026",
+        "src": "https://www.alti-mag.com/domaines-skiables/avoriaz-avoriaz"
+      },
+      "parkingsInfo": "https://www.avoriaz.com/en/staying/access-and-transport/car-parks",
+      "parkings": [
+        {
+          "id": "prodains",
+          "name": "Les Prodains (Morzine), téléphérique Prodains Express",
+          "lat": 46.18884,
+          "lon": 6.75762,
+          "price": "45 min gratuites, puis 26 € max par jour",
+          "booking": "https://www.avoriaz.com/en/staying/access-and-transport/car-parks",
+          "note": "Réservation en ligne possible"
+        },
+        {
+          "id": "station",
+          "name": "Avoriaz, parkings de la station",
+          "lat": 46.19473,
+          "lon": 6.76811,
+          "price": "Extérieur gratuit, couverts payants",
+          "booking": "https://www.avoriaz.com/en/fiche/covered-parking-in-avoriaz/",
+          "note": "Couverts réservables, extérieur sans réservation"
+        }
+      ]
     }
   }
 }

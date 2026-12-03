@@ -10,7 +10,8 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
 - **Classement** des stations favorites, ouvert par défaut sur le jour conseillé. Chaque ligne est la tuile de la station, qui se déplie sur place :
   - *Détail station* : météo à 9 h, 11 h, 13 h, 15 h et sur la journée, pour le sommet et le bas, samedi et dimanche. Limite pluie/neige estimée (isotherme 0 °C − 300 m).
   - *Détail de la note* : score de chaque critère, seuils, route, note finale.
-  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires.
+  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires, **prix du forfait adulte 1 jour** et **choix du parking** (tarif, lien de réservation). Le temps de route va jusqu'au parking choisi.
+  - Sur « Samedi » ou « Dimanche », seules les données de ce jour sont affichées ; « Meilleur jour » montre les deux.
   - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
 - **Réglages** : stations, point de départ (autocomplétion et géolocalisation), 100 points de critères, seuils éliminatoires, arbitrage de la route.
 - **Données** : sources, heure de mise à jour, bouton d'actualisation.
@@ -38,7 +39,7 @@ Sur les heures de ski (9 h à 16 h) :
 | Hauteur de neige | Relevé de la station, sinon Open-Meteo (modèle) | Le modèle ne connaît pas la neige de culture : il ne sert que sans relevé. |
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
-| Liens pratiques | `data/stations.json` | Vérifiés à la main sur les sites officiels. |
+| Liens pratiques, forfaits, parkings | `data/stations.json` | Vérifiés à la main (sites officiels, offices de tourisme, guides cités dans `src`). Coordonnées des parkings : OpenStreetMap ou pointées par Maxime. |
 | Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : 8 h 30 du lundi au mercredi, 8 h 30 et 19 h le jeudi, 7 h, 9 h, 13 h et 19 h du vendredi au dimanche. Lançable à la main (onglet Actions, « Run workflow »). Voyant vert dans la tuile. |
 
 ## Structure

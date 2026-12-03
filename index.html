@@ -89,6 +89,10 @@ a{color:var(--blue)}
 .sta .gauge{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .sta .gauge i{display:block;height:100%;background:var(--blue)}
 .sta .inf{padding:0 14px 12px}
+.pk{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card)}
+.pk label{display:inline;margin:0 8px 0 0;font-weight:400}
+.pk select{font:16px Barlow,sans-serif;min-height:40px;max-width:100%;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+.pkp{margin-bottom:8px}
 .sin{padding:4px 14px 14px}
 @media(max-width:600px){.sta .hd{grid-template-columns:1.4em minmax(0,1fr) auto 12px;gap:6px 8px;padding:12px}.sta h3{font-size:21px}.sta .n{font-size:22px}}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:4px}
@@ -115,7 +119,7 @@ a{color:var(--blue)}
 details.fold{border-radius:14px;background:var(--card)}
 details.fold>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:56px}
 details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 4px 0;grid-row:1}
+details.fold>summary::after{grid-column:3;content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 4px 0;grid-row:1}
 details.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 details.fold>summary h2{margin:0}
 details.fold>summary .rc{color:var(--mut);font-size:14px;text-align:right}
@@ -370,18 +374,21 @@ async function fetchWx(force){
   updAt=new Date();try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:WX}))}catch(e){}
 }
 
+/* destination = chosen parking (data/stations.json) or the station point */
+function parkingOf(f){const ps=(LINKS[f.id]||{}).parkings;if(!ps||!ps.length)return null;const id=(S.park||{})[f.id];return ps.find(p=>p.id===id)||ps[0]}
+function destOf(f){const P=parkingOf(f);return P?{lat:P.lat,lon:P.lon,key:f.id+'@'+P.id}:{lat:f.lat,lon:f.lon,key:f.id}}
 async function fetchDrives(){
   DRV={};if(!S.addr||!S.favs.length)return;
   const ck='skiwe.drv.'+S.addr.lat+','+S.addr.lon;let cache={};
   try{cache=JSON.parse(localStorage.getItem(ck))||{}}catch(e){}
-  const miss=S.favs.filter(f=>cache[f.id]==null);
+  const D=S.favs.map(f=>({f,d:destOf(f)})),miss=D.filter(x=>cache[x.d.key]==null);
   if(miss.length){
-    const pts=[S.addr.lon+','+S.addr.lat,...miss.map(f=>f.lon+','+f.lat)].join(';');
+    const pts=[S.addr.lon+','+S.addr.lat,...miss.map(x=>x.d.lon+','+x.d.lat)].join(';');
     const r=await getJSON('https://router.project-osrm.org/table/v1/driving/'+pts+'?sources=0&annotations=duration');
-    miss.forEach((f,i)=>{const s=r.durations&&r.durations[0][i+1];cache[f.id]=s==null?-1:Math.round(s/60)});
+    miss.forEach((x,i)=>{const s=r.durations&&r.durations[0][i+1];cache[x.d.key]=s==null?-1:Math.round(s/60)});
     try{localStorage.setItem(ck,JSON.stringify(cache))}catch(e){}
   }
-  S.favs.forEach(f=>{if(cache[f.id]>=0)DRV[f.id]=cache[f.id]});
+  D.forEach(x=>{if(cache[x.d.key]>=0)DRV[x.f.id]=cache[x.d.key]});
 }
 
 function point(o,date){
@@ -542,7 +549,20 @@ ro.observe($('fig'));
 function gq(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
 /* verified links live in data/stations.json (same origin); unknown ones fall back to targeted searches */
 let LINKS={},LINKS_AT=null;
-fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.stations){LINKS=j.stations;LINKS_AT=j.checked;if(WX)render()}}).catch(()=>{});
+fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(async j=>{if(j&&j.stations){LINKS=j.stations;LINKS_AT=j.checked;try{await fetchDrives()}catch(e){}if(WX)render()}}).catch(()=>{});
+const euro=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
+function passOf(f){return (LINKS[f.id]||{}).pass||null}
+function parkBlock(f){
+  const v=LINKS[f.id]||{},ps=v.parkings||[],P=parkingOf(f),pa=v.pass;let h='<div class="pk">';
+  if(pa)h+='<div class="pkp"><b>Forfait adulte 1 jour</b> '+esc(euro(pa.day))+' · '+esc(pa.area)+' · saison '+esc(pa.season)+' · <a href="'+esc(pa.src)+'" target="_blank" rel="noopener">source ↗</a></div>';
+  if(ps.length){
+    h+='<label for="pk-'+esc(f.id)+'"><b>Mon parking</b></label><select id="pk-'+esc(f.id)+'" data-park="'+esc(f.id)+'">'+ps.map(p=>'<option value="'+esc(p.id)+'"'+(P&&P.id===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select>'+
+      '<p class="hint" style="margin:4px 0 0">'+esc([P.price,P.note].filter(Boolean).join(' · '))+
+      (P.booking?' · <a href="'+esc(P.booking)+'" target="_blank" rel="noopener">Réserver ↗</a>':'')+
+      (v.parkingsInfo?' · <a href="'+esc(v.parkingsInfo)+'" target="_blank" rel="noopener">Tous les parkings ↗</a>':'')+
+      ' · le temps de route est calculé jusqu\u2019à ce parking.</p>'}
+  else h+='<p class="hint" style="margin:0">Parkings pas encore référencés pour cette station : le temps de route va jusqu\u2019au centre de la station.</p>';
+  return h+'</div>'}
 function links(f){
   const v=LINKS[f.id]||{},site=v.site||f.site||OFFICIAL[f.id];
   const it=(t,d,u,ok)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>'+esc(t)+' ↗</b>'+esc(d)+(ok?'':' <span class="hint">(recherche)</span>')+'</a>';
@@ -552,7 +572,7 @@ function links(f){
     it('Plan des pistes','Plan de la saison',v.map||gq(f.name+' plan des pistes'),!!v.map)+
     it('Ouverture du domaine','Pistes et remontées ouvertes',v.open||gq(f.name+' état des pistes ouverture remontées'),!!v.open)+
     it('Horaires des remontées',v.hours?'Remontée par remontée':'En général 9 h – 16 h 30',v.hours||gq(f.name+' horaires remontées mécaniques'),!!v.hours)+
-    '</div>'+(LINKS[f.id]&&LINKS_AT?'<p class="hint">Liens officiels vérifiés le '+esc(new Date(LINKS_AT+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))+'.</p>':'<p class="hint">Station pas encore référencée : les liens lancent une recherche ciblée.</p>');
+    '</div>'+parkBlock(f)+(LINKS[f.id]&&LINKS_AT?'<p class="hint">Liens officiels vérifiés le '+esc(new Date(LINKS_AT+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))+'.</p>':'<p class="hint">Station pas encore référencée : les liens lancent une recherche ciblée.</p>');
 }
 function wxTable(f,rs,bk){
   const w=WX[f.id];
@@ -593,18 +613,19 @@ function renderList(all,best){
   $('rank').innerHTML=items.map(({f,r},i)=>{
     const id=esc(f.id);
     if(!r)return '<article class="sta"><div class="hd"><span class="n">'+(i+1)+'</span><div class="mid"><h3>'+esc(f.name)+'</h3><span class="alt">Pas de prévision disponible.</span></div></div></article>';
-    const rs=all.filter(x=>x.f.id===f.id),hi=rs.reduce((a,b)=>b.total>a.total?b:a);
-    const bk=rs.length>1&&Math.abs(rs[0].total-rs[1].total)>=3?hi.day.k:null;
+    const rsAll=all.filter(x=>x.f.id===f.id),rs=VIEW==='best'?rsAll:rsAll.filter(x=>x.day.k===VIEW),hi=rsAll.reduce((a,b)=>b.total>a.total?b:a);
+    const bk=VIEW==='best'&&rs.length>1&&Math.abs(rs[0].total-rs[1].total)>=3?hi.day.k:null;
     const open=OPEN.has(f.id),P=PAN[f.id]||(PAN[f.id]={wx:true,nt:false,info:false}),L=liveFor(f.id);
     const tb=(k,l)=>'<button data-pan="'+k+'" data-f="'+id+'" aria-pressed="'+P[k]+'">'+l+'</button>';
-    const meta=f.base+' → '+f.top+' m'+(r.drive!=null?' · '+hm(r.drive)+' de route'+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':''):'')+
+    const PK=parkingOf(f),PA=passOf(f);
+    const meta=f.base+' → '+f.top+' m'+(r.drive!=null?' · '+hm(r.drive)+' de route'+(PK?' jusqu\u2019à '+PK.name.split(/[,(]/)[0].trim():'')+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':''):'')+(PA?' · forfait '+euro(PA.day)+(PA.season!=='2026-2027'?' ('+PA.season+')':''):'')+
       ' · soleil '+dec(r.t.sunH)+' h · rafales '+r0(r.t.gust)+' km/h · '+deg(r.t.tSki)+' en haut · neige '+(r.measured?'':'~')+r0(r.snB)+' / '+r0(r.snT)+' cm'+(r.measured?' mesurée':'')+' · pluie/neige '+snowLine(r);
     return '<article class="sta'+(open?' open':'')+'" data-f="'+id+'">'+
       '<div class="hd" role="button" tabindex="0" aria-expanded="'+open+'" data-toggle="'+id+'">'+
         '<span class="n">'+(i+1)+'</span>'+
         '<div class="mid"><h3>'+esc(f.name)+' '+liveDot(f)+(r.tags.length?'<span class="tags">'+r.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
           '<span class="alt">'+esc(meta)+(L?'<br>'+esc(liveLine(L)):'')+' · <a href="#" class="more" data-info="'+id+'" aria-expanded="'+P.info+'">'+(P.info?'− d’infos pratiques':'+ d’infos pratiques')+'</a></span></div>'+
-        '<span class="scr"><b>'+r0(r.total)+'</b><span>'+esc(r.day.label+(bk&&bk!==r.day.k?' · mieux '+rs.find(x=>x.day.k===bk).day.label.toLowerCase():''))+'</span></span>'+
+        '<span class="scr"><b>'+r0(r.total)+'</b><span>'+esc(r.day.label)+'</span></span>'+
         '<span class="chev" aria-hidden="true"></span>'+
         '<span class="gauge"><i style="width:'+clamp(r.total)+'%"></i></span>'+
       '</div>'+
@@ -620,6 +641,7 @@ $('rank').addEventListener('click',e=>{
   if(b){const P=PAN[b.dataset.f],k=b.dataset.pan,was=P[k];P.wx=false;P.nt=false;P[k]=!was;render();return}
   if(e.target.closest('a,button'))return;
   const h=e.target.closest('[data-toggle]');if(h)toggleSta(h.dataset.toggle)});
+$('rank').addEventListener('change',async e=>{const s=e.target.closest('[data-park]');if(!s)return;S.park=S.park||{};S.park[s.dataset.park]=s.value;save();try{await fetchDrives()}catch(e){}render()});
 $('rank').addEventListener('keydown',e=>{const h=e.target.closest('[data-toggle]');if(h&&e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleSta(h.dataset.toggle);setTimeout(()=>{const n=document.querySelector('[data-toggle="'+CSS.escape(h.dataset.toggle)+'"]');if(n)n.focus()},0)}});
 
 function renderFavs(){
