@@ -61,7 +61,7 @@ a{color:var(--blue)}
 .vvs{margin:8px 0 0;color:var(--mut);font-size:15px}
 .dd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:14px}.dd>span:first-child{color:var(--mut);margin-right:2px}
 .ddc{font-weight:600;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}.ddc.up{background:color-mix(in srgb,#16a34a 16%,transparent);color:light-dark(#11612f,#4ade80)}.ddc.dn{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a51c2b,#ff8a94)}
-.fig{position:relative;min-height:230px;border-radius:14px;background:rgba(255,255,255,.1)}
+.fig{position:relative;min-height:250px;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.1)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:600 14px Barlow,sans-serif;fill:#fff}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
@@ -142,6 +142,7 @@ details.fold>summary .rc{color:var(--mut);font-size:14px;text-align:right}
 .step.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .step.done .st{color:var(--mut)}
 details.fold.slim>summary{min-height:48px;padding-block:8px}details.fold.slim>summary h2{font-size:21px}
+body.nofav #sec-set{padding-top:clamp(20px,3.5vw,44px)!important}
 body.nofav #sec-rank,body.nofav #sec-data,body.nofav .nav a[href="#donnees"]{display:none}
 .why{margin-top:14px}.why>summary{font-size:17px}
 .chk{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0;color:#fff}
@@ -179,19 +180,17 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .msg{padding:12px 14px;border-radius:10px;background:var(--blue2);margin-bottom:12px}
 .msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
 details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.pre{border-top:1px solid var(--line);padding:clamp(22px,3vw,36px) max(4vw,16px) 8px}
-.prein{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:flex-start}
-.pl{margin:0;color:var(--mut);font-size:14px;font-weight:600}
-.pn{font-size:clamp(26px,4vw,34px);color:var(--ink);margin:2px 0 0}
-.pf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 28px;flex:1 1 460px;max-width:760px}
-.pf li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px;color:var(--ink)}
-.pf svg{width:18px;height:18px;margin-top:3px;color:var(--blue)}
-.pf small{display:block;color:var(--mut);font-size:13px}
-.chain{position:relative;background:var(--bg);margin-top:18px}
-.chain svg{display:block;width:100%;height:clamp(54px,7vw,90px)}
-.chl{position:relative;background:#1d4fd8;height:52px;color:#fff;overflow:hidden}
-.chl span{position:absolute;top:8px;transform:translateX(-50%);text-align:center;font:600 14px/1.15 Barlow,sans-serif;white-space:nowrap}
-.chl small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.hridge{background:var(--blue);line-height:0;margin-top:-2px}
+.hridge svg{display:block;width:100%;height:clamp(36px,6vw,70px)}
+.strate{padding:0 max(4vw,16px) 14px;border-bottom:1px solid var(--line)}
+.chl{position:relative;height:30px;overflow:hidden}.chl:empty{height:6px}
+.chl span{position:absolute;top:2px;transform:translateX(-50%);font:600 13px/1.1 Barlow,sans-serif;color:var(--ink);white-space:nowrap;text-align:center}
+.chl small{font-weight:500;color:var(--mut);font-size:12px;margin-left:4px}
+.pf{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.pf li{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.pf svg{width:16px;height:16px;color:var(--blue);flex:none}
+.pf small{color:var(--mut);font-size:13px}
+@media(max-width:600px){.pf{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.pf li{align-items:flex-start}.pf svg{margin-top:2px}.pf li>span{display:flex;flex-direction:column}}
 .foot{background:#0d1321;color:#c9d2e3}
 .foot a{color:#fff}
 .foot{position:relative;overflow:hidden}
@@ -211,7 +210,8 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 .src th{font-weight:600;white-space:nowrap}
 .src td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .src td.d{color:var(--mut)}
-@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}.fig{min-height:170px}}
+@media(max-width:600px){.src thead{display:none}.src,.src tbody,.src tr,.src th,.src td{display:block;width:100%}.src tr{padding:10px 0;border-bottom:1px solid var(--line)}.src th,.src td{border:0;padding:0}.src td.t{white-space:normal;margin-top:4px}.src td.t::before{content:"Mise à jour : ";font-weight:400;color:var(--mut)}}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}.fig{min-height:220px}}
 @media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr) 3.4em;gap:6px 10px}.ctl .lb{grid-column:1/-1}.ctl .stw{justify-self:end}.kpi{grid-column:1/-1;gap:4px 8px}.kpi b{font-size:19px}.kpi small{font-size:12px}}
 @media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr)}.step .btn{grid-row:auto;grid-column:2;justify-self:start}.dt th,.dt td{padding:6px 4px}.dt{font-size:13px}details.fold>summary{grid-template-columns:minmax(0,1fr) 20px}details.fold>summary .rc{grid-column:1;grid-row:2;text-align:left}details.fold>summary::after{grid-column:2}}
 @media(prefers-reduced-motion:no-preference){.sta .gauge i,.prog i{transition:width .5s ease}}
@@ -224,7 +224,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   <nav class="nav" id="nav" aria-label="Actions"><a href="#donnees">Données <small id="age"></small></a><a href="#reglages">Réglages</a><a href="#guide">Guide</a></nav>
 </div></header>
 <div class="stale" id="stale" hidden><div class="wrap"><span id="stxt"></span> <button class="btn sm" id="rf2">Actualiser maintenant</button></div></div>
-<section class="band top" id="top">
+<section class="band top" id="top" style="padding-bottom:12px">
   <div class="wrap">
     <p id="sub" style="margin-top:0">Prévisions samedi et dimanche, en bas et au sommet de tes stations.</p>
     <div class="verdict">
@@ -234,6 +234,8 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   </div>
 </section>
 
+<div class="hridge" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 70" preserveAspectRatio="none"></svg></div>
+<section class="strate" id="strate" aria-label="Ton week-end en bref"><div class="wrap"><div class="chl" id="chl" aria-hidden="true"></div><ul class="pf" id="pf"></ul></div></section>
 <main>
   <section class="band" id="sec-rank"><div class="wrap">
     <div id="note"></div>
@@ -262,7 +264,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     </details>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap">
+  <section class="band" id="sec-set" style="padding-top:0"><div class="wrap">
     <details class="fold" id="reglages">
       <summary><h2>Réglages</h2><span class="rc" id="ssum"></span></summary>
       <div class="fold-in">
@@ -320,11 +322,6 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     </details>
   </div></section>
 
-  <section class="pre" id="pre"><div class="wrap prein">
-    <div><p class="pl">Ton week-end</p><p class="big pn">Où skier ce week-end ?</p></div>
-    <ul class="pf" id="pf"></ul>
-  </div></section>
-  <div class="chain" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 90" preserveAspectRatio="none"></svg><div class="chl" id="chl"></div></div>
   <footer class="foot">
     <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
@@ -587,7 +584,8 @@ function renderHero(all,best){
     if(closest&&closest.f.id!==best.f.id)vs=closest.f.name+' est plus proche ('+hm(closest.drive)+' contre '+hm(best.drive)+') mais moins bien notée : '+r0(closest.total)+' contre '+r0(best.total)+'.';
     else vs='C’est aussi la plus proche : '+hm(best.drive)+' de route.'}
   const dd=other?(best.total-other.total):0;
-  const dayTxt=other?(dd<5?'Samedi ou dimanche, c’est presque pareil ici.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points.'):'';
+  const cmp=other?' ('+r0(best.total)+' contre '+r0(other.total)+')':'';
+  const dayTxt=other?(dd<5?'Samedi ou dimanche, c’est presque pareil ici'+cmp+'.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points'+cmp+'.'):'';
   h.innerHTML='<p class="vday">'+esc(best.day.label+' '+best.day.D.getDate())+' · note '+r0(best.total)+'/100</p><p class="big vname">'+esc(best.f.name)+'</p>'+
     '<div class="tags">'+best.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</div>'+
     '<p class="vwhy">'+esc(dayTxt)+'</p>'+(other?dayDiff(best,other):'')+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
@@ -597,11 +595,10 @@ function renderHero(all,best){
 function drawFig(r){
   const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   if(!r){s.innerHTML='';return}
-  const pad=16,yT=Math.max(H*.28,pad+56),yB=H-46,xT=W*.46,base=H-6,xBp=W*.28,yBp=yB-38,at=k=>yT+(yBp-yT)*k;
-  const ridge='M0 '+base+' L0 '+(yB+4)+' L'+(W*.12)+' '+(yB-14)+' L'+xBp+' '+yBp+' L'+(xT-30)+' '+at(.3)+' L'+xT+' '+yT+' L'+(xT+40)+' '+at(.15)+' L'+(W*.68)+' '+at(.5)+' L'+(W*.82)+' '+at(.35)+' L'+W+' '+at(.75)+' L'+W+' '+base+' Z';
+  const pad=16,yT=Math.max(H*.3,pad+50),xT=W*.55,base=H,xBp=W*.34,yBp=H-pad-76,at=k=>yT+(yBp-yT)*k;
+  const ridge='M0 '+base+' L0 '+(H-pad-62)+' L'+(W*.16)+' '+(H-pad-66)+' L'+xBp+' '+yBp+' L'+(xT-34)+' '+at(.3)+' L'+xT+' '+yT+' L'+(xT+40)+' '+at(.15)+' L'+(W*.74)+' '+at(.5)+' L'+(W*.86)+' '+at(.35)+' L'+W+' '+at(.7)+' L'+W+' '+base+' Z';
   const sunR=10+r.t.sunH*2.2;
-  const narrow=W<420;
-  const tline=p=>narrow?deg(p.tMin)+'/'+deg(p.tMax)+' · '+r0(p.gust)+' km/h':deg(p.tMin)+' / '+deg(p.tMax)+' · ressenti '+deg(p.fSki)+' · rafales '+r0(p.gust)+' km/h';
+    const tline=p=>deg(p.tMin)+' / '+deg(p.tMax)+' · rafales '+r0(p.gust)+' km/h',fline=p=>'ressenti '+deg(p.fMin)+' / '+deg(p.fMax);
   const cx=W-pad-30,cy=pad+30,cl=clamp((r.t.cloud-30)/60,0,1);
   const cloud=cl>0?'<g fill="#e8eefc" opacity="'+(.35+.6*cl).toFixed(2)+'"><ellipse cx="'+(cx-14)+'" cy="'+(cy+14)+'" rx="26" ry="11"/><ellipse cx="'+(cx-2)+'" cy="'+(cy+6)+'" rx="15" ry="12"/><ellipse cx="'+(cx+16)+'" cy="'+(cy+15)+'" rx="18" ry="9"/></g>':'';
   const yA=a=>yBp+(a-r.f.base)/((r.f.top-r.f.base)||1)*(yT-yBp),L=r.t.fl>0?Math.max(0,Math.round((r.t.fl-300)/100)*100):null;
@@ -613,8 +610,8 @@ function drawFig(r){
   s.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+sunR+'" fill="#ffc21a" opacity="'+(.3+.7*(1-r.t.cloud/100)).toFixed(2)+'"/>'+cloud+
     '<path d="'+ridge+'" fill="rgba(255,255,255,.92)"/><path d="'+ridge+'" fill="none" stroke="rgba(13,19,33,.15)"/>'+rain+
     '<circle cx="'+xT+'" cy="'+yT+'" r="6" fill="'+dc(topBad)+'" stroke="#fff" stroke-width="2"/><circle cx="'+xBp+'" cy="'+yBp+'" r="6" fill="'+dc(baseBad)+'" stroke="#fff" stroke-width="2"/>'+
-    '<text x="'+pad+'" y="'+(pad+12)+'">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+pad+'" y="'+(pad+30)+'" style="font-weight:500">'+esc(tline(r.t))+'</text>'+
-    '<text x="'+pad+'" y="'+(H-pad-18)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+pad+'" y="'+(H-pad)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text>';
+    '<text x="'+pad+'" y="'+(pad+12)+'">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+pad+'" y="'+(pad+30)+'" style="font-weight:500">'+esc(tline(r.t))+'</text><text x="'+pad+'" y="'+(pad+47)+'" style="font-weight:500;opacity:.85">'+esc(fline(r.t))+'</text>'+
+    '<text x="'+pad+'" y="'+(H-pad-35)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+pad+'" y="'+(H-pad-17)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text><text x="'+pad+'" y="'+(H-pad)+'" style="fill:#3d4659;font-weight:500">'+esc(fline(r.b))+'</text>';
 }
 const ro=new ResizeObserver(()=>{const all=allScores();if(all.length)drawFig(bestOf(all))});
 ro.observe($('fig'));
@@ -860,22 +857,23 @@ const IC={pin:'<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10Z" fill
 const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 /* pre-footer recap + the chain of favourite summits */
 function renderPre(){
-  const n=S.favs.length,li=(k,a,b)=>'<li>'+ic(k)+'<span>'+a+(b?'<small>'+b+'</small>':'')+'</span></li>';
+  const n=S.favs.length,li=(k,a,b)=>'<li>'+ic(k)+'<span>'+a+(b?' <small>'+b+'</small>':'')+'</span></li>';
+  const nl=Object.keys(LIVE).length;
   $('pf').innerHTML=
-    li('pin',S.addr?esc(S.addr.label.split(',')[0]):'Pas encore de départ',S.addr?'ton point de départ':'<a href="#reglages">l’indiquer</a>')+
-    li('mtn',n?esc(n+' station'+(n>1?'s':'')+' suivie'+(n>1?'s':'')):'Aucune station',n?esc(S.favs.map(f=>f.name).join(', ')):'<a href="#reglages">en ajouter une</a>')+
-    li('clk',updAt?'Météo de '+fmtT(updAt):'Météo pas encore chargée','Open-Meteo, au bas et au sommet')+
-    li('snow',Object.keys(LIVE).length&&LIVE_AT?'Bulletin des pistes de '+fmtT(new Date(LIVE_AT)):'Pas encore de bulletin',Object.keys(LIVE).length+' stations relevées');
-  const pk=n?[...S.favs].slice(0,8):[{name:'',top:2400},{name:'',top:2900},{name:'',top:2100},{name:'',top:2700}];
+    li('pin',S.addr?esc(S.addr.label.split(',')[0]):'<a href="#reglages">Indique ton départ</a>',S.addr?'départ':'')+
+    li('mtn',n?esc(n+' station'+(n>1?'s':'')):'<a href="#reglages">Ajoute une station</a>',n?'comparée'+(n>1?'s':''):'')+
+    li('clk',updAt?'Météo de '+fmtT(updAt):'Météo en attente','Open-Meteo')+
+    li('snow',nl&&LIVE_AT?'Bulletin de '+fmtT(new Date(LIVE_AT)):'Pas de bulletin',nl?nl+' stations':'');
+  const pk=n?[...S.favs].slice(0,8):[{top:2300},{top:2800},{top:2100},{top:2600},{top:2400}];
   const mx=Math.max(...pk.map(f=>f.top)),mn=Math.min(...pk.map(f=>f.top)),m=pk.length;
-  const X=i=>(i+.5)/m*1000,Y=f=>58-(mx>mn?(f.top-mn)/(mx-mn):1)*46;
-  let front='M0 90 L0 80',back='M0 90 L0 66';
+  const X=i=>(i+.5)/m*1000,Y=f=>40-(mx>mn?(f.top-mn)/(mx-mn):1)*34;
+  let front='M0 70 L0 60',back='M0 70 L0 48';
   pk.forEach((f,i)=>{const x=X(i),y=Y(f),w=1000/m;
-    front+=' L'+(x-w*.42).toFixed(1)+' '+(84-(i%2)*4)+' L'+(x-w*.16).toFixed(1)+' '+(y+20).toFixed(1)+' L'+(x-w*.04).toFixed(1)+' '+(y+6).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+w*.07).toFixed(1)+' '+(y+12).toFixed(1)+' L'+(x+w*.22).toFixed(1)+' '+(y+26).toFixed(1);
-    back+=' L'+(x-w*.5).toFixed(1)+' '+(70-(i%3)*5)+' L'+(x-w*.24).toFixed(1)+' '+(y+10).toFixed(1)+' L'+(x-w*.1).toFixed(1)+' '+(y-4).toFixed(1)+' L'+(x+w*.2).toFixed(1)+' '+(y+16).toFixed(1)});
-  front+=' L1000 82 L1000 90 Z';back+=' L1000 64 L1000 90 Z';
-  $('chain').innerHTML='<path d="'+back+'" fill="#1640b0"/><path d="'+front+'" fill="#1d4fd8"/>';
-  const room=(innerWidth||1000)/m>=120;
+    front+=' L'+(x-w*.42).toFixed(1)+' '+(64-(i%2)*4)+' L'+(x-w*.16).toFixed(1)+' '+(y+18).toFixed(1)+' L'+(x-w*.04).toFixed(1)+' '+(y+5).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+w*.07).toFixed(1)+' '+(y+10).toFixed(1)+' L'+(x+w*.22).toFixed(1)+' '+(y+22).toFixed(1);
+    back+=' L'+(x-w*.5).toFixed(1)+' '+(52-(i%3)*4)+' L'+(x-w*.24).toFixed(1)+' '+(y+8).toFixed(1)+' L'+(x-w*.1).toFixed(1)+' '+(y-4).toFixed(1)+' L'+(x+w*.2).toFixed(1)+' '+(y+14).toFixed(1)});
+  front+=' L1000 62 L1000 70 Z';back+=' L1000 46 L1000 70 Z';
+  $('chain').innerHTML='<path d="'+back+'" style="fill:color-mix(in srgb,var(--bg) 35%,var(--blue))"/><path d="'+front+'" style="fill:var(--bg)"/>';
+  const room=(document.documentElement.clientWidth||1000)/m>=120;
   $('chl').innerHTML=n&&room?pk.map((f,i)=>'<span style="left:'+(X(i)/10)+'%">'+esc(f.name)+'<small>'+esc(f.top.toLocaleString('fr-FR'))+' m</small></span>').join(''):'';
 }
 addEventListener('resize',()=>{clearTimeout(window.__rp);window.__rp=setTimeout(renderPre,150)});
