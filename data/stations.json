@@ -89,12 +89,6 @@
         "code": "chatel"
       }
     },
-    "morzine": {
-      "live": {
-        "type": "lumiplan",
-        "code": "morzine"
-      }
-    },
     "avoriaz": {
       "live": {
         "type": "woody",

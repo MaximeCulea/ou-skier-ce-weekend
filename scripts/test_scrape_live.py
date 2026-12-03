@@ -98,6 +98,19 @@ class TestWoody(unittest.TestCase):
         self.assertEqual(self.r["hours"], {"from": "09:00", "to": "16:30"})
 
 
+class TestCleaning(unittest.TestCase):
+    def test_zero_snow_means_missing(self):
+        self.assertEqual(s.snow_summary([{"alt": 1040, "cm": 0}, {"alt": 2500, "cm": 0}])["snow"], [])
+        r = s.snow_summary([{"alt": 1650, "cm": 57}, {"alt": 1900, "cm": 0}])
+        self.assertEqual((r["snowBase"], r["snowTop"]), (57, 57))
+        r = s.snow_summary([{"alt": 1000, "cm": 0}, {"alt": 2100, "cm": 145}])
+        self.assertEqual((r["snowBase"], r["snowTop"]), (0, 145))
+
+    def test_hours_keep_daytime_skiing_only(self):
+        self.assertEqual(s.span_hours([("06:00", "23:30"), ("08:45", "16:30"), ("09:00", "17:00")]), {"from": "08:45", "to": "17:00"})
+        self.assertIsNone(s.span_hours([("18:00", "21:00")]))
+
+
 class TestScrape(unittest.TestCase):
     def test_errors_do_not_block_other_stations(self):
         pages = {"https://bulletinv3.lumiplan.pro/bulletin.php?station=ok&lang=fr": LUMIPLAN}

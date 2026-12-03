@@ -44,7 +44,8 @@ def iso(d):
 
 
 def span_hours(pairs):
-    pairs = [p for p in pairs if p[0] and p[1]]
+    # Horaires de ski de jour uniquement : écarte navettes, ski de nuit et remontées piétonnes.
+    pairs = [p for p in pairs if p[0] and p[1] and "07:30" <= p[0] <= "10:30" and "14:30" <= p[1] <= "18:00"]
     if not pairs:
         return None
     return {"from": min(p[0] for p in pairs), "to": max(p[1] for p in pairs)}
@@ -52,6 +53,16 @@ def span_hours(pairs):
 
 def snow_summary(snow):
     snow = sorted(snow, key=lambda s: s["alt"])
+    # Un 0 au-dessus d'une altitude enneigée, ou des 0 partout, veut dire « non renseigné ».
+    lower_snow = False
+    kept = []
+    for s in snow:
+        if s["cm"] > 0:
+            lower_snow = True
+            kept.append(s)
+        elif not lower_snow:
+            kept.append(s)
+    snow = kept if any(s["cm"] > 0 for s in kept) else []
     out = {"snow": snow, "snowBase": None, "snowTop": None}
     if snow:
         out["snowBase"] = snow[0]["cm"]
