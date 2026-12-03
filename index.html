@@ -179,10 +179,31 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .msg{padding:12px 14px;border-radius:10px;background:var(--blue2);margin-bottom:12px}
 .msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
 details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.pre{border-top:1px solid var(--line);padding:clamp(22px,3vw,36px) max(4vw,16px) 8px}
+.prein{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:flex-start}
+.pl{margin:0;color:var(--mut);font-size:14px;font-weight:600}
+.pn{font-size:clamp(26px,4vw,34px);color:var(--ink);margin:2px 0 0}
+.pf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 28px;flex:1 1 460px;max-width:760px}
+.pf li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px;color:var(--ink)}
+.pf svg{width:18px;height:18px;margin-top:3px;color:var(--blue)}
+.pf small{display:block;color:var(--mut);font-size:13px}
+.chain{position:relative;background:var(--bg);margin-top:18px}
+.chain svg{display:block;width:100%;height:clamp(54px,7vw,90px)}
+.chl{position:relative;background:#1d4fd8;height:52px;color:#fff;overflow:hidden}
+.chl span{position:absolute;top:8px;transform:translateX(-50%);text-align:center;font:600 14px/1.15 Barlow,sans-serif;white-space:nowrap}
+.chl small{display:block;font-weight:500;opacity:.8;font-size:12px}
 .foot{background:#0d1321;color:#c9d2e3}
 .foot a{color:#fff}
-.credit{font-size:15px;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.credit svg{width:28px;height:28px;border-radius:8px}
+.fin{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:28px max(4vw,16px) 40px;overflow:hidden}
+.fb{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.fb>svg{width:44px;height:44px;border-radius:12px;flex:none}
+.fl{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;font:700 20px "Barlow Condensed",sans-serif;align-items:center}
+.fl a{text-decoration:none}.fl a:hover{text-decoration:underline}.fl span{opacity:.4;font-weight:400}
+.fs{margin:4px 0 0;font-size:14px}
+.gh{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:0 14px;min-height:44px;text-decoration:none;font-weight:600}
+.gh svg{width:20px;height:20px}
+.fm{position:absolute;bottom:0;width:260px;height:104px;fill:rgba(255,255,255,.045)}.fm.l{left:-20px}.fm.r{right:-20px}
+.fc{background:#080c16;color:#8d98ad;font-size:13px;padding:12px max(4vw,16px);text-align:center}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);vertical-align:middle;margin-left:4px;position:relative;cursor:help;box-shadow:0 0 0 3px color-mix(in srgb,var(--line) 40%,transparent)}
 .dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
 .dot:hover::after,.dot:focus::after{content:attr(data-tip);position:absolute;left:-6px;top:calc(100% + 8px);width:max-content;max-width:min(260px,70vw);background:#0d1321;color:#fff;font:500 13px/1.35 Barlow,sans-serif;padding:6px 10px;border-radius:8px;z-index:5;white-space:normal;letter-spacing:0}
@@ -301,9 +322,20 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     </details>
   </div></section>
 
-  <footer class="band foot"><div class="wrap">
-    <p class="credit"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><span>Imaginé et conçu par <a href="https://github.com/MaximeCulea">Maxime Culea</a></span><span>·</span><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend">Code source</a><span>·</span><span>Saison 2026-2027</span></p>
-  </div></footer>
+  <section class="pre" id="pre"><div class="wrap prein">
+    <div><p class="pl">Ton week-end</p><p class="big pn">Où skier ce week-end ?</p></div>
+    <ul class="pf" id="pf"></ul>
+  </div></section>
+  <div class="chain" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 90" preserveAspectRatio="none"></svg><div class="chl" id="chl"></div></div>
+  <footer class="foot">
+    <div class="wrap fin">
+      <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fl"><a href="#donnees">Données</a><span>/</span><a href="#reglages">Réglages</a><span>/</span><a href="#guide">Guide</a></p>
+        <p class="fs">Imaginé et conçu par <a href="https://github.com/MaximeCulea">Maxime Culea</a>, en Haute-Savoie.</p></div></div>
+      <a class="gh" href="https://github.com/MaximeCulea/ou-skier-ce-weekend"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Code source</a>
+      <svg class="fm l" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 120V70l40-30 30 22 50-52 60 60 40-24 80 74Z"/></svg><svg class="fm r" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 120l70-56 40 26 60-70 50 46 30-18 50 44v28Z"/></svg>
+    </div>
+    <div class="fc"><div class="wrap">Saison 2026-2027 · météo Open-Meteo, trajets OSRM, bulletins des pistes Lumiplan et Portes du Soleil</div></div>
+  </footer>
 </main>
 
 <script>
@@ -524,7 +556,7 @@ function render(){
   const best=all.length?bestOf(all):null;
   if(!VIEW&&best)VIEW=best.day.k;
   ['best','sat','sun'].forEach(j=>{$('v-'+j).setAttribute('aria-pressed',j===VIEW);if(j!=='best'){const d=DAYS.find(x=>x.k===j);$('v-'+j).textContent=d.label+' '+d.D.getDate()+(best&&best.day.k===j?' · conseillé':'')}});
-  renderHero(all,best);renderList(all,best);renderFavs();renderGuide();renderSum();
+  renderHero(all,best);renderList(all,best);renderPre();renderFavs();renderGuide();renderSum();
   const n=[];
   if(!S.addr&&S.favs.length)n.push('Ajoute ton point de départ dans Réglages pour tenir compte du temps de route.');
   if(WE.ahead>5)n.push('Le week-end est encore loin : prévision à confirmer d’ici jeudi.');
@@ -569,14 +601,14 @@ function renderHero(all,best){
 function drawFig(r){
   const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   if(!r){s.innerHTML='';return}
-  const pad=16,yT=H*.28,yB=H-46,xT=W*.42,base=H-6;
-  const ridge='M0 '+base+' L0 '+(yB+8)+' L'+(W*.12)+' '+(yB-6)+' L'+(W*.24)+' '+(yB-30)+' L'+(xT-30)+' '+(yT+40)+' L'+xT+' '+yT+' L'+(xT+40)+' '+(yT+34)+' L'+(W*.68)+' '+(yT+70)+' L'+(W*.82)+' '+(yT+48)+' L'+W+' '+(yT+90)+' L'+W+' '+base+' Z';
+  const pad=16,yT=Math.max(H*.28,pad+56),yB=H-46,xT=W*.46,base=H-6,xBp=W*.28,yBp=yB-38,at=k=>yT+(yBp-yT)*k;
+  const ridge='M0 '+base+' L0 '+(yB+4)+' L'+(W*.12)+' '+(yB-14)+' L'+xBp+' '+yBp+' L'+(xT-30)+' '+at(.3)+' L'+xT+' '+yT+' L'+(xT+40)+' '+at(.15)+' L'+(W*.68)+' '+at(.5)+' L'+(W*.82)+' '+at(.35)+' L'+W+' '+at(.75)+' L'+W+' '+base+' Z';
   const sunR=10+r.t.sunH*2.2;
   const narrow=W<420;
   const tline=p=>narrow?deg(p.tMin)+'/'+deg(p.tMax)+' · '+r0(p.gust)+' km/h':deg(p.tMin)+' / '+deg(p.tMax)+' · ressenti '+deg(p.fSki)+' · rafales '+r0(p.gust)+' km/h';
   const cx=W-pad-30,cy=pad+30,cl=clamp((r.t.cloud-30)/60,0,1);
   const cloud=cl>0?'<g fill="#e8eefc" opacity="'+(.35+.6*cl).toFixed(2)+'"><ellipse cx="'+(cx-14)+'" cy="'+(cy+14)+'" rx="26" ry="11"/><ellipse cx="'+(cx-2)+'" cy="'+(cy+6)+'" rx="15" ry="12"/><ellipse cx="'+(cx+16)+'" cy="'+(cy+15)+'" rx="18" ry="9"/></g>':'';
-  const yBp=yB-6,yA=a=>yBp+(a-r.f.base)/((r.f.top-r.f.base)||1)*(yT-yBp),L=r.t.fl>0?Math.max(0,Math.round((r.t.fl-300)/100)*100):null;
+  const yA=a=>yBp+(a-r.f.base)/((r.f.top-r.f.base)||1)*(yT-yBp),L=r.t.fl>0?Math.max(0,Math.round((r.t.fl-300)/100)*100):null;
   let rain='';
   if(L!=null&&L>r.f.base){const y=L>=r.f.top?yT-14:yA(L),lab=L>=r.f.top?'Pluie jusqu’au sommet':'Pluie/neige ~'+L.toLocaleString('fr-FR')+' m';const ly=y<pad+76?19:-9;
     rain='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(13,19,33,.45)" stroke-width="3"/><line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/>'+
@@ -584,7 +616,7 @@ function drawFig(r){
   const topBad=r.windF<1,baseBad=r.snowF<1||(r.b.precip>1&&r.b.tSki>1)||r.b.tMax>6,dc=b=>b?'#d62839':'#16a34a';
   s.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+sunR+'" fill="#ffc21a" opacity="'+(.3+.7*(1-r.t.cloud/100)).toFixed(2)+'"/>'+cloud+
     '<path d="'+ridge+'" fill="rgba(255,255,255,.92)"/><path d="'+ridge+'" fill="none" stroke="rgba(13,19,33,.15)"/>'+rain+
-    '<circle cx="'+xT+'" cy="'+yT+'" r="6" fill="'+dc(topBad)+'" stroke="#fff" stroke-width="2"/><circle cx="'+(W*.12)+'" cy="'+yBp+'" r="6" fill="'+dc(baseBad)+'" stroke="#fff" stroke-width="2"/>'+
+    '<circle cx="'+xT+'" cy="'+yT+'" r="6" fill="'+dc(topBad)+'" stroke="#fff" stroke-width="2"/><circle cx="'+xBp+'" cy="'+yBp+'" r="6" fill="'+dc(baseBad)+'" stroke="#fff" stroke-width="2"/>'+
     '<text x="'+pad+'" y="'+(pad+12)+'">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+pad+'" y="'+(pad+30)+'" style="font-weight:500">'+esc(tline(r.t))+'</text>'+
     '<text x="'+pad+'" y="'+(H-pad-18)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+pad+'" y="'+(H-pad)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text>';
 }
@@ -825,8 +857,34 @@ function renderSrc(){
    ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : chaque matin, deux fois le jeudi, à 7 h, 9 h, 13 h et 19 h du vendredi au dimanche ('+nLive+' stations)',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
 }
+const IC={pin:'<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="2" fill="currentColor"/>',
+  mtn:'<path d="M3 19 9.5 8l3.5 5.5L15.5 10 21 19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  clk:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
+/* pre-footer recap + the chain of favourite summits */
+function renderPre(){
+  const n=S.favs.length,li=(k,a,b)=>'<li>'+ic(k)+'<span>'+a+(b?'<small>'+b+'</small>':'')+'</span></li>';
+  $('pf').innerHTML=
+    li('pin',S.addr?esc(S.addr.label.split(',')[0]):'Pas encore de départ',S.addr?'ton point de départ':'<a href="#reglages">l’indiquer</a>')+
+    li('mtn',n?esc(n+' station'+(n>1?'s':'')+' suivie'+(n>1?'s':'')):'Aucune station',n?esc(S.favs.map(f=>f.name).join(', ')):'<a href="#reglages">en ajouter une</a>')+
+    li('clk',updAt?'Météo de '+fmtT(updAt):'Météo pas encore chargée','Open-Meteo, au bas et au sommet')+
+    li('snow',Object.keys(LIVE).length&&LIVE_AT?'Bulletin des pistes de '+fmtT(new Date(LIVE_AT)):'Pas encore de bulletin',Object.keys(LIVE).length+' stations relevées');
+  const pk=n?[...S.favs].slice(0,8):[{name:'',top:2400},{name:'',top:2900},{name:'',top:2100},{name:'',top:2700}];
+  const mx=Math.max(...pk.map(f=>f.top)),mn=Math.min(...pk.map(f=>f.top)),m=pk.length;
+  const X=i=>(i+.5)/m*1000,Y=f=>58-(mx>mn?(f.top-mn)/(mx-mn):1)*46;
+  let front='M0 90 L0 80',back='M0 90 L0 66';
+  pk.forEach((f,i)=>{const x=X(i),y=Y(f),w=1000/m;
+    front+=' L'+(x-w*.42).toFixed(1)+' '+(84-(i%2)*4)+' L'+(x-w*.16).toFixed(1)+' '+(y+20).toFixed(1)+' L'+(x-w*.04).toFixed(1)+' '+(y+6).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+w*.07).toFixed(1)+' '+(y+12).toFixed(1)+' L'+(x+w*.22).toFixed(1)+' '+(y+26).toFixed(1);
+    back+=' L'+(x-w*.5).toFixed(1)+' '+(70-(i%3)*5)+' L'+(x-w*.24).toFixed(1)+' '+(y+10).toFixed(1)+' L'+(x-w*.1).toFixed(1)+' '+(y-4).toFixed(1)+' L'+(x+w*.2).toFixed(1)+' '+(y+16).toFixed(1)});
+  front+=' L1000 82 L1000 90 Z';back+=' L1000 64 L1000 90 Z';
+  $('chain').innerHTML='<path d="'+back+'" fill="#1640b0"/><path d="'+front+'" fill="#1d4fd8"/>';
+  const room=(innerWidth||1000)/m>=120;
+  $('chl').innerHTML=n&&room?pk.map((f,i)=>'<span style="left:'+(X(i)/10)+'%">'+esc(f.name)+'<small>'+esc(f.top.toLocaleString('fr-FR'))+' m</small></span>').join(''):'';
+}
+addEventListener('resize',()=>{clearTimeout(window.__rp);window.__rp=setTimeout(renderPre,150)});
 function tick(){
-  renderSrc();
+  renderSrc();renderPre();
   $('dsum').textContent=updAt?'Météo récupérée à '+fmtT(updAt)+(LINKS_AT?' · liens vérifiés le '+fmtD2(LINKS_AT):''):'';
   $('dage').textContent=updAt?'Dernière récupération de la météo : '+fmtT(updAt)+'.':'';
   if(!updAt){$('age').textContent='';$('stale').hidden=true;return}
