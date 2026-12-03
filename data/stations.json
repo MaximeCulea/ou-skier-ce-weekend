@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-03",
+  "note": "Liens pratiques vérifiés sur les sites officiels. lumiplan = code du bulletin Lumiplan de la station (ouverture en direct, étape 2).",
+  "stations": {
+    "flaine": {
+      "site": "https://www.flaine.com",
+      "pass": "https://www.grand-massif.com/en/skipass-prices/",
+      "map": "https://www.flaine.com/en/piste-map/",
+      "open": "https://www.flaine.com/en/weather-opening/",
+      "hours": "https://bulletinv3.lumiplan.pro/bulletin.php?station=flaine&lang=fr&isSoir=false&isMarge=false",
+      "lumiplan": "flaine"
+    },
+    "les-carroz": {
+      "site": "https://lescarroz.com",
+      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+    },
+    "samoens": {
+      "site": "https://samoens.com",
+      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+    },
+    "morillon": {
+      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+    },
+    "le-grand-bornand": {
+      "site": "https://www.legrandbornand.com",
+      "pass": "https://pass.legrandbornand.com/fr/",
+      "map": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
+      "open": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
+      "hours": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/"
+    },
+    "la-clusaz": {
+      "site": "https://www.laclusaz.com",
+      "pass": "https://forfait.laclusaz.com/en/",
+      "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
+      "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
+      "hours": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
+      "lumiplan": "clusaz"
+    },
+    "manigod": {
+      "pass": "https://forfait.laclusaz.com/en/",
+      "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
+      "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr"
+    },
+    "les-saisies": {
+      "site": "https://www.lessaisies.com",
+      "pass": "https://skipass.lessaisies.com/",
+      "map": "https://www.lessaisies.com/plans-station-et-pistes/",
+      "open": "https://www.lessaisies.com/infos-live/",
+      "hours": "https://www.lessaisies.com/decouvrir/le-ski-alpin-pour-tous/remontees-mecaniques-hiver/"
+    },
+    "megeve": {
+      "pass": "https://forfait.megeve.com/hiver/"
+    },
+    "les-gets": {
+      "site": "https://www.lesgets.com",
+      "pass": "https://pass.lesgets.com/"
+    }
+  }
+}

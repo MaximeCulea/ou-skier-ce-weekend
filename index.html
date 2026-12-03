@@ -519,10 +519,9 @@ function renderRank(all){
 }
 
 function gq(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
-/* verified links (checked 2026-12-03); others fall back to targeted searches */
-const LINKS={
- "flaine":{site:"https://www.flaine.com",pass:"https://www.grand-massif.com/en/skipass-prices/",map:"https://www.flaine.com/en/piste-map/",open:"https://www.flaine.com/en/weather-opening/"},
- "le-grand-bornand":{site:"https://www.legrandbornand.com",pass:"https://pass.legrandbornand.com/fr/",map:"https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",open:"https://en.legrandbornand.com/slopes-and-ski-lifts-openings/"}};
+/* verified links live in data/stations.json (same origin); unknown ones fall back to targeted searches */
+let LINKS={},LINKS_AT=null;
+fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.stations){LINKS=j.stations;LINKS_AT=j.checked;if(WX)render()}}).catch(()=>{});
 function links(f){
   const v=LINKS[f.id]||{},site=v.site||f.site||OFFICIAL[f.id];
   const it=(t,d,u,ok)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>'+esc(t)+' ↗</b>'+esc(d)+(ok?'':' <span class="hint">(recherche)</span>')+'</a>';
@@ -531,8 +530,8 @@ function links(f){
     it('Forfaits en ligne','Acheter ou recharger',v.pass||gq(f.name+' forfait ski achat en ligne site officiel'),!!v.pass)+
     it('Plan des pistes','Plan de la saison',v.map||gq(f.name+' plan des pistes'),!!v.map)+
     it('Ouverture du domaine','Pistes et remontées ouvertes',v.open||gq(f.name+' état des pistes ouverture remontées'),!!v.open)+
-    it('Horaires des remontées','En général 9 h – 16 h 30',v.hours||v.open||gq(f.name+' horaires remontées mécaniques'),!!(v.hours||v.open))+
-    '</div>';
+    it('Horaires des remontées',v.hours?'Remontée par remontée':'En général 9 h – 16 h 30',v.hours||gq(f.name+' horaires remontées mécaniques'),!!v.hours)+
+    '</div>'+(LINKS[f.id]&&LINKS_AT?'<p class="hint">Liens officiels vérifiés le '+esc(new Date(LINKS_AT+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))+'.</p>':'<p class="hint">Station pas encore référencée : les liens lancent une recherche ciblée.</p>');
 }
 function wxTable(f,rs,bk){
   const w=WX[f.id];
