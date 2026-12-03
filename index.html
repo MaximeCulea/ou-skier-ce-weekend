@@ -59,6 +59,8 @@ a{color:var(--blue)}
 .vname{font-size:clamp(40px,7vw,64px);margin:4px 0}
 .vwhy{margin:10px 0 0}
 .vvs{margin:8px 0 0;color:var(--mut);font-size:15px}
+.dd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:14px}.dd>span:first-child{color:var(--mut);margin-right:2px}
+.ddc{font-weight:600;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}.ddc.up{background:color-mix(in srgb,#16a34a 16%,transparent);color:light-dark(#11612f,#4ade80)}.ddc.dn{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a51c2b,#ff8a94)}
 .fig{position:relative;min-height:230px;border-radius:14px;background:rgba(255,255,255,.1)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:600 14px Barlow,sans-serif;fill:#fff}
@@ -533,6 +535,16 @@ function renderSum(){
   $('ssum').textContent=S.favs.length+' station'+(S.favs.length>1?'s':'')+' · '+a+' · '+CRIT.map(([k,l])=>l+' '+S.w[k]).join(' · ')+' · rafales max '+S.g.gust+' · neige '+S.g.snow+' à '+S.g.enough+' cm';
 }
 
+/* why one day beats the other: points won or lost per criterion */
+function dayDiff(a,b){
+  const F=(a.windF*a.snowF+b.windF*b.snowF)/2,KS={sun:'sSun',wind:'sWind',cold:'sCold',snow:'sSnow'};
+  const parts=CRIT.map(([k,l])=>[l,S.w[k]*(a[KS[k]]-b[KS[k]])/100*F]);
+  const bm=(a.base+b.base)/2;
+  if(a.windF!==b.windF)parts.push(['Rafales (seuil)',bm*(a.windF-b.windF)]);
+  if(a.snowF!==b.snowF)parts.push(['Neige (seuil)',bm*(a.snowF-b.snowF)]);
+  const shown=parts.filter(([,v])=>Math.abs(v)>=.5).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+  if(!shown.length)return '';
+  return '<p class="dd"><span>'+esc(a.day.label)+' face à '+esc(b.day.label.toLowerCase())+'</span>'+shown.map(([l,v])=>'<span class="ddc '+(v>0?'up':'dn')+'">'+esc(l)+' '+(v>0?'+':'−')+Math.max(1,r0(Math.abs(v)))+'</span>').join('')+'</p>'}
 function renderHero(all,best){
   const h=$('hero');
   document.querySelector('.verdict').classList.toggle('empty',!S.favs.length);document.body.classList.toggle('nofav',!S.favs.length);
@@ -550,7 +562,7 @@ function renderHero(all,best){
   const dayTxt=other?(dd<5?'Samedi ou dimanche, c’est presque pareil ici.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points.'):'';
   h.innerHTML='<p class="vday">'+esc(best.day.label+' '+best.day.D.getDate())+' · note '+r0(best.total)+'/100</p><p class="big vname">'+esc(best.f.name)+'</p>'+
     '<div class="tags">'+best.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</div>'+
-    '<p class="vwhy">'+esc(dayTxt)+'</p>'+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
+    '<p class="vwhy">'+esc(dayTxt)+'</p>'+(other?dayDiff(best,other):'')+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
   drawFig(best);
 }
 
@@ -560,7 +572,7 @@ function drawFig(r){
   const pad=16,yT=H*.28,yB=H-46,xT=W*.42,base=H-6;
   const ridge='M0 '+base+' L0 '+(yB+8)+' L'+(W*.12)+' '+(yB-6)+' L'+(W*.24)+' '+(yB-30)+' L'+(xT-30)+' '+(yT+40)+' L'+xT+' '+yT+' L'+(xT+40)+' '+(yT+34)+' L'+(W*.68)+' '+(yT+70)+' L'+(W*.82)+' '+(yT+48)+' L'+W+' '+(yT+90)+' L'+W+' '+base+' Z';
   const sunR=10+r.t.sunH*2.2;
-  const narrow=W<520,xb=W*.14;
+  const narrow=W<420;
   const tline=p=>narrow?deg(p.tMin)+'/'+deg(p.tMax)+' · '+r0(p.gust)+' km/h':deg(p.tMin)+' / '+deg(p.tMax)+' · ressenti '+deg(p.fSki)+' · rafales '+r0(p.gust)+' km/h';
   const cx=W-pad-30,cy=pad+30,cl=clamp((r.t.cloud-30)/60,0,1);
   const cloud=cl>0?'<g fill="#e8eefc" opacity="'+(.35+.6*cl).toFixed(2)+'"><ellipse cx="'+(cx-14)+'" cy="'+(cy+14)+'" rx="26" ry="11"/><ellipse cx="'+(cx-2)+'" cy="'+(cy+6)+'" rx="15" ry="12"/><ellipse cx="'+(cx+16)+'" cy="'+(cy+15)+'" rx="18" ry="9"/></g>':'';
@@ -573,8 +585,8 @@ function drawFig(r){
   s.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+sunR+'" fill="#ffc21a" opacity="'+(.3+.7*(1-r.t.cloud/100)).toFixed(2)+'"/>'+cloud+
     '<path d="'+ridge+'" fill="rgba(255,255,255,.92)"/><path d="'+ridge+'" fill="none" stroke="rgba(13,19,33,.15)"/>'+rain+
     '<circle cx="'+xT+'" cy="'+yT+'" r="6" fill="'+dc(topBad)+'" stroke="#fff" stroke-width="2"/><circle cx="'+(W*.12)+'" cy="'+yBp+'" r="6" fill="'+dc(baseBad)+'" stroke="#fff" stroke-width="2"/>'+
-    '<text x="'+(xT-12)+'" y="'+(yT-24)+'" text-anchor="end">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+(xT-12)+'" y="'+(yT-6)+'" text-anchor="end" style="font-weight:500">'+esc(tline(r.t))+'</text>'+
-    '<text x="'+xb+'" y="'+(H-30)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+xb+'" y="'+(H-12)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text>';
+    '<text x="'+pad+'" y="'+(pad+12)+'">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+pad+'" y="'+(pad+30)+'" style="font-weight:500">'+esc(tline(r.t))+'</text>'+
+    '<text x="'+pad+'" y="'+(H-pad-18)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+pad+'" y="'+(H-pad)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text>';
 }
 const ro=new ResizeObserver(()=>{const all=allScores();if(all.length)drawFig(bestOf(all))});
 ro.observe($('fig'));
