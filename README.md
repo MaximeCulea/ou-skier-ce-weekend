@@ -36,24 +36,40 @@ Sur les heures de ski (9 h à 16 h) :
 | Donnée | Source | Remarque |
 | --- | --- | --- |
 | Météo | [Open-Meteo](https://open-meteo.com/) | Un point par altitude (bas et sommet), paramètre `elevation`. |
-| Hauteur de neige | Open-Meteo (modèle) | Estimation, ne connaît pas la neige de culture. Sera remplacée par les relevés des stations. |
+| Hauteur de neige | Relevé de la station, sinon Open-Meteo (modèle) | Le modèle ne connaît pas la neige de culture : il ne sert que sans relevé. |
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
 | Liens pratiques | `data/stations.json` | Vérifiés à la main sur les sites officiels. |
-| Ouverture et neige mesurée | `data/live.json` (à venir) | Relevé automatique des bulletins Lumiplan et des sites des stations. |
+| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé toutes les heures (7 h – 17 h) par `.github/workflows/live.yml` : bulletins Lumiplan et page d'ouverture des Portes du Soleil. Voyant vert dans la tuile. |
 
 ## Structure
 
 ```
 index.html           Application complète (HTML, CSS, JS, sans dépendance ni build)
 data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)
-data/live.json       Relevés automatiques des stations (généré, à venir)
+scripts/scrape_live.py       Extracteur (Python, bibliothèque standard)
+scripts/test_scrape_live.py  Tests de l'extracteur
+.github/workflows/live.yml   Relevé horaire, publié sur la branche live-data
 favicon.svg          Logo et favicon
 apple-touch-icon.png Icône écran d'accueil iOS
 CLAUDE.md            Contexte et conventions pour les sessions de développement
 ```
 
 Hébergement : GitHub Pages, branche `main`, dossier racine.
+
+## Relevé des stations
+
+La source de chaque station est dans `data/stations.json`, clé `live` :
+
+- `{"type": "lumiplan", "code": "flaine"}` : bulletin `https://bulletinv3.lumiplan.pro/bulletin.php?station=<code>&lang=fr` ;
+- `{"type": "woody", "url": "…"}` : page d'ouverture d'un site Woody (Portes du Soleil).
+
+Le résultat est publié sur la branche `live-data` (un seul commit réécrit à chaque passage, pour ne pas encombrer `main`) et lu par la page via `raw.githubusercontent.com`. Une station en erreur n'empêche pas les autres d'être relevées ; les erreurs figurent dans `errors`.
+
+```sh
+python3 -m unittest scripts/test_scrape_live.py
+python3 scripts/scrape_live.py > live.json
+```
 
 ## Développer
 

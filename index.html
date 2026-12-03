@@ -326,9 +326,16 @@ normW();
 let WX=null,DRV={},VIEW=null,CUST=null,updAt=null;
 const OPEN=new Set(),PAN={};
 let LIVE={},LIVE_AT=null;
-fetch('data/live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render()}}).catch(()=>{});
-function liveDot(f){const l=LIVE[f.id],fresh=l&&l.at&&(Date.now()-new Date(l.at))<6*36e5;
-  const tip=fresh?'Relevé sur le site de la station à '+new Date(l.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' : ouverture des pistes et neige mesurée':(l?'Dernier relevé de la station trop ancien : neige estimée par le modèle':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
+/* live station data: published hourly by .github/workflows/live.yml on the live-data branch */
+const LIVE_URLS=['https://raw.githubusercontent.com/MaximeCulea/ou-skier-ce-weekend/live-data/live.json','data/live.json'];
+(async()=>{for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render();else tick();return}}catch(e){}}})();
+function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.now()-new Date(LIVE_AT),a=Date.now()-new Date(l.at);return g<4*36e5&&a<30*36e5?l:null}
+const hhmm=s=>new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function liveLine(l){const p=[];if(l.lifts)p.push(l.lifts.open+'/'+l.lifts.total+' remontées');if(l.slopes)p.push(l.slopes.open+'/'+l.slopes.total+' pistes');
+  let s=p.length?'Aujourd\u2019hui : '+p.join(', ')+' ouvertes':'';if(l.hours)s+=(s?' · ':'')+l.hours.from.replace(':','h')+'–'+l.hours.to.replace(':','h');
+  if(l.snowBase!=null)s+=(s?' · ':'')+'neige mesurée '+l.snowBase+' cm en bas, '+l.snowTop+' cm en haut';return s}
+function liveDot(f){const l=liveFor(f.id),stale=!l&&LIVE[f.id],fresh=!!l;
+  const tip=fresh?'Relevé sur le bulletin de la station (mis à jour à '+hhmm(l.at)+') : ouverture du domaine et neige mesurée':(stale?'Dernier relevé de la station trop ancien : neige estimée par le modèle météo':'Pas de relevé automatique pour cette station : neige estimée par le modèle météo');
   return '<span class="dot'+(fresh?' on':'')+'" role="img" tabindex="0" title="'+esc(tip)+'" aria-label="'+esc(tip)+'" data-tip="'+esc(tip)+'"></span>'}
 
 function normW(){const t=CRIT.reduce((s,[k])=>s+(+S.w[k]||0),0);
@@ -400,7 +407,8 @@ function score(f,day){
   const sSun=.75*sky(t)+.25*sky(b);
   const g=.8*t.gust+.2*b.gust,sWind=clamp(100-(g-10)*1.6);
   const cb=clamp(100-(b.tMax+3)*9),tt=t.tSki,ct=tt>-8?clamp(100-(tt+8)*8):tt<-18?clamp(100-(-18-tt)*6):100,sCold=.4*cb+.6*ct;
-  const snow=.4*b.snow+.6*t.snow;
+  const L=liveFor(f.id),measured=!!(L&&L.snowBase!=null&&L.snowTop!=null);
+  const snow=measured?(.4*L.snowBase+.6*L.snowTop)/100:.4*b.snow+.6*t.snow;
   const windF=t.gust<=S.g.gust?1:Math.max(.3,1-(t.gust-S.g.gust)/40);
   const tags=[];
   if(b.cloud>=70&&t.cloud<=35)tags.push(['good','Mer de nuages, soleil au-dessus']);
@@ -413,7 +421,7 @@ function score(f,day){
   if(b.tMax>6)tags.push(['warn','Doux, neige lourde en bas']);
   else if(t.tSki<=-6&&g<40)tags.push(['','Bien froid au sommet']);
   if(t.fresh>=5)tags.push(['','Neige fraîche '+Math.round(t.fresh)+' cm']);
-  return {f,day,b,t,snow,sSun,sWind,sCold,windF,tags}
+  return {f,day,b,t,snow,measured,sSun,sWind,sCold,windF,tags}
 }
 /* snow: compared between stations, capped at "enough", gate only when really short */
 function snowPass(list){
@@ -540,7 +548,7 @@ function renderRank(all){
   if(!rows.length){$('rank').innerHTML='<p class="hint">Ton classement apparaîtra ici dès ta première station ajoutée.</p>';return}
   $('rank').innerHTML=rows.map((r,i)=>'<div class="row"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(r.f.name)+(VIEW==='best'?' <span class="tag">'+esc(r.day.label)+'</span>':'')+'</span><span class="sc">'+r0(r.total)+'</span>'+
     '<span class="bar"><i style="width:'+clamp(r.total)+'%"></i></span>'+
-    '<span class="meta">Soleil '+dec(r.t.sunH)+' h au sommet · rafales '+r0(r.t.gust)+' km/h · '+deg(r.t.tSki)+' en haut · neige ~'+r0(r.snow*100)+' cm'+(r.drive!=null?' · '+hm(r.drive)+' de route':'')+'</span>'+
+    '<span class="meta">Soleil '+dec(r.t.sunH)+' h au sommet · rafales '+r0(r.t.gust)+' km/h · '+deg(r.t.tSki)+' en haut · neige '+(r.measured?'':'~')+r0(r.snow*100)+' cm'+(r.measured?' mesurée':'')+(r.drive!=null?' · '+hm(r.drive)+' de route':'')+'</span>'+
     (r.tags.length?'<span class="meta tags">'+r.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</div>').join('');
 }
 
@@ -571,7 +579,7 @@ function wxTable(f,rs,bk){
         '<tr class="dsum"><th>Journée</th>'+cols.map(([,,dfn])=>'<td>'+dfn(r[pk])+'</td>').join('')+'</tr>'}).join('');
     return '<table class="dt wx"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'};
   return '<div class="wxg">'+tbl('top')+tbl('base')+'</div>'+
-    '<p class="hint">Soleil : minutes de soleil dans l’heure (′). Journée : 9 h–16 h, températures min/max sur 24 h. Rafales en km/h, en rouge au-dessus de ta limite ('+S.g.gust+'). Neige estimée : '+r0(rs[0].b.snow*100)+' cm en bas, '+r0(rs[0].t.snow*100)+' cm en haut.</p>';
+    '<p class="hint">Soleil : minutes de soleil dans l’heure (′). Journée : 9 h–16 h, températures min/max sur 24 h. Rafales en km/h, en rouge au-dessus de ta limite ('+S.g.gust+'). '+(liveFor(f.id)?esc(liveLine(liveFor(f.id)))+'.':'Neige estimée par le modèle : '+r0(rs[0].b.snow*100)+' cm en bas, '+r0(rs[0].t.snow*100)+' cm en haut.')+'</p>';
 }
 const gs=g=>'<span'+(g>S.g.gust?' class="wv"':'')+'>'+r0(g)+'</span>';
 function noteTable(rs,bk){
@@ -579,7 +587,7 @@ function noteTable(rs,bk){
   const row=(l,fn,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><th>'+l+'</th>'+rs.map(r=>'<td'+hi(r)+'>'+fn(r)+'</td>').join('')+'</tr>';
   return '<div class="scroll"><table class="dt"><thead><tr><th></th>'+rs.map(r=>'<th'+hi(r)+'>'+esc(r.day.sh+' '+r.day.D.getDate())+(r.day.k===bk?'<span class="best">conseillé</span>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     '<tr class="grp"><th colspan="'+(rs.length+1)+'">Critères (score sur 100 × tes points)</th></tr>'+
-    row('Soleil · '+S.w.sun+' pts',r=>r0(r.sSun))+row('Vent · '+S.w.wind+' pts',r=>r0(r.sWind))+row('Froid · '+S.w.cold+' pts',r=>r0(r.sCold))+row('Neige · '+S.w.snow+' pts',r=>r0(r.sSnow))+row('<small>neige estimée (40 % bas, 60 % haut)</small>',r=>r0(r.snow*100)+' cm')+
+    row('Soleil · '+S.w.sun+' pts',r=>r0(r.sSun))+row('Vent · '+S.w.wind+' pts',r=>r0(r.sWind))+row('Froid · '+S.w.cold+' pts',r=>r0(r.sCold))+row('Neige · '+S.w.snow+' pts',r=>r0(r.sSnow))+row('<small>neige '+(rs[0].measured?'mesurée':'estimée')+' (40 % bas, 60 % haut)</small>',r=>r0(r.snow*100)+' cm')+
     row('Note météo',r=>r0(r.base),'sub')+
     '<tr class="grp"><th colspan="'+(rs.length+1)+'">Seuils et route</th></tr>'+
     row('Rafales > '+S.g.gust+' km/h',r=>r.windF<1?'<span class="wv">'+pct(r.windF)+'</span>':'—')+
@@ -600,7 +608,7 @@ function renderCards(all,best){
     return '<details class="sta" data-f="'+esc(f.id)+'"'+(open?' open':'')+'><summary>'+
       '<h3>'+esc(f.name)+' '+liveDot(f)+'</h3>'+
       '<span class="scr"><b>'+r0(top.total)+'</b><span>'+esc((bk?top.day.label:'Sam. ou dim.'))+'</span></span>'+
-      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
+      '<span class="alt">'+f.base+' → '+f.top+' m'+(DRV[f.id]!=null?' · '+hm(DRV[f.id])+' de route':'')+' · '+dec(top.t.sunH)+' h de soleil · rafales '+r0(top.t.gust)+' km/h · '+deg(top.t.tSki)+' en haut'+(liveFor(f.id)?'<br>'+esc(liveLine(liveFor(f.id))):'')+' · <a href="#" class="more" data-info="'+esc(f.id)+'" aria-expanded="'+P.info+'">'+(P.info?'− d\u2019infos pratiques':'+ d\u2019infos pratiques')+'</a></span>'+
       (top.tags.length?'<span class="tags">'+top.tags.slice(0,3).map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+
       '</summary><div class="sin">'+
       '<div class="seg sm" style="margin-top:4px">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+
@@ -717,7 +725,7 @@ function renderSrc(){
    ['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
    ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—'],
    ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
-   ['Ouverture et neige mesurée','Bulletins des stations (Lumiplan et sites officiels), relevés automatiquement',nLive?(LIVE_AT?'relevé '+fmtT(new Date(LIVE_AT)):'actif'):'pas encore actif']];
+   ['Ouverture et neige mesurée','Bulletins des stations (Lumiplan, Portes du Soleil), relevés toutes les heures de 7 h à 17 h ('+nLive+' stations)',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>4*36e5?' (ancien)':''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
 }
 function tick(){

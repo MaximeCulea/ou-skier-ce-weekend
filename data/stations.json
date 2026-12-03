@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-03",
-  "note": "Liens pratiques vérifiés sur les sites officiels. lumiplan = code du bulletin Lumiplan de la station (ouverture en direct, étape 2).",
+  "note": "Liens pratiques vérifiés sur les sites officiels. live = source du relevé automatique (scripts/scrape_live.py) : bulletin Lumiplan (code) ou page d'ouverture d'un site Woody (url).",
   "stations": {
     "flaine": {
       "site": "https://www.flaine.com",
@@ -8,7 +8,11 @@
       "map": "https://www.flaine.com/en/piste-map/",
       "open": "https://www.flaine.com/en/weather-opening/",
       "hours": "https://bulletinv3.lumiplan.pro/bulletin.php?station=flaine&lang=fr&isSoir=false&isMarge=false",
-      "lumiplan": "flaine"
+      "lumiplan": "flaine",
+      "live": {
+        "type": "lumiplan",
+        "code": "flaine"
+      }
     },
     "les-carroz": {
       "site": "https://lescarroz.com",
@@ -16,7 +20,11 @@
     },
     "samoens": {
       "site": "https://samoens.com",
-      "pass": "https://www.grand-massif.com/en/skipass-prices/"
+      "pass": "https://www.grand-massif.com/en/skipass-prices/",
+      "live": {
+        "type": "lumiplan",
+        "code": "samoens"
+      }
     },
     "morillon": {
       "pass": "https://www.grand-massif.com/en/skipass-prices/"
@@ -26,7 +34,11 @@
       "pass": "https://pass.legrandbornand.com/fr/",
       "map": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
       "open": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
-      "hours": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/"
+      "hours": "https://en.legrandbornand.com/slopes-and-ski-lifts-openings/",
+      "live": {
+        "type": "lumiplan",
+        "code": "grandbornand"
+      }
     },
     "la-clusaz": {
       "site": "https://www.laclusaz.com",
@@ -34,26 +46,62 @@
       "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
       "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
       "hours": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
-      "lumiplan": "clusaz"
+      "lumiplan": "clusaz",
+      "live": {
+        "type": "lumiplan",
+        "code": "la-clusaz"
+      }
     },
     "manigod": {
       "pass": "https://forfait.laclusaz.com/en/",
       "map": "https://lumiplay.link/interactive-map/La-Clusaz-Manigod/en",
-      "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr"
+      "open": "https://bulletin.lumiplay.pro/bulletin.php?station=clusaz&region=alpes&pays=france&lang=fr",
+      "live": {
+        "type": "lumiplan",
+        "code": "manigod"
+      }
     },
     "les-saisies": {
       "site": "https://www.lessaisies.com",
       "pass": "https://skipass.lessaisies.com/",
       "map": "https://www.lessaisies.com/plans-station-et-pistes/",
       "open": "https://www.lessaisies.com/infos-live/",
-      "hours": "https://www.lessaisies.com/decouvrir/le-ski-alpin-pour-tous/remontees-mecaniques-hiver/"
+      "hours": "https://www.lessaisies.com/decouvrir/le-ski-alpin-pour-tous/remontees-mecaniques-hiver/",
+      "live": {
+        "type": "lumiplan",
+        "code": "les-saisies"
+      }
     },
     "megeve": {
-      "pass": "https://forfait.megeve.com/hiver/"
+      "pass": "https://forfait.megeve.com/hiver/",
+      "live": {
+        "type": "lumiplan",
+        "code": "megeve"
+      }
     },
     "les-gets": {
       "site": "https://www.lesgets.com",
       "pass": "https://pass.lesgets.com/"
+    },
+    "chatel": {
+      "live": {
+        "type": "lumiplan",
+        "code": "chatel"
+      }
+    },
+    "morzine": {
+      "live": {
+        "type": "lumiplan",
+        "code": "morzine"
+      }
+    },
+    "avoriaz": {
+      "live": {
+        "type": "woody",
+        "url": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/"
+      },
+      "open": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/",
+      "hours": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/"
     }
   }
 }

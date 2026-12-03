@@ -1,0 +1,45 @@
+name: Relevé des stations
+
+on:
+  schedule:
+    # Toutes les heures de 7 h à 17 h (heure de Paris en hiver = UTC+1)
+    - cron: "5 6-16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/scrape_live.py
+      - data/stations.json
+      - .github/workflows/live.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-data
+  cancel-in-progress: true
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests de l'extracteur
+        run: python3 -m unittest scripts/test_scrape_live.py
+
+      - name: Relevé
+        run: python3 scripts/scrape_live.py > live.json
+
+      # Publié sur une branche à part (un seul commit, réécrit à chaque passage) :
+      # l'historique de main reste propre et la page lit le fichier via raw.githubusercontent.com.
+      - name: Publication sur la branche live-data
+        run: |
+          mkdir out && cp live.json out/live.json && cd out
+          git init -q -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.json
+          git commit -q -m "Update live station data"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live-data
