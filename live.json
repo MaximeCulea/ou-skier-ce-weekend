@@ -1,0 +1,240 @@
+{
+ "generated": "2026-12-05T00:45:35Z",
+ "stations": {
+  "flaine": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 23
+   },
+   "slopes": {
+    "open": 0,
+    "total": 60
+   },
+   "hours": {
+    "from": "09:00",
+    "to": "16:05"
+   },
+   "snow": [
+    {
+     "alt": 1600,
+     "cm": 23
+    },
+    {
+     "alt": 2500,
+     "cm": 250
+    }
+   ],
+   "snowBase": 23,
+   "snowTop": 250,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=flaine&lang=fr"
+  },
+  "samoens": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 12
+   },
+   "slopes": {
+    "open": 0,
+    "total": 33
+   },
+   "hours": {
+    "from": "08:50",
+    "to": "16:45"
+   },
+   "snow": [
+    {
+     "alt": 1600,
+     "cm": 50
+    },
+    {
+     "alt": 2120,
+     "cm": 200
+    }
+   ],
+   "snowBase": 50,
+   "snowTop": 200,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=samoens&lang=fr"
+  },
+  "le-grand-bornand": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 25
+   },
+   "slopes": {
+    "open": 0,
+    "total": 50
+   },
+   "hours": {
+    "from": "09:00",
+    "to": "17:00"
+   },
+   "snow": [
+    {
+     "alt": 1000,
+     "cm": 0
+    },
+    {
+     "alt": 1150,
+     "cm": 0
+    },
+    {
+     "alt": 1300,
+     "cm": 20
+    },
+    {
+     "alt": 2100,
+     "cm": 90
+    }
+   ],
+   "snowBase": 0,
+   "snowTop": 90,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grandbornand&lang=fr"
+  },
+  "la-clusaz": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 9
+   },
+   "slopes": {
+    "open": 0,
+    "total": 47
+   },
+   "hours": {
+    "from": "09:00",
+    "to": "16:00"
+   },
+   "snow": [],
+   "snowBase": null,
+   "snowTop": null,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr"
+  },
+  "manigod": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 9
+   },
+   "slopes": {
+    "open": 0,
+    "total": 47
+   },
+   "hours": {
+    "from": "09:00",
+    "to": "16:00"
+   },
+   "snow": [
+    {
+     "alt": 1500,
+     "cm": 40
+    },
+    {
+     "alt": 1650,
+     "cm": 70
+    }
+   ],
+   "snowBase": 40,
+   "snowTop": 70,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=manigod&lang=fr"
+  },
+  "les-saisies": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 27
+   },
+   "slopes": {
+    "open": 0,
+    "total": 89
+   },
+   "hours": {
+    "from": "08:55",
+    "to": "16:40"
+   },
+   "snow": [
+    {
+     "alt": 1650,
+     "cm": 57
+    }
+   ],
+   "snowBase": 57,
+   "snowTop": 57,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=les-saisies&lang=fr"
+  },
+  "megeve": {
+   "at": "2026-12-05T00:44:00Z",
+   "lifts": {
+    "open": 0,
+    "total": 79
+   },
+   "slopes": {
+    "open": 0,
+    "total": 172
+   },
+   "hours": {
+    "from": "08:30",
+    "to": "17:10"
+   },
+   "snow": [],
+   "snowBase": null,
+   "snowTop": null,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&lang=fr"
+  },
+  "chatel": {
+   "at": "2026-12-05T00:45:00Z",
+   "lifts": null,
+   "slopes": null,
+   "hours": null,
+   "snow": [
+    {
+     "alt": 1100,
+     "cm": 5
+    },
+    {
+     "alt": 2200,
+     "cm": 90
+    }
+   ],
+   "snowBase": 5,
+   "snowTop": 90,
+   "source": "lumiplan",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=chatel&lang=fr"
+  },
+  "avoriaz": {
+   "at": "2026-12-05T00:45:35Z",
+   "lifts": {
+    "open": 0,
+    "total": 35
+   },
+   "slopes": {
+    "open": 0,
+    "total": 59
+   },
+   "hours": {
+    "from": "08:45",
+    "to": "17:15"
+   },
+   "snow": [
+    {
+     "alt": 2200,
+     "cm": 145
+    }
+   ],
+   "snowBase": 145,
+   "snowTop": 145,
+   "source": "woody",
+   "url": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/avoriaz-1800-ski-lifts/"
+  }
+ },
+ "errors": {}
+}
