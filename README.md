@@ -15,7 +15,7 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
   - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
 - **Réglages** : point de départ (autocomplétion et géolocalisation), puis stations avec **un parking par station** (parking connu, centre de la station ou n'importe quel lieu cherché), 100 points de critères, seuils éliminatoires, arbitrage de la route.
 - **Données** : sources, heure de mise à jour, bouton d'actualisation.
-- **Guide de démarrage** avec étapes cochées automatiquement.
+- **Guide pas à pas** au premier lancement : il met en lumière chaque réglage avec une bulle d’explication. Il se relance depuis la section « Guide » en bas de page, qui garde les étapes validées.
 
 ## Calcul de la note
 

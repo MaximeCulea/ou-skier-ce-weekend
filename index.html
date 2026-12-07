@@ -160,7 +160,7 @@ details.fold>summary h2{margin:0}
 details.fold>summary .rc{color:var(--mut);font-size:14px;text-align:right}
 .fold-in{padding:0 16px 16px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .step.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .step.done .st{color:var(--mut)}
 details.fold.slim>summary{min-height:48px;padding-block:8px}
@@ -174,8 +174,21 @@ details.sub>summary{font:700 18px/1.1 "Barlow Condensed",Barlow,sans-serif}
 .step.done .chk svg{opacity:1}
 .st{font-weight:600}
 .sd{grid-column:2/3;font-size:14px;color:var(--mut)}
-.step .btn{grid-row:1/3;grid-column:3}
+
 .opt{font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}
+.tt,#favs,#rank .sta,#donnees>summary{scroll-margin:96px 0 24px}
+#tour{position:fixed;inset:0;z-index:80;pointer-events:none}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--sun),0 0 0 200vmax rgba(8,12,24,.6);pointer-events:none}
+.tbub{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 24px));background:light-dark(#fff,#1a2440);color:var(--ink);border-radius:14px;padding:16px 18px 10px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tarr{position:absolute;width:16px;height:16px;background:inherit;transform:translateX(-50%) rotate(45deg)}.tarr.up{top:-7px}.tarr.dn{bottom:-7px}
+.tn{margin:0;font-size:13px;font-weight:700;color:var(--blue)}
+.tbub h3{margin:2px 0 6px;font:700 24px/1.05 "Barlow Condensed",Barlow,sans-serif}
+.tbub.ok h3::after{content:" ✓";color:var(--ok)}
+.tbub>p:not(.tn){margin:0;font-size:15px;line-height:1.45}
+.tact{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.tskip{background:none;border:0;padding:0 4px;min-height:44px;font:700 15px Barlow,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.tbub.ok #tnext{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 40%,transparent)}
+@media(prefers-reduced-motion:no-preference){.tspot,.tbub{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 12px}
 .prog i{display:block;height:100%;background:var(--ok)}
 .set{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
@@ -264,7 +277,6 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
   <section class="band" id="sec-rank"><div class="wrap">
     <div id="note"></div>
     <h2>Classement</h2>
-    <p class="hint" style="margin:-6px 0 12px">Touche une station pour le détail de sa météo et de sa note.</p>
     <div class="seg" role="group" aria-label="Jour">
       <button id="v-sat" aria-pressed="false">Samedi</button>
       <button id="v-sun" aria-pressed="false">Dimanche</button>
@@ -295,16 +307,15 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
         <div class="set">
           <div class="panel">
             <h3>Point de départ</h3>
-            <label for="addr">Ton adresse</label>
+            <div data-tour="dep" class="tt"><label for="addr">Ton adresse</label>
             <input type="text" id="addr" placeholder="Commence à taper : 12 rue Royale, Annecy" autocomplete="off">
             <div class="sugg" id="asugg"></div>
             <div class="inl" style="margin-top:8px"><button class="btn" id="geo">Me localiser</button></div>
-            <p class="hint" id="addrinfo">Sans adresse, la route n'entre pas dans le classement.</p>
+            <p class="hint" id="addrinfo" aria-live="polite"></p></div>
             <h3 style="margin-top:22px">Mes stations et mes parkings</h3>
-            <p class="hint" style="margin:0 0 6px">Pour chaque station, choisis où tu te gares : le temps de route est calculé jusque-là.</p>
-            <label for="q">Ajouter une station</label>
+            <div data-tour="sta" class="tt"><label for="q">Ajouter une station</label>
             <input type="text" id="q" placeholder="Ex. Flaine, Megève, Verbier…" autocomplete="off">
-            <div class="sugg" id="sugg"></div>
+            <div class="sugg" id="sugg"></div></div>
             <div class="fvs" id="favs"></div>
             <details class="sub" id="custom" style="margin-top:10px">
               <summary>Station absente de la liste ?</summary>
@@ -318,16 +329,15 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
             </details>
           </div>
           <div class="panel">
-            <h3>Ce qui compte : 100 points</h3>
+            <div data-tour="w" class="tt"><h3>Ce qui compte : 100 points</h3>
             <div class="seg sm" id="presets" role="group" aria-label="Profils"></div>
             <div id="wctl"></div>
-            <div class="tot100"><span>Total</span><b id="wtot">100 / 100</b></div>
-            <h3 style="margin-top:18px">Seuils éliminatoires</h3>
-            <p class="hint" style="margin:0 0 4px">Au-delà de ces limites, la note chute fortement, quels que soient les points ci-dessus.</p>
-            <div id="gctl"></div>
-            <h3 style="margin-top:18px">Arbitrage route</h3>
+            <div class="tot100"><span>Total</span><b id="wtot">100 / 100</b></div></div>
+            <div data-tour="g" class="tt"><h3 style="margin-top:18px">Seuils éliminatoires</h3>
+            <div id="gctl"></div></div>
+            <div data-tour="r" class="tt"><h3 style="margin-top:18px">Arbitrage route</h3>
             <div id="rctl"></div>
-            <p class="hint" id="routehint"></p>
+            <p class="hint" id="routehint"></p></div>
             <button class="btn" id="reset" style="margin-top:10px">Réglages par défaut</button>
           </div>
         </div>
@@ -337,11 +347,11 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <details class="fold" id="guide">
-      <summary><h2>Guide de démarrage</h2><span class="rc" id="gsum"></span></summary>
+      <summary><h2>Guide</h2><span class="rc" id="gsum"></span></summary>
       <div class="fold-in">
         <div class="prog"><i id="gprog"></i></div>
         <ol class="steps" id="steps"></ol>
-        <p class="hint">Coche une étape pour la marquer comme faite. Les étapes vérifiables se cochent toutes seules.</p>
+        <button class="btn pri" id="tourgo" style="margin-top:12px">Relancer le guide pas à pas</button>
       </div>
     </details>
   </div></section>
@@ -354,6 +364,7 @@ details.sub summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
         <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
     </div>
   </footer>
+<div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
 </main>
 
 <script>
@@ -536,14 +547,15 @@ const bestOf=all=>[...all].sort((a,b)=>b.total-a.total)[0];
 /* ---------- guide ---------- */
 const CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const STEPS=[
- {id:'s1',t:'Ajoute ta première station',d:'Réglages, bloc « Mes stations » : tape les premières lettres (ex. « clu » pour La Clusaz) puis touche la station dans la liste.',auto:()=>S.favs.length>=1,go:'q'},
- {id:'s2',t:'Ajoute les autres stations à comparer',d:'Même opération pour chaque station : le classement compare tous tes favoris.',auto:()=>S.favs.length>=2,go:'q'},
- {id:'s3',t:'Station absente ? Ajoute-la à la main',d:'Ouvre « Station absente de la liste ? », cherche le village, choisis-le, puis indique l’altitude du bas et du sommet.',opt:true,go:'cq'},
- {id:'s4',t:'Indique ton point de départ',d:'Commence à taper ton adresse et choisis-la dans la liste, ou touche « Me localiser ».',auto:()=>!!S.addr,go:'addr'},
- {id:'s4b',t:'Choisis ton parking pour chaque station',d:'Dans « Mes stations et mes parkings » : un parking connu, le centre de la station ou n’importe quel lieu. Le temps de route va jusque-là.',opt:true,auto:()=>!!(S.park&&Object.keys(S.park).length),go:'favs'},
- {id:'s5',t:'Répartis tes 100 points',d:'Choisis un profil (Équilibré, Grand soleil…) ou ajuste avec + et − : les autres critères s’adaptent, le total reste à 100.',auto:()=>!!S.touched.w,go:'presets'},
- {id:'s6',t:'Fixe tes seuils éliminatoires',d:'Rafales maximum au sommet et neige minimum en bas : au-delà, la station plonge au classement.',auto:()=>!!S.touched.g,go:'gctl'},
- {id:'s7',t:'Règle l’arbitrage de la route',d:'Combien de points de météo en plus il faut pour que 30 min de route en plus vaillent le coup.',auto:()=>!!S.touched.route,go:'rctl'}];
+ {id:'s1',t:'Ajoute tes stations',d:'Tape les premières lettres (« clu » pour La Clusaz) et touche la station. Ajoute toutes celles à comparer : le classement les met face à face.',auto:()=>S.favs.length>=1,tg:'[data-tour="sta"]',top:1},
+ {id:'s4',t:'Indique ton point de départ',d:'Tape ton adresse et choisis-la dans la liste, ou touche « Me localiser ». Sans départ, la route ne compte pas dans la note.',auto:()=>!!S.addr,tg:'[data-tour="dep"]',top:1},
+ {id:'s4b',t:'Choisis où tu te gares',d:'Pour chaque station : un parking connu, le centre ou un lieu à toi. Le temps de route est calculé jusque-là.',opt:true,auto:()=>!!(S.park&&Object.keys(S.park).length),tg:'#favs',need:()=>S.favs.length>0},
+ {id:'s5',t:'Répartis tes 100 points',d:'Choisis un profil ou ajuste avec + et − : les autres critères s’adaptent, le total reste à 100.',auto:()=>!!S.touched.w,tg:'[data-tour="w"]'},
+ {id:'s6',t:'Fixe tes limites',d:'Au-delà des rafales maximum au sommet, ou sous la neige minimum en bas, la note chute fortement, quel que soit le reste.',auto:()=>!!S.touched.g,tg:'[data-tour="g"]'},
+ {id:'s7',t:'Règle le poids de la route',d:'Chaque demi-heure de route retire ces points à la note, quelle que soit la météo.',auto:()=>!!S.touched.route,tg:'[data-tour="r"]'}];
+const TOUR_X=[
+ {t:'Lis ton classement',d:'Chaque tuile donne la note et la météo clé. Touche-la pour le détail de la météo et de la note, et « + d’infos pratiques » pour les liens de la station.',tg:'#rank .sta',need:()=>S.favs.length>0,closeSet:1},
+ {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin. Ce guide reste en bas de page si tu veux y revenir.',tg:'#donnees>summary',need:()=>S.favs.length>0}];
 const isDone=s=>!!(S.done[s.id]||(s.auto&&s.auto()));
 const req=STEPS.filter(s=>!s.opt);
 const allReq=()=>req.every(isDone);
@@ -554,16 +566,46 @@ function renderGuide(){
   $('gprog').style.width=(n/req.length*100)+'%';
   $('steps').innerHTML=STEPS.map(s=>{const d=isDone(s),a=s.auto&&s.auto();
     return '<li class="step'+(d?' done':'')+'"><button class="chk" data-step="'+s.id+'" aria-pressed="'+d+'" aria-label="'+esc((d?'Fait : ':'Marquer comme fait : ')+s.t)+'"'+(a?' title="Vérifié automatiquement"':'')+'>'+CHECK+'</button>'+
-    '<span class="st">'+esc(s.t)+(s.opt?'<span class="opt">facultatif</span>':'')+'</span><span class="sd">'+esc(s.d)+'</span>'+
-    '<button class="btn sm" data-go="'+s.go+'">Y aller</button></li>'}).join('');
+    '<span class="st">'+esc(s.t)+(s.opt?'<span class="opt">facultatif</span>':'')+'</span><span class="sd">'+esc(s.d)+'</span></li>'}).join('');
   const all=allReq();
-  if(all&&!wasAll){$('guide').open=false;S.ui.guide=false;save()}
   wasAll=all;
 }
 $('steps').addEventListener('click',e=>{
   const c=e.target.closest('[data-step]');
   if(c){const s=STEPS.find(x=>x.id===c.dataset.step);if(s.auto&&s.auto())return;S.done[s.id]=!S.done[s.id];save();renderGuide();return}
-  const g=e.target.closest('[data-go]');if(g)goTo(g.dataset.go)});
+});
+/* ---------- step-by-step tour: spotlight + bubble on the real controls ---------- */
+const TOUR={on:false,i:0,list:[],done:null};
+function tourStart(){
+  TOUR.list=[...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
+  $('guide').open=false;tourGo(1);requestAnimationFrame(tPlace)}
+function tourEnd(){TOUR.on=false;$('tour').hidden=true;document.body.classList.remove('touring');S.ui.tour=1;save();
+  if(S.favs.length)$('reglages').open=false;scrollTo({top:0,behavior:'smooth'})}
+function tourGo(d){
+  let i=TOUR.i+d;while(i>=0&&i<TOUR.list.length&&TOUR.list[i].need&&!TOUR.list[i].need())i+=d;
+  if(i<0)i=0;if(i>=TOUR.list.length){tourEnd();return}
+  TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length,k=i+1;
+  if(s.closeSet)$('reglages').open=false;else if(i<STEPS.length)$('reglages').open=true;
+  $('tn').textContent=k+'/'+n+(s.opt?' · facultatif':'');$('ttl').textContent=s.t;$('ttx').textContent=s.d;
+  const last=!TOUR.list.slice(i+1).some(x=>!x.need||x.need());$('tnext').textContent=last?'Terminer':'Suivant';
+  TOUR.done=null;
+  const el=document.querySelector(s.tg);if(el){el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:s.top?'center':'start'});
+    const f=el.matches('input')?el:el.querySelector('input[type=text]');if(f&&s.top)setTimeout(()=>f.focus({preventScroll:true}),400)}
+}
+function tPlace(){
+  if(!TOUR.on)return;const s=TOUR.list[TOUR.i],el=document.querySelector(s.tg),sp=$('tspot'),b=$('tbub'),ar=$('tarr');
+  const d=!!(s.auto&&s.auto());if(d!==TOUR.done){TOUR.done=d;b.classList.toggle('ok',d)}
+  const vw=document.documentElement.clientWidth,vh=innerHeight,hd=$('bar').offsetHeight,bw=b.offsetWidth,bh=b.offsetHeight,g=14,pd=8;
+  if(!el){sp.style.cssText='left:50%;top:50%;width:0;height:0';b.style.left=(vw-bw)/2+'px';b.style.top=(vh-bh)/2+'px';ar.hidden=true;requestAnimationFrame(tPlace);return}
+  const r=el.getBoundingClientRect();
+  sp.style.left=(r.left-pd)+'px';sp.style.top=(r.top-pd)+'px';sp.style.width=(r.width+2*pd)+'px';sp.style.height=(r.height+2*pd)+'px';
+  const below=vh-r.bottom-pd-g,above=r.top-pd-g-hd;let top,dir;
+  if(s.top&&above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else if(below>=bh+4){top=r.bottom+pd+g;dir='up'}else if(above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else{top=vh-bh-12;dir=''}
+  const left=Math.min(Math.max(r.left+r.width/2-bw/2,12),vw-bw-12);
+  b.style.left=left+'px';b.style.top=top+'px';ar.hidden=!dir;ar.className='tarr '+dir;ar.style.left=Math.min(Math.max(r.left+r.width/2-left,22),bw-22)+'px';
+  requestAnimationFrame(tPlace)}
+$('tnext').onclick=()=>tourGo(1);$('tskip').onclick=tourEnd;$('tourgo').onclick=tourStart;
+addEventListener('keydown',e=>{if(TOUR.on&&e.key==='Escape')tourEnd()});
 function goTo(id){
   $('reglages').open=true;if(id==='cq')$('custom').open=true;
   const el=$(id);el.scrollIntoView({behavior:'smooth',block:'center'});
@@ -577,7 +619,6 @@ function render(){
   ['best','sat','sun'].forEach(j=>{$('v-'+j).setAttribute('aria-pressed',j===VIEW);if(j!=='best'){const d=DAYS.find(x=>x.k===j);$('v-'+j).textContent=d.label+' '+d.D.getDate()+(best&&best.day.k===j?' · conseillé':'')}});
   renderHero(all,best);renderList(all,best);renderPre();renderFavs();renderGuide();renderSum();
   const n=[];
-  if(!S.addr&&S.favs.length)n.push('Ajoute ton point de départ dans Réglages pour tenir compte du temps de route.');
   if(WE.ahead>5)n.push('Le week-end est encore loin : prévision à confirmer d’ici jeudi.');
   if(!$('note').querySelector('.err'))$('note').innerHTML=n.map(t=>'<div class="msg">'+esc(t)+'</div>').join('');
 }
@@ -600,9 +641,8 @@ function renderHero(all,best){
   const h=$('hero');
   document.querySelector('.verdict').classList.toggle('empty',!S.favs.length);document.body.classList.toggle('nofav',!S.favs.length);
   if(!S.favs.length){h.innerHTML='<p class="vday">Bienvenue</p><p class="big vname">Ajoute ta première station</p>'+
-    '<p class="vwhy">Le guide de démarrage, en bas de page, t’accompagne étape par étape : stations, point de départ, critères. Deux minutes suffisent.</p>'+
-    '<p style="margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="go1">Ajouter une station</button><a class="btn" href="#guide">Ouvrir le guide</a></p>';
-    $('go1').onclick=()=>goTo('q');drawFig(null);return}
+    '<p style="margin:16px 0 0"><button class="btn pri" id="go1">Commencer</button></p>';
+    $('go1').onclick=tourStart;drawFig(null);return}
   if(!best){drawFig(null);return}
   const other=all.filter(r=>r.f.id===best.f.id&&r.day.k!==best.day.k)[0];
   let vs='';
@@ -809,7 +849,7 @@ $('cadd').addEventListener('click',()=>{if(!CUST)return;const b=+$('cb').value,t
 
 /* ---------- address autocomplete + geolocation ---------- */
 let AS=[],aTimer=null,aSeq=0;
-function setAddr(a){S.addr=a;save();$('addr').value=a.label;$('asugg').innerHTML='';$('addrinfo').textContent='Départ : '+a.label;refresh()}
+function setAddr(a){S.addr=a;save();$('addr').value=a.label;$('asugg').innerHTML='';$('addrinfo').textContent='';refresh()}
 async function suggestAddr(v){
   const seq=++aSeq;let res=[];
   try{const r=await getJSON('https://api-adresse.data.gouv.fr/search/?autocomplete=1&limit=5&q='+encodeURIComponent(v));
@@ -842,7 +882,7 @@ function renderCtl(){
   $('wtot').textContent=CRIT.reduce((s,[k])=>s+S.w[k],0)+' / 100';
   $('gctl').innerHTML=GATES.map(([k,l,s,u])=>'<div class="ctl"><span class="lb">'+l+'<small>'+s+'</small></span>'+stepper('g'+k,S.g[k],u)+'</div>').join('');
   $('rctl').innerHTML='<div class="ctl"><span class="lb">Points retirés<small>par demi-heure de route</small></span>'+stepper('route',S.route,'pts')+'</div>';
-  $('routehint').textContent=S.route?'Chaque demi-heure de route retire '+S.route+' points à la note, quelle que soit la météo. 1 h de route = −'+2*S.route+' points.':'La route n’est pas prise en compte.';
+  $('routehint').textContent=S.route?'1 h de route = −'+2*S.route+' points.':'La route n’est pas prise en compte.';
 }
 function applyCtl(k,v){
   if(CRIT.some(([c])=>c===k)){setW(k,v);S.touched.w=true}
@@ -932,14 +972,14 @@ $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classLi
 const onScroll=()=>$('bar').classList.toggle('compact',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* folds: settings folded once configured; guide open until required steps done */
-$('guide').open=S.ui.guide!=null?S.ui.guide:!allReq();
+$('guide').open=false;
 $('reglages').open=!(S.favs.length&&S.addr);
-$('guide').addEventListener('toggle',()=>{S.ui.guide=$('guide').open;save()});
+if(!S.favs.length&&!S.ui.tour)setTimeout(tourStart,700);
 function onHash(){const h=location.hash.slice(1);if(h==='guide'||h==='reglages'||h==='donnees'){$(h).open=true;$(h).scrollIntoView({behavior:'smooth',block:'start'})}}
 window.addEventListener('hashchange',onHash);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();onHash()}});
 
-if(S.addr){$('addr').value=S.addr.label;$('addrinfo').textContent='Départ : '+S.addr.label}
+if(S.addr)$('addr').value=S.addr.label;
 renderFavs();renderGuide();renderSum();
 onHash();
 refresh();
