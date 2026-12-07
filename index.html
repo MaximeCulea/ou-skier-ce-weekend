@@ -187,6 +187,7 @@ details.sub>summary{font:700 18px/1.1 "Barlow Condensed",Barlow,sans-serif}
 .tbub>p:not(.tn){margin:0;font-size:15px;line-height:1.45}
 .tact{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
 .tskip{background:none;border:0;padding:0 4px;min-height:44px;font:700 15px Barlow,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.tbub #tnext:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .tbub.ok #tnext{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 40%,transparent)}
 @media(prefers-reduced-motion:no-preference){.tspot,.tbub{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 12px}
@@ -550,12 +551,18 @@ const STEPS=[
  {id:'s1',t:'Ajoute tes stations',d:'Tape les premières lettres (« clu » pour La Clusaz) et touche la station. Ajoute toutes celles à comparer : le classement les met face à face.',auto:()=>S.favs.length>=1,tg:'[data-tour="sta"]',top:1},
  {id:'s4',t:'Indique ton point de départ',d:'Tape ton adresse et choisis-la dans la liste, ou touche « Me localiser ». Sans départ, la route ne compte pas dans la note.',auto:()=>!!S.addr,tg:'[data-tour="dep"]',top:1},
  {id:'s4b',t:'Choisis où tu te gares',d:'Pour chaque station : un parking connu, le centre ou un lieu à toi. Le temps de route est calculé jusque-là.',opt:true,auto:()=>!!(S.park&&Object.keys(S.park).length),tg:'#favs',need:()=>S.favs.length>0},
- {id:'s5',t:'Répartis tes 100 points',d:'Choisis un profil ou ajuste avec + et − : les autres critères s’adaptent, le total reste à 100.',auto:()=>!!S.touched.w,tg:'[data-tour="w"]'},
- {id:'s6',t:'Fixe tes limites',d:'Au-delà des rafales maximum au sommet, ou sous la neige minimum en bas, la note chute fortement, quel que soit le reste.',auto:()=>!!S.touched.g,tg:'[data-tour="g"]'},
- {id:'s7',t:'Règle le poids de la route',d:'Chaque demi-heure de route retire ces points à la note, quelle que soit la météo.',auto:()=>!!S.touched.route,tg:'[data-tour="r"]'}];
+ {id:'s5',t:'Répartis tes 100 points',d:'Choisis un profil ou ajuste avec + et − : les autres critères s’adaptent, le total reste à 100.',auto:()=>!!(S.touched.w||S.done.s5),tg:'[data-tour="w"]',keep:1},
+ {id:'s6',t:'Fixe tes limites',d:'Au-delà des rafales maximum au sommet, ou sous la neige minimum en bas, la note chute fortement, quel que soit le reste.',auto:()=>!!(S.touched.g||S.done.s6),tg:'[data-tour="g"]',keep:1},
+ {id:'s7',t:'Règle le poids de la route',d:'Chaque demi-heure de route retire ces points à la note, quelle que soit la météo.',auto:()=>!!(S.touched.route||S.done.s7),tg:'[data-tour="r"]',keep:1}];
+const T1=()=>document.querySelector('#rank .sta'),T1q=q=>{const x=T1();return x&&x.querySelector(q)};
+const T1open=()=>{const h=T1q('.hd');if(h&&h.getAttribute('aria-expanded')!=='true')h.click()};
+const TOUR_0={id:'s0',intro:1,t:'Bienvenue sur Où skier ce week-end ?',d:'Chaque semaine, l’app compare samedi et dimanche dans tes stations : soleil, vent, froid et neige, en bas et au sommet, puis le temps de route depuis chez toi. Elle te dit où et quand skier. On règle tout ensemble en quelques étapes.'};
 const TOUR_X=[
- {t:'Lis ton classement',d:'Chaque tuile donne la note et la météo clé. Touche-la pour le détail de la météo et de la note, et « + d’infos pratiques » pour les liens de la station.',tg:'#rank .sta',need:()=>S.favs.length>0,closeSet:1},
- {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin. Ce guide reste en bas de page si tu veux y revenir.',tg:'#donnees>summary',need:()=>S.favs.length>0}];
+ {t:'Lis ton classement',d:'Chaque tuile donne la note du jour choisi et la météo clé. Les stations sont triées de la meilleure à la moins bonne.',tg:'#rank .sta',need:()=>S.favs.length>0,closeSet:1},
+ {t:'Les infos pratiques',d:'« + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.',tg:'#rank .sta .inf',need:()=>S.favs.length>0,closeSet:1,pre:()=>{const m=T1q('.more');if(m&&m.getAttribute('aria-expanded')!=='true')m.click()}},
+ {t:'Le détail station',d:'Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.',tg:'#rank .sta .sin',need:()=>S.favs.length>0,closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="wx"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
+ {t:'Le détail de la note',d:'Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.',tg:'#rank .sta .sin',need:()=>S.favs.length>0,closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="nt"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
+ {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin. Ce guide reste en bas de page si tu veux y revenir.',tg:'#donnees',need:()=>S.favs.length>0,closeSet:1,pre:()=>{$('donnees').open=true}}];
 const isDone=s=>!!(S.done[s.id]||(s.auto&&s.auto()));
 const req=STEPS.filter(s=>!s.opt);
 const allReq=()=>req.every(isDone);
@@ -577,34 +584,39 @@ $('steps').addEventListener('click',e=>{
 /* ---------- step-by-step tour: spotlight + bubble on the real controls ---------- */
 const TOUR={on:false,i:0,list:[],done:null};
 function tourStart(){
-  TOUR.list=[...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
+  TOUR.list=[TOUR_0,...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
   $('guide').open=false;tourGo(1);requestAnimationFrame(tPlace)}
 function tourEnd(){TOUR.on=false;$('tour').hidden=true;document.body.classList.remove('touring');S.ui.tour=1;save();
   if(S.favs.length)$('reglages').open=false;scrollTo({top:0,behavior:'smooth'})}
 function tourGo(d){
   let i=TOUR.i+d;while(i>=0&&i<TOUR.list.length&&TOUR.list[i].need&&!TOUR.list[i].need())i+=d;
   if(i<0)i=0;if(i>=TOUR.list.length){tourEnd();return}
-  TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length,k=i+1;
-  if(s.closeSet)$('reglages').open=false;else if(i<STEPS.length)$('reglages').open=true;
-  $('tn').textContent=k+'/'+n+(s.opt?' · facultatif':'');$('ttl').textContent=s.t;$('ttx').textContent=s.d;
-  const last=!TOUR.list.slice(i+1).some(x=>!x.need||x.need());$('tnext').textContent=last?'Terminer':'Suivant';
-  TOUR.done=null;
-  const el=document.querySelector(s.tg);if(el){el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:s.top?'center':'start'});
+  TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length-1,k=i;
+  if(s.closeSet)$('reglages').open=false;else if(!s.intro)$('reglages').open=true;
+  if(s.pre)s.pre();
+  $('tn').textContent=s.intro?'':k+'/'+n+(s.opt?' · facultatif':'');$('ttl').textContent=s.t;$('ttx').textContent=s.d;
+  const last=!TOUR.list.slice(i+1).some(x=>!x.need||x.need());TOUR.last=last;
+  TOUR.done=null;TOUR.lt=null;
+  const el=s.tg&&document.querySelector(s.tg);if(s.intro)scrollTo({top:0});else if(el){el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:s.top?'center':'start'});
     const f=el.matches('input')?el:el.querySelector('input[type=text]');if(f&&s.top)setTimeout(()=>f.focus({preventScroll:true}),400)}
 }
 function tPlace(){
-  if(!TOUR.on)return;const s=TOUR.list[TOUR.i],el=document.querySelector(s.tg),sp=$('tspot'),b=$('tbub'),ar=$('tarr');
-  const d=!!(s.auto&&s.auto());if(d!==TOUR.done){TOUR.done=d;b.classList.toggle('ok',d)}
+  if(!TOUR.on)return;const s=TOUR.list[TOUR.i],el=s.tg&&document.querySelector(s.tg),sp=$('tspot'),b=$('tbub'),ar=$('tarr');
+  const d=!!(s.auto&&s.auto());if(d!==TOUR.done){TOUR.done=d;b.classList.toggle('ok',d);const nx=$('tnext'),must=s.auto&&!s.opt&&!d;
+    nx.disabled=!!(must&&!s.keep);nx.textContent=s.intro?'C’est parti':must&&s.keep?'Garder ces valeurs':TOUR.last?'Terminer':'Suivant'}
   const vw=document.documentElement.clientWidth,vh=innerHeight,hd=$('bar').offsetHeight,bw=b.offsetWidth,bh=b.offsetHeight,g=14,pd=8;
   if(!el){sp.style.cssText='left:50%;top:50%;width:0;height:0';b.style.left=(vw-bw)/2+'px';b.style.top=(vh-bh)/2+'px';ar.hidden=true;requestAnimationFrame(tPlace);return}
   const r=el.getBoundingClientRect();
+  /* content above changed (a station added, a panel opened): bring the target back */
+  if(TOUR.lt!=null&&Math.abs(r.top-TOUR.lt)>30&&scrollY===TOUR.ly&&(r.top<$('bar').offsetHeight||r.bottom>innerHeight)){el.scrollIntoView({block:s.top?'center':'start'});TOUR.lt=null;requestAnimationFrame(tPlace);return}
+  TOUR.lt=r.top;TOUR.ly=scrollY;
   sp.style.left=(r.left-pd)+'px';sp.style.top=(r.top-pd)+'px';sp.style.width=(r.width+2*pd)+'px';sp.style.height=(r.height+2*pd)+'px';
   const below=vh-r.bottom-pd-g,above=r.top-pd-g-hd;let top,dir;
   if(s.top&&above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else if(below>=bh+4){top=r.bottom+pd+g;dir='up'}else if(above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else{top=vh-bh-12;dir=''}
   const left=Math.min(Math.max(r.left+r.width/2-bw/2,12),vw-bw-12);
   b.style.left=left+'px';b.style.top=top+'px';ar.hidden=!dir;ar.className='tarr '+dir;ar.style.left=Math.min(Math.max(r.left+r.width/2-left,22),bw-22)+'px';
   requestAnimationFrame(tPlace)}
-$('tnext').onclick=()=>tourGo(1);$('tskip').onclick=tourEnd;$('tourgo').onclick=tourStart;
+$('tnext').onclick=()=>{const s=TOUR.list[TOUR.i];if(s.keep&&!(s.auto&&s.auto())){S.done[s.id]=true;save();renderGuide()}tourGo(1)};$('tskip').onclick=tourEnd;$('tourgo').onclick=tourStart;
 addEventListener('keydown',e=>{if(TOUR.on&&e.key==='Escape')tourEnd()});
 function goTo(id){
   $('reglages').open=true;if(id==='cq')$('custom').open=true;
@@ -825,7 +837,7 @@ async function refresh(force){
   render();tick();
 }
 
-function addFav(f){if(S.favs.some(x=>x.id===f.id))return;S.favs.push(f);save();$('q').value='';$('sugg').innerHTML='';refresh()}
+function addFav(f){if(S.favs.some(x=>x.id===f.id))return;S.favs.push(f);save();$('q').value='';$('sugg').innerHTML='';refresh();if(TOUR.on)$('q').focus({preventScroll:true})}
 
 $('q').addEventListener('input',()=>{const v=norm($('q').value.trim());
   if(v.length<2){$('sugg').innerHTML='';return}
