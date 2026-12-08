@@ -7,9 +7,17 @@ const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
 <header class="bar" id="bar"><div class="wrap barin">
   <a class="brand" href="#top" aria-label="Où skier ce week-end ? Haut de page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><h1>Où skier ce week-end ?</h1></a>
+  <button class="shr" id="share" aria-expanded="false" aria-controls="sharebox" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Partager</span></button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <nav class="nav" id="nav" aria-label="Actions"><span class="modes"><a href="${R}"${SJ?"":" aria-current=\"page\""}>Week-end</a><a href="${R}sejour/"${SJ?" aria-current=\"page\"":""}>Séjour</a></span><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a></nav>
-</div></header>
+</div>
+  <div class="sbox" id="sharebox" hidden role="dialog" aria-label="Partager">
+    <p class="sbt">Partager ${SJ?"ton séjour":"l’app"}</p>
+    <button class="sopt" id="sh-set"><b>${SJ?"Avec mon séjour et mes réglages":"Avec mes stations et mes réglages"}</b><small id="sh-what"></small></button>
+    <button class="sopt" id="sh-app"><b>Le lien de l’app, sans réglages</b><small>Chacun configure ses propres ${SJ?"séjour et critères":"stations et critères"}.</small></button>
+  </div>
+</header>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="stale" id="stale" hidden><div class="wrap"><span id="stxt"></span> <button class="btn sm" id="rf2">Actualiser maintenant</button></div></div>
 <section class="band top" id="top" style="padding-bottom:12px">
   <div class="wrap">
@@ -50,8 +58,6 @@ const TPL=()=>`
               <div style="flex:1 1 130px"><label for="tfrom">Du</label><input type="date" id="tfrom"></div>
               <div style="flex:1 1 130px"><label for="tto">Au</label><input type="date" id="tto"></div>
             </div></div>
-            <div class="inl" style="margin-top:12px"><button class="btn" id="tshare">Copier le lien du séjour</button></div>
-            <p class="hint" id="tinfo" aria-live="polite"></p>
           </div>
           <div class="panel wk">
             <h3>Point de départ</h3>
@@ -122,8 +128,7 @@ const TPL=()=>`
   <footer class="foot">
     <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
-      <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fl"><a href="#reglages">Réglages</a><span>/</span><a href="#donnees">Données</a><span>/</span><a href="#guide">Guide</a></p>
-        <p class="fl fl2"><a href="${R}">Week-end</a><span>/</span><a href="${R}sejour/">Mon séjour</a></p>
+      <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
         <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
     </div>
   </footer>
@@ -167,7 +172,7 @@ if(!S.v4){if(S.route===10)S.route=DEFR;S.v4=1;save()}
 if(!S.v5){const w=S.w;if(w.sun===50&&w.wind===20&&w.cold===20&&w.snow===10)S.w={...DEFW};S.v5=1;save()}
 S.done=S.done||{};S.touched=S.touched||{};S.ui=S.ui||{};
 normW();
-let WX=null,DRV={},VIEW=null,CUST=null,updAt=null;
+let WX=null,DRV={},VIEW=null,CUST=null,updAt=null,SEL=null;
 const OPEN=new Set(),PAN={};
 let LIVE={},LIVE_AT=null;
 /* live station data: published hourly by .github/workflows/live.yml on the live-data branch */
@@ -224,13 +229,13 @@ async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP 
 async function fetchWx(force){
   if(!FAVS().length){WX=null;return}
   if(!DAYS.length){WX=null;return}
-  const ck='skiwe.wx3.'+FAVS().map(f=>f.id+f.base+f.top).join('|')+DAYS[0].date+DAYS[DAYS.length-1].date;
+  const ck='skiwe.wx4.'+FAVS().map(f=>f.id+f.base+f.top).join('|')+DAYS[0].date+DAYS[DAYS.length-1].date;
   if(!force){try{const c=JSON.parse(sessionStorage.getItem(ck));if(c&&Date.now()-c.t<18e5){WX=c.d;updAt=new Date(c.t);return}}catch(e){}}
   const lat=[],lon=[],el=[];
   FAVS().forEach(f=>{lat.push(f.lat,f.lat);lon.push(f.lon,f.lon);el.push(f.base,f.top)});
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat.join(',')+'&longitude='+lon.join(',')+'&elevation='+el.join(',')+
     '&hourly=temperature_2m,apparent_temperature,cloud_cover,wind_speed_10m,wind_gusts_10m,precipitation,sunshine_duration,snow_depth,freezing_level_height,snowfall'+
-    '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+addD(DAYS[0].date,-3)+'&end_date='+(DAYS[DAYS.length-1].date>MAXD?MAXD:DAYS[DAYS.length-1].date);
+    '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+addD(DAYS[0].date,-4)+'&end_date='+(DAYS[DAYS.length-1].date>MAXD?MAXD:DAYS[DAYS.length-1].date);
   let d=await getJSON(u);if(!Array.isArray(d))d=[d];
   WX={};FAVS().forEach((f,i)=>{WX[f.id]={base:d[2*i],top:d[2*i+1]}});
   updAt=new Date();try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:WX}))}catch(e){}
@@ -329,8 +334,11 @@ const deg=x=>(r0(x)>0?'+':'')+r0(x)+'°';
 const dec=x=>x.toFixed(1).replace('.',',');
 const pct=f=>f<1?'−'+r0((1-f)*100)+' %':'—';
 
-function allScores(){return withRoute(snowPass(FAVS().flatMap(f=>DAYS.map(d=>score(f,d))).filter(Boolean)))}
-const bestOf=all=>[...all].sort((a,b)=>b.total-a.total)[0];
+/* séjour: the day before the first day, shown light, for comparison only */
+const PREV=()=>{if(!SJ||!DAYS.length)return null;const s=addD(DAYS[0].date,-1),D=new Date(s+'T12:00'),w=D.toLocaleDateString('fr-FR',{weekday:'long'});return {k:'prev',label:cap(w),sh:cap(w.slice(0,3))+'.',date:s,D,prev:true}};
+function allScores(){const P=PREV(),ds=P?[P,...DAYS]:DAYS;return withRoute(snowPass(FAVS().flatMap(f=>ds.map(d=>score(f,d))).filter(Boolean)))}
+const bestOf=all=>[...all].filter(r=>!r.day.prev).sort((a,b)=>b.total-a.total)[0];
+const figRow=(all,best)=>SJ&&SEL&&all.find(r=>r.day.k===SEL)||best;
 
 /* ---------- guide ---------- */
 const CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -356,8 +364,9 @@ const TOUR_X=[
  {t:'Les infos pratiques',d:'« + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.',tg:'#rank .sta .inf',need:READY,closeSet:1,pre:()=>{const m=T1q('.more');if(m&&m.getAttribute('aria-expanded')!=='true')m.click()}},
  {t:'Le détail station',d:'Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.',tg:'#rank .sta .sin',need:READY,closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="wx"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
  {t:'Le détail de la note',d:'Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.',tg:'#rank .sta .sin',need:READY,closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="nt"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
+ {t:'Partage',d:SJ?'Envoie ton séjour avec tes réglages à ceux qui viennent avec toi, ou juste le lien de l’app.':'Envoie l’app telle quelle, ou avec tes stations et tes réglages : tes amis les retrouvent en un clic, sans ton adresse.',tg:'#share',closeSet:1,need:READY},
  {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin.',tg:'#donnees',need:READY,closeSet:1,pre:()=>{$('donnees').open=true}},
- {t:SJ?'Le résumé du séjour':'Le verdict du week-end',d:SJ?'En haut de page : le meilleur jour et sa note, la note de chaque jour en un coup d’œil, et pourquoi ce jour passe devant le suivant.':'En haut de page : la station et le jour conseillés, avec leur note. Juste dessous, pourquoi ce jour passe devant l’autre, et ce que donne la station la plus proche.',tg:'#hero',need:READY,closeSet:1,pre:()=>{$('donnees').open=false}},
+ {t:SJ?'Le résumé du séjour':'Le verdict du week-end',d:SJ?'En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa météo et sa tuile s’allume plus bas.':'En haut de page : la station et le jour conseillés, avec leur note. Juste dessous, pourquoi ce jour passe devant l’autre, et ce que donne la station la plus proche.',tg:'#hero',need:READY,closeSet:1,pre:()=>{$('donnees').open=false}},
  {t:SJ?'Pourquoi ce jour ?':'Samedi ou dimanche ?',d:SJ?'Ces pastilles comparent le meilleur jour au suivant, critère par critère : en vert ce qui est mieux, en rouge ce qui est moins bien.':'Ces pastilles montrent les points gagnés ou perdus par critère d’un jour à l’autre : en vert ce qui s’améliore, en rouge ce qui se dégrade.',tg:'#hero .dd',need:()=>!!document.querySelector('#hero .dd'),closeSet:1},
  {t:'La montagne de la station',d:'Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.',tg:'#fig',need:READY,closeSet:1}];
 const isDone=s=>!!(S.done[s.id]||(s.auto&&s.auto()));
@@ -425,6 +434,7 @@ function render(){
   const all=allScores();
   const best=all.length?bestOf(all):null;
   if(!VIEW&&best)VIEW=best.day.k;
+  if(SJ&&best&&!all.some(r=>r.day.k===SEL&&!r.day.prev))SEL=best.day.k;
   if(!SJ)['best','sat','sun'].forEach(j=>{$('v-'+j).setAttribute('aria-pressed',j===VIEW);if(j!=='best'){const d=DAYS.find(x=>x.k===j);$('v-'+j).textContent=d.label+' '+d.D.getDate()+(best&&best.day.k===j?' · conseillé':'')}});
   renderHero(all,best);renderList(all,best);renderPre();renderFavs();renderGuide();renderSum();
   const n=[];
@@ -450,6 +460,8 @@ function dayDiff(a,b){
   const shown=parts.filter(([,v])=>Math.abs(v)>=.5).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
   if(!shown.length)return '';
   return '<p class="dd"><span>'+esc(a.day.label)+' face à '+esc(b.day.label.toLowerCase())+'</span>'+shown.map(([l,v])=>'<span class="ddc '+(v>0?'up':'dn')+'">'+esc(l)+' '+(v>0?'+':'−')+Math.max(1,r0(Math.abs(v)))+'</span>').join('')+'</p>'}
+$('hero').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;SEL=b.dataset.day;render();
+  const t=document.querySelector('#rank .sta.sel');if(t){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
 function renderHero(all,best){
   const h=$('hero');
   document.querySelector('.verdict').classList.toggle('empty',!READY());document.body.classList.toggle('nofav',!READY());
@@ -466,7 +478,12 @@ function renderHero(all,best){
   const cmp=other?' ('+r0(best.total)+' contre '+r0(other.total)+')':'';
   const same=other&&r0(best.total)===r0(other.total);
   const dayTxt=SJ?(other?(same?'Les meilleurs jours se valent : '+best.day.label.toLowerCase()+' et '+other.day.label.toLowerCase()+'.':best.day.label+' passe devant '+other.day.label.toLowerCase()+cmp+'.'):''):other?(same?'Samedi ou dimanche, c’est identique ici.':dd<5?'Samedi ou dimanche, c’est presque pareil ici'+cmp+'.':best.day.label+' est meilleur que '+other.day.label.toLowerCase()+' de '+r0(dd)+' points'+cmp+'.'):'';
-  const strip=SJ&&all.length>1?'<div class="dstrip">'+[...all].sort((a,b)=>a.day.D-b.day.D).map(r=>'<a href="#rank" class="dsd'+(r===best?' on':'')+'"><small>'+esc(r.day.sh+' '+r.day.D.getDate())+'</small><b>'+r0(r.total)+'</b></a>').join('')+'</div>':'';
+  if(SJ){const days=all.filter(r=>!r.day.prev).sort((a,b)=>a.day.D-b.day.D),sel=figRow(all,best),gap=r0(best.total-sel.total);
+    h.innerHTML='<p class="vday">Séjour · '+esc(days[0].day.sh.toLowerCase()+' '+days[0].day.D.getDate()+(days.length>1?' → '+days[days.length-1].day.sh.toLowerCase()+' '+days[days.length-1].day.D.getDate():''))+'</p><p class="big vname">'+esc(best.f.name)+'</p>'+
+      '<div class="dstrip" role="group" aria-label="Jours du séjour">'+days.map(r=>'<button class="dsd'+(r.day.k===SEL?' on':'')+(r===best?' top':'')+'" data-day="'+esc(r.day.k)+'" aria-pressed="'+(r.day.k===SEL)+'"><small>'+esc(r.day.sh+' '+r.day.D.getDate())+'</small><b>'+r0(r.total)+'</b>'+(r===best?'<i>meilleur</i>':'')+'</button>').join('')+'</div>'+
+      '<p class="vwhy">'+esc(sel===best?sel.day.label+' '+sel.day.D.getDate()+' : le meilleur jour du séjour.':sel.day.label+' '+sel.day.D.getDate()+' : '+(gap<1?'à égalité avec le meilleur jour.':gap+' point'+(gap>1?'s':'')+' de moins que '+best.day.label.toLowerCase()+'.'))+'</p>';
+    drawFig(sel);return}
+  const strip='';
   h.innerHTML='<p class="vday">'+(SJ?'Meilleur jour · ':'')+esc(best.day.label+' '+best.day.D.getDate())+' · note '+r0(best.total)+'/100</p><p class="big vname">'+esc(best.f.name)+'</p>'+strip+
     '<div class="tags">'+best.tags.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</div>'+
     '<p class="vwhy">'+esc(dayTxt)+'</p>'+(other?dayDiff(best,other):'')+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
@@ -494,7 +511,7 @@ function drawFig(r){
     '<text x="'+pad+'" y="'+(pad+12)+'">'+esc('Sommet '+r.f.top+' m')+'</text><text x="'+pad+'" y="'+(pad+30)+'" style="font-weight:500">'+esc(tline(r.t))+'</text><text x="'+pad+'" y="'+(pad+47)+'" style="font-weight:500;opacity:.85">'+esc(fline(r.t))+'</text>'+
     '<text x="'+pad+'" y="'+(H-pad-35)+'" style="fill:#0d1321">'+esc('Bas '+r.f.base+' m')+'</text><text x="'+pad+'" y="'+(H-pad-17)+'" style="fill:#0d1321;font-weight:500">'+esc(tline(r.b))+'</text><text x="'+pad+'" y="'+(H-pad)+'" style="fill:#3d4659;font-weight:500">'+esc(fline(r.b))+'</text>';
 }
-const ro=new ResizeObserver(()=>{const all=allScores();if(all.length)drawFig(bestOf(all))});
+const ro=new ResizeObserver(()=>{const all=allScores();if(all.length)drawFig(figRow(all,bestOf(all)))});
 ro.observe($('fig'));
 
 function gq(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
@@ -557,10 +574,14 @@ function noteTable(rs,bk){
 function renderList(all,best){
   const rowFor=f=>{const rs=all.filter(r=>r.f.id===f.id);if(!rs.length)return null;
     return VIEW==='best'?rs.reduce((a,b)=>b.total>a.total?b:a):rs.find(r=>r.day.k===VIEW)||rs[0]};
-  const items=SJ?all.slice().sort((a,b)=>a.day.D-b.day.D).map(r=>({f:r.f,r,key:r.day.k})):FAVS().map(f=>({f,r:rowFor(f),key:f.id})).sort((a,b)=>(b.r?b.r.total:-1)-(a.r?a.r.total:-1));
+  const items=SJ?all.filter(r=>!r.day.prev).sort((a,b)=>a.day.D-b.day.D).map(r=>({f:r.f,r,key:r.day.k})):FAVS().map(f=>({f,r:rowFor(f),key:f.id})).sort((a,b)=>(b.r?b.r.total:-1)-(a.r?a.r.total:-1));
   const topK=SJ&&all.length>1?bestOf(all).day.k:null;
   if(!items.length){$('rank').innerHTML='';return}
-  $('rank').innerHTML=items.map(({f,r,key},i)=>{
+  const pv=SJ&&all.find(r=>r.day.prev);
+  const eve=pv?'<article class="sta eve" aria-label="Veille du séjour, pour comparer"><div class="evr"><span class="evd"><small>Veille</small>'+esc(pv.day.sh+' '+pv.day.D.getDate())+'</span>'+
+    '<span class="evk">Soleil <b>'+dec(pv.t.sunH)+' h</b></span><span class="evk">Rafales <b>'+r0(pv.t.gust)+' km/h</b></span><span class="evk">T° sommet <b>'+deg(pv.t.tSki)+'</b></span><span class="evk">Neige <b>'+(pv.measured?'':'~')+r0(pv.snB)+'/'+r0(pv.snT)+' cm</b></span>'+
+    '<span class="evs">'+r0(pv.total)+'</span></div></article>':'';
+  $('rank').innerHTML=eve+items.map(({f,r,key},i)=>{
     const id=esc(key);
     if(!r)return '<article class="sta"><div class="hd"><span class="n">'+(i+1)+'</span><div class="mid"><h3>'+esc(f.name)+'</h3><span class="alt">Pas de prévision disponible.</span></div></div></article>';
     const rsAll=SJ?[r]:all.filter(x=>x.f.id===f.id),rs=SJ?[r]:VIEW==='best'?rsAll:rsAll.filter(x=>x.day.k===VIEW),hi=rsAll.reduce((a,b)=>b.total>a.total?b:a);
@@ -576,7 +597,7 @@ function renderList(all,best){
     const kpi='<div class="kpi">'+kp('Soleil',dec(r.t.sunH)+' h',false,'Heures de soleil au sommet, de 9 h à 16 h')+kp('Rafales',r0(r.t.gust)+' km/h',r.windF<1,'Rafales max au sommet (ta limite : '+S.g.gust+' km/h)')+
       kp('T° sommet',deg(r.t.tSki),false,'Température moyenne au sommet sur les heures de ski, et température ressentie avec le vent','ressenti '+deg(r.t.fSki))+kp('Neige bas / haut',(r.measured?'':'~')+r0(r.snB)+'/'+r0(r.snT)+' cm',r.snowF<1,r.measured?'Mesurée sur le bulletin des pistes':'Estimée par le modèle météo')+'</div>';
     const tg=r.tags.filter(([c])=>c).slice(0,3),gc=r.total>=65?'':r.total>=40?'mid':'low';
-    return '<article class="sta'+(open?' open':'')+'" data-f="'+id+'">'+
+    return '<article class="sta'+(open?' open':'')+(SJ&&key===SEL?' sel':'')+'" data-f="'+id+'">'+
       '<div class="hd" role="button" tabindex="0" aria-expanded="'+open+'" data-toggle="'+id+'">'+
         '<span class="n">'+(SJ?'':(i+1))+'</span>'+
         '<div class="mid"><h3><span class="ni">'+(SJ?'':(i+1)+'.')+'</span>'+esc(SJ?r.day.label+' '+r.day.D.getDate()+' '+r.day.D.toLocaleDateString('fr-FR',{month:'long'}):f.name)+' '+(SJ&&!L?'':liveDot(f))+(key===topK?'<span class="tag best">Meilleur jour</span>':'')+(tg.length?'<span class="tags">'+tg.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
@@ -589,7 +610,7 @@ function renderList(all,best){
       (open?'<div class="sin"><div class="seg sm">'+tb('wx','Détail station')+tb('nt','Détail de la note')+'</div>'+(P.wx?wxTable(f,rs,bk):'')+(P.nt?noteTable(rs,bk):'')+'</div>':'')+
       '</article>'}).join('');
 }
-function toggleSta(id){if(OPEN.has(id))OPEN.delete(id);else{OPEN.add(id);const P=PAN[id];if(P&&!P.wx&&!P.nt)P.wx=true}render()}
+function toggleSta(id){if(SJ)SEL=id;if(OPEN.has(id))OPEN.delete(id);else{OPEN.add(id);const P=PAN[id];if(P&&!P.wx&&!P.nt)P.wx=true}render()}
 $('rank').addEventListener('click',e=>{
   const g=e.target.closest('[data-goto]');if(g){e.preventDefault();goTo(g.dataset.goto);return}
   const m=e.target.closest('[data-info]');
@@ -662,14 +683,43 @@ $('cadd').addEventListener('click',()=>{if(!CUST)return;const b=+$('cb').value,t
   S.done.s3=true;
   addFav({id:'c-'+slug(CUST.name)+'-'+Math.round(CUST.lat*100),name:CUST.name,lat:CUST.lat,lon:CUST.lon,base:b,top:t});CUST=null;$('cadd').disabled=true;$('csugg').innerHTML='';$('cq').value=''});
 
-/* ---------- séjour: station + dates, shareable link ---------- */
+/* ---------- share: plain link, or a link carrying this page's plan and criteria ---------- */
+function shareUrl(withSet){const u=new URL(location.pathname,location.origin);if(!withSet)return u.href;const p=new URLSearchParams();
+  if(SJ){const T=S.trip||{};if(T.f&&CAT.some(c=>c.id===T.f.id)){p.set('s',T.f.id);if(T.from){p.set('du',T.from);p.set('au',T.to||T.from)}}}
+  else{const ids=S.favs.filter(f=>CAT.some(c=>c.id===f.id)).map(f=>f.id);if(ids.length)p.set('st',ids.join(','));p.set('r',S.route)}
+  p.set('w',CRIT.map(([k])=>S.w[k]).join('.'));p.set('g',[S.g.gust,S.g.snow,S.g.enough].join('.'));u.search='?'+p;return u.href}
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(e.__t);e.__t=setTimeout(()=>e.hidden=true,3500)}
+async function doShare(withSet){const url=shareUrl(withSet),title=SJ?'Mon séjour · Où skier ce week-end ?':'Où skier ce week-end ?';
+  $('sharebox').hidden=true;$('share').setAttribute('aria-expanded','false');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast(withSet?'Lien copié, avec tes réglages.':'Lien de l’app copié.')}catch(e){toast(url)}}
+$('share').addEventListener('click',e=>{e.stopPropagation();const o=$('sharebox').hidden;$('sharebox').hidden=!o;$('share').setAttribute('aria-expanded',o);
+  if(o){const T=S.trip||{};$('sh-what').textContent=SJ?(T.f?T.f.name+(DAYS.length?', '+DAYS[0].sh.toLowerCase()+' '+DAYS[0].D.getDate()+' → '+DAYS[DAYS.length-1].sh.toLowerCase()+' '+DAYS[DAYS.length-1].D.getDate():'')+', tes 100 points et tes limites.':'Choisis d’abord ta station.'):
+    (S.favs.length?S.favs.length+' station'+(S.favs.length>1?'s':'')+', tes 100 points, tes limites et la route. Ni ton adresse ni tes parkings.':'Tes 100 points, tes limites et la route.');
+    $('sh-set').disabled=SJ&&!T.f;$('sh-set').focus()}});
+$('sh-set').addEventListener('click',()=>doShare(true));$('sh-app').addEventListener('click',()=>doShare(false));
+document.addEventListener('click',e=>{if(!$('sharebox').hidden&&!e.target.closest('#sharebox,#share')){$('sharebox').hidden=true;$('share').setAttribute('aria-expanded','false')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sharebox').hidden){$('sharebox').hidden=true;$('share').setAttribute('aria-expanded','false');$('share').focus()}});
+/* a shared link presets the plan and the criteria, then the URL is cleaned */
+(()=>{const q=new URLSearchParams(location.search);if(![...q.keys()].length)return;let n=[];
+  const nums=k=>(q.get(k)||'').split('.').map(Number);
+  const w=nums('w');if(w.length===4&&w.every(x=>x>=0&&x<=100)){CRIT.forEach(([k],i)=>S.w[k]=w[i]);normW();n.push('les points')}
+  const g=nums('g');if(g.length===3&&g.every(x=>x>0)){S.g={gust:g[0],snow:g[1],enough:g[2]};n.push('les limites')}
+  if(!SJ&&q.get('r')!=null&&!isNaN(+q.get('r'))){S.route=clamp(+q.get('r'),0,30)}
+  if(!SJ&&q.get('st')){let a=0;q.get('st').split(',').forEach(id=>{const c=CAT.find(x=>x.id===id);if(c&&!S.favs.some(f=>f.id===id)){S.favs.push(c);a++}});if(a)n.unshift(a+' station'+(a>1?'s':''))}
+  const qf=SJ&&CAT.find(c=>c.id===q.get('s'));
+  if(qf){S.trip={f:qf,from:/^\d{4}-\d{2}-\d{2}$/.test(q.get('du')||'')?q.get('du'):null,to:q.get('au')||q.get('du')||null};n.unshift('le séjour')}
+  if(n.length){S.ui[SJ?'tourSj':'tour']=S.ui[SJ?'tourSj':'tour']||(n.length>0&&(SJ?!!qf:S.favs.length>0)?1:0);save();setTimeout(()=>toast('Lien appliqué : '+n.join(', ')+' partagés.'),900)}
+  history.replaceState(null,'',location.pathname+location.hash)})();
+
+/* ---------- séjour: station + dates ---------- */
 function setTrip(p){S.trip={...(S.trip||{}),...p};const T=S.trip;
   if(T.from&&T.from<TODAY)T.from=TODAY;
   if(T.from&&(!T.to||T.to<T.from))T.to=T.from;
   if(T.from&&T.to>addD(T.from,6))T.to=addD(T.from,6);
   save();buildDays();tripUI();refresh()}
 function tripUI(){const T=S.trip||{};$('tq').value=T.f?T.f.name:'';$('tfrom').value=T.from||'';$('tto').value=T.to||'';
-  $('tfrom').min=TODAY;$('tto').min=T.from||TODAY;$('tto').max=T.from?addD(T.from,6):'';$('tshare').disabled=!(T.f&&T.from)}
+  $('tfrom').min=TODAY;$('tto').min=T.from||TODAY;$('tto').max=T.from?addD(T.from,6):''}
 if(SJ){
   $('tq').addEventListener('input',()=>{const v=norm($('tq').value.trim());if(v.length<2){$('tsugg').innerHTML='';return}
     const m=CAT.filter(c=>norm(c.name).includes(v)).slice(0,6);
@@ -679,11 +729,6 @@ if(SJ){
   $('tq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('tsugg').querySelector('[data-t]');if(b)b.click()}});
   $('tfrom').addEventListener('change',()=>setTrip({from:$('tfrom').value||null}));
   $('tto').addEventListener('change',()=>setTrip({to:$('tto').value||null}));
-  $('tshare').addEventListener('click',async()=>{const T=S.trip;if(!T||!T.f)return;
-    const u=new URL(location.pathname,location.origin);u.search='?s='+T.f.id+'&du='+T.from+'&au='+T.to;
-    try{await navigator.clipboard.writeText(u.href);$('tinfo').textContent='Lien copié : envoie-le à tes amis.'}catch(e){$('tinfo').textContent=u.href}});
-  const q=new URLSearchParams(location.search),qf=CAT.find(c=>c.id===q.get('s'));
-  if(qf&&/^\d{4}-\d{2}-\d{2}$/.test(q.get('du')||'')){S.trip={f:qf,from:q.get('du'),to:q.get('au')||q.get('du')};save();history.replaceState(null,'',location.pathname+location.hash)}
   if(S.trip){const T=S.trip;if(T.to&&T.to<TODAY){T.from=null;T.to=null}if(T.from&&T.from<TODAY)T.from=TODAY;save()}
   buildDays();tripUI();
 }
