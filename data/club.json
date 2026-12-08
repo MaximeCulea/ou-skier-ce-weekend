@@ -1,0 +1,21 @@
+{
+  "club": "Ski Club Annemassien",
+  "season": "2026-2027",
+  "source": "https://ski-club-annemassien.clubffs.fr/page/detail/1361/ski-club-annemassien",
+  "checked": "2026-12-08",
+  "note": "Dates de février et mars notées 2026 sur le site du club : corrigées en 2027 (dimanches). Le programme peut changer selon l'enneigement et la météo.",
+  "outings": [
+    {"date": "2027-01-03", "station": "le-grand-bornand", "note": "Pas de cours"},
+    {"date": "2027-01-10", "station": "flaine", "note": "Début des cours"},
+    {"date": "2027-01-17", "station": "le-grand-bornand"},
+    {"date": "2027-01-24", "station": "les-contamines", "label": "Les Contamines (Notre-Dame de la Gorge)"},
+    {"date": "2027-01-31", "station": "morillon"},
+    {"date": "2027-02-07", "station": "les-houches", "label": "Chamonix, Les Houches"},
+    {"date": "2027-02-14", "station": "combloux", "bus": true},
+    {"date": "2027-02-21", "station": "les-contamines", "label": "Les Contamines (Notre-Dame de la Gorge)"},
+    {"date": "2027-02-28", "station": "flaine"},
+    {"date": "2027-03-07", "station": "praz-de-lys-sommand", "label": "Sommand", "note": "Passage des étoiles, fin des cours"},
+    {"date": "2027-03-14", "station": "chamonix-brevent-flegere", "label": "Chamonix Brévent-Flégère"},
+    {"date": "2027-03-21", "station": "val-thorens", "label": "Val Thorens (depuis Orelle)", "bus": true, "note": "Sortie en Savoie"}
+  ]
+}

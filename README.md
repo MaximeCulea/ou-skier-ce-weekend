@@ -4,9 +4,10 @@ Tableau de bord personnel qui dit **où** et **quand** (samedi ou dimanche) alle
 
 En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
 
-Deux pages, un même moteur :
+Trois pages, un même moteur :
 
 - **Week-end** (`/`) : tes stations favorites × samedi et dimanche, avec le temps de route.
+- **Sorties du club** (`/club/`) : le programme du Ski Club Annemassien (`data/club.json`), avec la météo de chaque sortie 15 jours avant, comparée aux sorties voisines.
 - **Mon séjour** (`/sejour/`) : une station × tes jours de ski (7 au plus), sans route, jour par jour ; lien de partage `…/sejour/?s=avoriaz&du=2026-12-13&au=2026-12-15`.
 
 ## Ce que fait l'app
@@ -54,6 +55,8 @@ Sur les heures de ski (9 h à 16 h) :
 ```
 index.html           Page Week-end (en-tête, métadonnées, APP_MODE='weekend')
 sejour/index.html    Page Mon séjour (APP_MODE='sejour')
+club/index.html      Page Sorties du club (APP_MODE='club')
+data/club.json       Programme du club (date, station, remarques, bus)
 app.js               Moteur et strates partagés (gabarit, météo, note, rendu, guide)
 app.css              Styles partagés
 data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)

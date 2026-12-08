@@ -289,3 +289,9 @@ input[type=date]{min-height:44px}
 @media(min-width:701px){.barin .nav{order:2;margin-left:auto}.shr{order:3;margin-left:6px}}
 @media(min-width:1081px) and (max-width:1320px){.brand h1{font-size:34px}}
 @media(min-width:701px) and (max-width:1080px){.brand h1{font-size:24px}.shr span{display:none}.shr{width:40px;padding:0;justify-content:center}}
+/* ---------- club ---------- */
+body[data-mode=club] .wk{display:none!important}
+.dsd.past{opacity:.75}.dsd.past.on{opacity:1}
+.evf{font:600 14px Barlow,sans-serif}
+.verdict.nofig{grid-template-columns:minmax(0,1fr)}.verdict.nofig .fig{display:none}
+.sta .tag{white-space:normal;max-width:100%}
