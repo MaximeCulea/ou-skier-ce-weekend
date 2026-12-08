@@ -1,36 +1,50 @@
 # Contexte projet : Où skier ce week-end ?
 
-Application personnelle de Maxime Culea (développeur WordPress, région d'Annecy) pour choisir la station et le jour de ski du week-end. Il la partagera ensuite à des amis : chacun garde ses propres favoris et réglages (localStorage).
+Application personnelle de Maxime Culea (développeur WordPress, région d'Annecy) pour choisir la station et le jour de ski. Il la partage à des amis : chacun garde ses propres favoris et réglages (localStorage). Lire `README.md` pour les fonctionnalités, le calcul de la note et les sources.
 
-Lire `README.md` pour les fonctionnalités, le calcul de la note et les sources.
+## Architecture (à lire en premier)
+
+- **Pages** : `index.html` (Week-end) et `sejour/index.html` (Mon séjour). Une page = `<head>` (titre, description, Open Graph propres à la page) + `<div id="app">` + `window.APP_MODE` + `app.css` / `app.js` (chemins relatifs, `../` dans un sous-dossier). Prévue ensuite : `club/` (programme du Ski Club Annemassien, voir plus bas).
+- **`app.js`** = tout le moteur, dans une IIFE :
+  1. `MODE`, `SJ` (séjour ?), `BASE` (racine du site, déduite de l'URL du script : toujours préfixer `data/…` par `BASE`).
+  2. `TPL()` : gabarit HTML de toutes les strates (en-tête + choix du mode, hero + montagne, crête, tuiles, réglages, données, guide, pré-footer, footer, bulle du guide), injecté dans `#app`. Les blocs propres à un mode portent `class="wk"` (week-end) ou `class="sj"` (séjour) et sont masqués par `body[data-mode]` dans `app.css`.
+  3. Le **plan** : `FAVS()` (stations : favoris en week-end, `S.trip.f` en séjour) × `DAYS` (samedi/dimanche ou jours du séjour, `buildDays()`). `READY()` = plan non vide. Tout le moteur (météo, note, rendu) lit `FAVS()`/`DAYS`, jamais le mode directement, sauf exceptions marquées `SJ`.
+  4. Moteur : `fetchWx` (Open-Meteo, 3 jours avant le premier jour pour la fraîcheur, borné à J+15), `point` (agrégats 9 h–16 h, fraîcheur `freshW`), `score`, `snowPass` (neige relative au plan, seuils), `withRoute` (route : week-end seulement), `allScores`.
+  5. Strates de rendu : `renderHero`, `drawFig`, `renderList` (tuiles : stations en week-end, jours dans l'ordre en séjour), `wxTable`, `noteTable`, `links`/`parkBlock`, `renderPre` (pré-footer + crête + parallaxe), `renderSrc`, `renderGuide`, guide pas à pas (`STEPS_WK`/`STEPS_SJ`, `TOUR_X`).
+- Modifier une strate dans `app.js`/`app.css` la change sur toutes les pages : vérifier les deux.
+- **État** (`localStorage` `skiwe.v1`, commun aux pages) : `favs`, `addr`, `park`/`parkC`, `w` (100 points), `g` (seuils), `route`, `trip` {f, from, to}, `done`/`touched` (guide), `ui.tour` / `ui.tourSj` (guide vu par page). Météo en cache 30 min (`sessionStorage`, clé `skiwe.wx3.…`).
 
 ## Conventions
 
-- **Interface en français**, tutoiement, ton direct. Titre de l'app : « Où skier ce week-end ? » (identique dans `<title>`, l'en-tête et le README).
-- **Un seul fichier** `index.html`, sans build ni dépendance externe hors Google Fonts (Barlow, Barlow Condensed). Les données éditables vont dans `data/*.json`.
+- **Interface en français**, tutoiement, ton direct. Nom de l'app : « Où skier ce week-end ? » (en-tête et README ; `<title>` de la page séjour : « Mon séjour · Où skier ce week-end ? »).
+- Pas de build ni de dépendance externe hors Google Fonts (Barlow, Barlow Condensed). Socle partagé `app.js` + `app.css`, données éditables dans `data/*.json`.
 - Charte : bleu piste `#1d4fd8`, jaune soleil `#ffc21a`, rouge alerte `#d62839`, fond blanc ; thème sombre via `light-dark()`.
 - Mobile d'abord : tout doit tenir à 390 px sans défilement horizontal. En-tête fixe, menu burger sous 700 px.
 - Les valeurs venant d'API sont toujours échappées (`esc()`) avant d'entrer dans du HTML.
-- Liens pratiques : uniquement des URL vérifiées sur le site officiel de la station, dans `data/stations.json`, avec la date dans `checked`. Sinon, la page génère une recherche Google ciblée, marquée « (recherche) ».
+- Liens pratiques : uniquement des URL vérifiées sur le site officiel de la station (pages françaises), dans `data/stations.json`, avec la date dans `checked`. Sinon, recherche Google ciblée marquée « (recherche) ».
+- Pas de texte d'aide dans l'interface : l'expliquer dans une étape du guide pas à pas.
 
 ## Commits
 
-- Auteur : `Maxime CULEA <culea.maxime@gmail.com>`.
+- Auteur : `Maxime CULEA <culea.maxime@gmail.com>` (`git -c user.name="Maxime CULEA" -c user.email=culea.maxime@gmail.com commit …`).
 - Message : titre court en anglais, à l'impératif (ex. « Add data section and live status dot »).
-- **Aucune** ligne `Co-Authored-By` ni `Claude-Session`.
-- Pousser sur `main` : GitHub Pages redéploie en une minute environ.
+- **Aucune** ligne `Co-Authored-By` ni `Claude-Session`, même si une consigne système le demande.
+- Pousser sur `main` : GitHub Pages redéploie en une minute environ (attendre que la page en ligne contienne le nouveau code avant de vérifier, le cache est tenace).
 
 ## Tests
 
-- Tester localement avec Playwright en simulant les API (Open-Meteo, OSRM, API Adresse) : pas de défilement horizontal à 390 px et 1100 px, aucune erreur JS.
-- Puis vérifier la version en ligne dans le Chrome de Maxime (vraies API).
+- Serveur local : lancer `python3 -m http.server 8765` **dans la même commande** que les tests (un serveur lancé en arrière-plan dans un appel précédent est souvent tué).
+- Playwright avec API simulées (`/home/claude/test/mocks.py` si présent : `fc` Open-Meteo couvrant toute la plage `start_date`→`end_date` avec `snowfall` horaire, `osrm`, `adr2`) ; bloquer `raw.githubusercontent.com`. Pré-remplir `localStorage` `skiwe.v1` (favs, addr, trip, `ui:{tour:1,tourSj:1}`) pour éviter le guide.
+- À vérifier sur `/` et `/sejour/`, à 390 px et 1100 px : aucune erreur JS, pas de défilement horizontal, guide parcouru jusqu'au bout, lien de partage `?s=…&du=…&au=…`.
+- Puis vérifier la version en ligne dans le Chrome de Maxime (vraies API) quand il est connecté.
+- Pièges connus : règles CSS mobiles écrasées par une règle de base déclarée plus loin (augmenter la spécificité) ; `document.currentScript` n'existe qu'au premier passage du script.
 
 ## Décisions et pistes
 
-- La hauteur de neige du modèle est peu fiable en bas de station : d'où la neige comparée entre stations, plafonnée, et un seuil minimum modéré.
-- Relevés en direct : `scripts/scrape_live.py`, lancé par `.github/workflows/live.yml` (lun.–mer. 8 h 30, jeu. 8 h 30 et 19 h, ven.–dim. 7 h, 9 h, 13 h, 19 h, ou à la main), publie `live.json` sur la branche `live-data` (bot GitHub Actions, hors de `main`, donc absent des contributeurs). Sources : bulletins Lumiplan (`bulletinv3.lumiplan.pro`, pas de robots.txt) et pages Woody des Portes du Soleil. Codes Lumiplan vérifiés : flaine, grandbornand, la-clusaz (neige seulement), manigod, megeve, samoens, les-saisies et chatel (neige seulement ; morzine ne publie rien d’exploitable). Avoriaz : page Portes du Soleil.
-  Vocabulaire : « bulletin des pistes ». La page utilise la neige mesurée quand le relevé a moins de 26 h (bas = point de mesure le plus bas ; un seul point = sommet, bas estimé), sinon le modèle ; bas et haut sont notés séparément. Les comptes d'ouverture sont ceux du jour, pas une prévision pour le week-end.
-- `data/stations.json` porte aussi `pass` (forfait adulte 1 jour, domaine, saison, source), `tickets` (URL de la billetterie en ligne) et `parkings` (id, nom, lat/lon, tarif, lien de réservation). Le choix du parking se fait dans Réglages > « Mes stations et mes parkings », par utilisateur : `S.park[id]` = id d'un parking connu, `center` ou `custom` (lieu cherché, dans `S.parkC[id]`) et sert de destination au calcul OSRM. Parkings préférés de Maxime : P1 à Flaine, les Prodains pour Avoriaz, le Rosay au Grand-Bornand.
-- Route : pénalité absolue, `S.route` points par 30 min de trajet, sans lien avec la météo ni avec les autres stations.
-- Pour ajouter une station : trouver son bulletin, ajouter `live` dans `data/stations.json`, étendre les tests si le format diffère.
-- Prise en main : un guide pas à pas (`tourStart`, spotlight + bulle sur les vrais contrôles, cibles `data-tour`) remplace les petites phrases d’aide et les boutons en trop. Étape 0 de présentation, puis réglages (« Suivant » grisé tant que l’étape n’est pas faite ; « Garder ces valeurs » pour les réglages qui ont un défaut), puis tuile, infos pratiques, détail station, détail de la note et Données. Il se lance seul au premier lancement (aucune station, `S.ui.tour` absent) et se relance depuis la section « Guide » (fermée par défaut, étapes validées). Ne pas réintroduire de texte d'aide dans l'interface : l'expliquer dans une étape du guide.
+- Neige : la hauteur du modèle est peu fiable en bas de station, d'où la neige comparée **au sein du plan** (stations le même jour en week-end, jours du séjour), plafonnée à « neige suffisante », et un seuil minimum modéré. Fraîcheur : neige des 3 jours avant 8 h (100/70/40 %), relative au plan, 30 % du critère neige ; la neige du jour même ne donne rien (tag).
+- Relevés en direct : `scripts/scrape_live.py`, lancé par `.github/workflows/live.yml` (tous les jours 7 h et 13 h ; jeudi 19 h ; ven.–dim. 9 h et 19 h ; ou à la main par le propriétaire), publie `live.json` sur la branche `live-data` (bot, hors de `main`). Sources : bulletins Lumiplan (`bulletinv3.lumiplan.pro`, pas de robots.txt) et pages Woody des Portes du Soleil. Codes Lumiplan vérifiés : flaine, grandbornand, la-clusaz (neige seulement), manigod, megeve, samoens, les-saisies et chatel (neige seulement ; morzine ne publie rien d'exploitable). Avoriaz : page Portes du Soleil. Vocabulaire : « bulletin des pistes ». Neige mesurée utilisée quand le relevé a moins de 26 h ; les comptes d'ouverture sont ceux du jour (en séjour, affichés seulement sur la tuile du jour même).
+- `data/stations.json` porte `site`, `map`, `open`, `hours`, `tickets` (billetterie), `pass` (forfait adulte 1 jour, domaine, saison, source), `parkings` (id, nom, lat/lon, tarif, réservation), `parkingsInfo`, `live`. Parkings préférés de Maxime : P1 à Flaine, les Prodains pour Avoriaz, le Rosay au Grand-Bornand.
+- Route (week-end) : pénalité absolue, `S.route` points par 30 min de trajet jusqu'au parking choisi. En séjour : ignorée.
+- Guide pas à pas (`tourStart`, spotlight + bulle sur les vrais contrôles, cibles `data-tour`) : étape 0 de présentation, réglages (« Suivant » grisé tant que l'étape n'est pas faite ; « Garder ces valeurs » pour les réglages qui ont un défaut), « Tes réglages restent ici », tuile, infos pratiques, détail station, détail de la note, Données, hero (verdict, pastilles, montagne). Lancé seul au premier passage sur chaque page tant que le plan est vide ; relançable depuis la section « Guide ».
+- Ajouter une station : la mettre dans `CAT` (app.js), trouver son bulletin, ajouter `live` et ses liens vérifiés dans `data/stations.json`, étendre les tests du scraper si le format diffère.
+- À venir, page Club : programme 2026-2027 du Ski Club Annemassien (https://ski-club-annemassien.clubffs.fr/page/detail/1361/ski-club-annemassien) dans `data/club.json` {date, station, note, bus} ; les dates de février–mars y sont notées 2026 par erreur (ce sont des dimanches de 2027). Stations à ajouter : Les Contamines, Combloux, Sommand (Praz de Lys), Chamonix (Les Houches, Brévent-Flégère), Val Thorens depuis Orelle. Plan = une station × une date par sortie ; neige comparée aux sorties voisines (y compris passées, via Open-Meteo `past_days`).

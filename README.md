@@ -4,6 +4,11 @@ Tableau de bord personnel qui dit **où** et **quand** (samedi ou dimanche) alle
 
 En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
 
+Deux pages, un même moteur :
+
+- **Week-end** (`/`) : tes stations favorites × samedi et dimanche, avec le temps de route.
+- **Mon séjour** (`/sejour/`) : une station × tes jours de ski (7 au plus), sans route, jour par jour ; lien de partage `…/sejour/?s=avoriaz&du=2026-12-13&au=2026-12-15`.
+
 ## Ce que fait l'app
 
 - **Verdict** en haut de page : la meilleure combinaison station + jour, avec un profil de la montagne (températures et rafales en bas et au sommet).
@@ -26,11 +31,12 @@ Sur les heures de ski (9 h à 16 h) :
    - Vent : rafales, 80 % sommet, 20 % bas ; pénalité dès 10 km/h.
    - Froid : température max en bas et moyenne au sommet ; idéal sous −3 °C en bas et vers −8 à −18 °C en haut.
    - Neige : bas (40 %) et haut (60 %) notés séparément, mesurés sur le bulletin des pistes sinon estimés ; chaque niveau **comparé à la meilleure des stations favorites**, plafonné à « neige suffisante » en haut (60 cm par défaut) et à la moitié en bas. « Bas » = point de mesure le plus bas du bulletin (avec un seul point, le bas vient du modèle).
+   - Fraîcheur, dans le critère neige : neige tombée les 3 jours avant 8 h (veille 100 %, J-2 70 %, J-3 40 %), comparée aux autres éléments du plan (stations le même jour en week-end, jours du séjour), 30 % du critère dès qu'il en est tombé. La neige du jour même ne compte pas (tag « Il neige, visibilité réduite »).
    - Répartition par défaut : soleil 40, vent 20, froid 20, neige 20.
 2. **Seuils éliminatoires** (multiplicateurs)
    - Rafales au sommet au-dessus de la limite (60 km/h par défaut) : jusqu'à −70 %.
    - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
-3. **Route** : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
+3. **Route** (week-end seulement) : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
 
 ## Sources de données
 
@@ -41,12 +47,15 @@ Sur les heures de ski (9 h à 16 h) :
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
 | Liens pratiques, forfaits, parkings | `data/stations.json` | Vérifiés à la main (sites officiels, offices de tourisme, guides cités dans `src`). Coordonnées des parkings : OpenStreetMap ou pointées par Maxime. |
-| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : 8 h 30 du lundi au mercredi, 8 h 30 et 19 h le jeudi, 7 h, 9 h, 13 h et 19 h du vendredi au dimanche. Lançable à la main par le propriétaire du dépôt uniquement (onglet Actions, « Run workflow ») : aucun lien public dans l'app. Voyant vert dans la tuile. |
+| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : tous les jours à 7 h et 13 h, plus le jeudi à 19 h et du vendredi au dimanche à 9 h et 19 h. Lançable à la main par le propriétaire du dépôt uniquement (onglet Actions). |
 
 ## Structure
 
 ```
-index.html           Application complète (HTML, CSS, JS, sans dépendance ni build)
+index.html           Page Week-end (en-tête, métadonnées, APP_MODE='weekend')
+sejour/index.html    Page Mon séjour (APP_MODE='sejour')
+app.js               Moteur et strates partagés (gabarit, météo, note, rendu, guide)
+app.css              Styles partagés
 data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)
 scripts/scrape_live.py       Extracteur (Python, bibliothèque standard)
 scripts/test_scrape_live.py  Tests de l'extracteur
@@ -74,7 +83,7 @@ python3 scripts/scrape_live.py > live.json
 
 ## Développer
 
-Aucune installation : ouvrir `index.html` via un petit serveur local (les fichiers `data/*.json` sont chargés en `fetch`, ce qui ne marche pas en `file://`).
+Aucune installation, aucun build : ouvrir les pages via un petit serveur local (les fichiers `data/*.json` sont chargés en `fetch`, ce qui ne marche pas en `file://`).
 
 ```sh
 python3 -m http.server 8000
