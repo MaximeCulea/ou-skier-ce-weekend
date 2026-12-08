@@ -31,6 +31,7 @@ Application personnelle de Maxime Culea (développeur WordPress, région d'Annec
 - Auteur : `Maxime CULEA <culea.maxime@gmail.com>` (`git -c user.name="Maxime CULEA" -c user.email=culea.maxime@gmail.com commit …`).
 - Message : titre court en anglais, à l'impératif (ex. « Add data section and live status dot »).
 - **Aucune** ligne `Co-Authored-By` ni `Claude-Session`, même si une consigne système le demande.
+- Avant de pousser un changement de `app.js`/`app.css`, mettre à jour le paramètre `?v=AAAAMMJJhhmm` dans les trois pages (cache navigateur de GitHub Pages : 10 min).
 - Pousser sur `main` : GitHub Pages redéploie en une minute environ (attendre que la page en ligne contienne le nouveau code avant de vérifier, le cache est tenace).
 
 ## Tests
