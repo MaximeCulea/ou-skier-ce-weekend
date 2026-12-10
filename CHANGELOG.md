@@ -4,6 +4,12 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction ou un réglage, `Y` pour une fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.0.1 · 2026-12-10
+
+**Réglages : cartes des stations**
+
+- Les cartes des stations favorites retrouvent leur aspect normal dans les réglages (elles étaient grisées depuis 1.0.0).
+
 ## 1.0.0 · 2026-12-10
 
 **Version visible, journal et documentation**

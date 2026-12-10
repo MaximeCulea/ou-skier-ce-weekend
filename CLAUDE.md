@@ -31,7 +31,7 @@ Application personnelle de Maxime Culea (développeur WordPress, région d'Annec
 - Auteur : `Maxime CULEA <culea.maxime@gmail.com>` (`git -c user.name="Maxime CULEA" -c user.email=culea.maxime@gmail.com commit …`).
 - Message : titre court en anglais, à l'impératif (ex. « Add data section and live status dot »).
 - **Aucune** ligne `Co-Authored-By` ni `Claude-Session`, même si une consigne système le demande.
-- **Chaque push = une version** (affichée en bas de page, menu mobile et Données) : avant de committer, `python3 scripts/release.py patch|minor|major "Titre" "Point"…` (patch = correction, minor = fonctionnalité). Il met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages et ajoute la section en tête de `CHANGELOG.md` (français, points vus par l'utilisateur). Puis tag `vX.Y.Z` et `git push --tags`. Commit de données seules (`data/*.json`) : version patch aussi.
+- **Chaque push = une version** (affichée en bas de page, menu mobile et Données) : avant de committer, `python3 scripts/release.py patch|minor|major "Titre" "Point"…` (patch = correction, minor = fonctionnalité). Il met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages et ajoute la section en tête de `CHANGELOG.md` (français, points vus par l'utilisateur). Puis tag `vX.Y.Z` (depuis la session cloud, le push de tags est refusé par le proxy : laisser Maxime faire `git push --tags`). Avant d’ajouter une classe CSS, vérifier qu’elle n’existe pas déjà (`grep` sur app.js et app.css). Commit de données seules (`data/*.json`) : version patch aussi.
 - Pousser sur `main` : GitHub Pages redéploie en une minute environ (attendre que la page en ligne contienne le nouveau code avant de vérifier, le cache est tenace).
 
 ## Tests

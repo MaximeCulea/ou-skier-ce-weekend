@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.0.0',VDATE='2026-12-10';
+const VERSION='1.0.1',VDATE='2026-12-10';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -132,7 +132,7 @@ const TPL=()=>`
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
         <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p>
-        <p class="fv"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Version ${VERSION}</a> · ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</p></div></div>
+        <p class="fver"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Version ${VERSION}</a> · ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</p></div></div>
     </div>
   </footer>
 <div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
