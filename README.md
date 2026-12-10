@@ -1,27 +1,26 @@
 # Où skier ce week-end ?
 
-Tableau de bord personnel qui dit **où** et **quand** (samedi ou dimanche) aller skier, parmi ses stations favorites.
+Application web personnelle qui dit **où** et **quand** skier : météo en bas et au sommet, neige mesurée et fraîche, vent, froid et temps de route, notés selon tes propres critères.
 
-En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/
+En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affichée en bas de page · [journal des modifications](CHANGELOG.md)
 
-Trois pages, un même moteur :
+## Trois façons de l'utiliser
 
-- **Week-end** (`/`) : tes stations favorites × samedi et dimanche, avec le temps de route.
-- **Sorties du club** (`/club/`) : le programme du Ski Club Annemassien (`data/club.json`), avec la météo de chaque sortie 15 jours avant, comparée aux sorties voisines.
-- **Mon séjour** (`/sejour/`) : une station × tes jours de ski (7 au plus), sans route, jour par jour ; lien de partage `…/sejour/?s=avoriaz&du=2026-12-13&au=2026-12-15`.
+| Mode | Adresse | Pour quoi | Guide |
+| --- | --- | --- | --- |
+| **Week-end** | [`/`](https://maximeculea.github.io/ou-skier-ce-weekend/) | Comparer tes stations favorites samedi et dimanche, temps de route compris. | [Guide Week-end](docs/guide-weekend.md) |
+| **Mon séjour** | [`/sejour/`](https://maximeculea.github.io/ou-skier-ce-weekend/sejour/) | Une station, 1 à 7 jours de ski : la météo jour par jour, le meilleur jour, la veille pour comparer. | [Guide Séjour](docs/guide-sejour.md) |
+| **Sorties du club** | [`/club/`](https://maximeculea.github.io/ou-skier-ce-weekend/club/) | Le programme du Ski Club Annemassien, chaque sortie notée 15 jours avant et comparée aux sorties voisines. | [Guide Club](docs/guide-club.md) |
 
-## Ce que fait l'app
+À la toute première visite, l'app demande quel mode tu veux, puis lance le guide pas à pas de ce mode. Chaque page garde ses propres réglages de plan (stations, séjour) et partage tes critères (100 points, limites). Tout reste dans ton navigateur ; rien n'est envoyé ailleurs.
 
-- **Verdict** en haut de page : la meilleure combinaison station + jour, avec un profil de la montagne (températures et rafales en bas et au sommet).
-- **Classement** des stations favorites, ouvert par défaut sur le jour conseillé. Chaque ligne est la tuile de la station, qui se déplie sur place :
-  - *Détail station* : météo à 9 h, 11 h, 13 h, 15 h et sur la journée, pour le sommet et le bas, samedi et dimanche. Limite pluie/neige estimée (isotherme 0 °C − 300 m).
-  - *Détail de la note* : score de chaque critère, seuils, route, note finale.
-  - *+ d'infos pratiques* (sans déplier la tuile) : site officiel, forfaits, plan des pistes, ouverture, horaires, **prix du forfait adulte 1 jour** et **parking choisi** (tarif, lien de réservation, lien « changer » vers les réglages). Le temps de route va jusqu'au parking choisi.
-  - Sur « Samedi » ou « Dimanche », seules les données de ce jour sont affichées ; « Meilleur jour » montre les deux.
-  - Voyant vert ou gris : la station a-t-elle été relevée automatiquement sur son site ?
-- **Réglages** : point de départ (autocomplétion et géolocalisation), puis stations avec **un parking par station** (parking connu, centre de la station ou n'importe quel lieu cherché), 100 points de critères, seuils éliminatoires, arbitrage de la route.
-- **Données** : sources, heure de mise à jour, bouton d'actualisation.
-- **Guide pas à pas** au premier lancement : il met en lumière chaque réglage avec une bulle d’explication. Il se relance depuis la section « Guide » en bas de page, qui garde les étapes validées.
+## Ce que montre chaque page
+
+- **Hero** : le verdict (station et jour conseillés, ou résumé du séjour, ou prochaine sortie) et la montagne de la station, avec températures, ressenti, rafales, limite pluie-neige et soleil.
+- **Tuiles** : une par station (week-end) ou par jour / sortie (séjour, club). Note, soleil, rafales, température, neige bas/haut, tags (neige fraîche, rafales, pluie…). Elles se déplient sur le détail heure par heure, le détail de la note et les infos pratiques (liens officiels, forfait, parking).
+- **Réglages** : stations, départ et parkings (week-end), station et dates (séjour), 100 points de critères, limites, poids de la route.
+- **Données** : sources, heures de mise à jour, version de l'app, explication du calcul.
+- **Partager** (en-tête) : le lien de l'app seul, ou avec tes réglages (jamais ton adresse ni tes parkings).
 
 ## Calcul de la note
 
@@ -39,61 +38,12 @@ Sur les heures de ski (9 h à 16 h) :
    - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
 3. **Route** (week-end seulement) : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
 
-## Sources de données
+## Pour aller plus loin
 
-| Donnée | Source | Remarque |
-| --- | --- | --- |
-| Météo | [Open-Meteo](https://open-meteo.com/) | Un point par altitude (bas et sommet), paramètre `elevation`. Température ressentie (`apparent_temperature`) affichée, pas notée. |
-| Hauteur de neige | Relevé de la station, sinon Open-Meteo (modèle) | Le modèle ne connaît pas la neige de culture : il ne sert que sans relevé. |
-| Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
-| Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
-| Liens pratiques, forfaits, parkings | `data/stations.json` | Vérifiés à la main (sites officiels, offices de tourisme, guides cités dans `src`). Coordonnées des parkings : OpenStreetMap ou pointées par Maxime. |
-| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : tous les jours à 7 h et 13 h, plus le jeudi à 19 h et du vendredi au dimanche à 9 h et 19 h. Lançable à la main par le propriétaire du dépôt uniquement (onglet Actions). |
-
-## Structure
-
-```
-index.html           Page Week-end (en-tête, métadonnées, APP_MODE='weekend')
-sejour/index.html    Page Mon séjour (APP_MODE='sejour')
-club/index.html      Page Sorties du club (APP_MODE='club')
-data/club.json       Programme du club (date, station, remarques, bus)
-app.js               Moteur et strates partagés (gabarit, météo, note, rendu, guide)
-app.css              Styles partagés
-data/stations.json   Liens pratiques vérifiés par station (id = slug du nom)
-scripts/scrape_live.py       Extracteur (Python, bibliothèque standard)
-scripts/test_scrape_live.py  Tests de l'extracteur
-.github/workflows/live.yml   Relevé planifié (et manuel), publié sur la branche live-data
-favicon.svg          Logo et favicon
-apple-touch-icon.png Icône écran d'accueil iOS
-CLAUDE.md            Contexte et conventions pour les sessions de développement
-```
-
-Hébergement : GitHub Pages, branche `main`, dossier racine.
-
-## Relevé des bulletins des pistes
-
-La source de chaque station est dans `data/stations.json`, clé `live` :
-
-- `{"type": "lumiplan", "code": "flaine"}` : bulletin `https://bulletinv3.lumiplan.pro/bulletin.php?station=<code>&lang=fr` ;
-- `{"type": "woody", "url": "…"}` : page d'ouverture d'un site Woody (Portes du Soleil).
-
-Le résultat est publié sur la branche `live-data` (un seul commit réécrit à chaque passage, pour ne pas encombrer `main`) et lu par la page via `raw.githubusercontent.com`. Une station en erreur n'empêche pas les autres d'être relevées ; les erreurs figurent dans `errors`.
-
-```sh
-python3 -m unittest scripts/test_scrape_live.py
-python3 scripts/scrape_live.py > live.json
-```
-
-## Développer
-
-Aucune installation, aucun build : ouvrir les pages via un petit serveur local (les fichiers `data/*.json` sont chargés en `fetch`, ce qui ne marche pas en `file://`).
-
-```sh
-python3 -m http.server 8000
-# puis http://localhost:8000
-```
-
-Les réglages de l'utilisateur sont stockés dans `localStorage` (clé `skiwe.v1`), la météo en cache 30 min dans `sessionStorage`.
+- [Documentation des guides](docs/README.md) : les trois guides pas à pas, avec captures.
+- [Documentation technique](docs/technique.md) : architecture, données, relevé des bulletins, tests, mise en ligne.
+- [Journal des modifications](CHANGELOG.md).
+- [`CLAUDE.md`](CLAUDE.md) : contexte et conventions pour les sessions de développement avec Claude.
 
 ---
 

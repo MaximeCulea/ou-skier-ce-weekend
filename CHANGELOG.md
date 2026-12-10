@@ -1,0 +1,83 @@
+# Journal des modifications
+
+Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans le menu mobile et dans Données. Les versions avant 1.0.0 ont été numérotées après coup, à partir de l'historique des commits.
+
+Règle : `X.Y.Z` → `Z` pour une correction ou un réglage, `Y` pour une fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
+
+## 1.0.0 · 2026-12-10
+
+**Version visible, journal et documentation**
+
+- Numéro de version affiché en bas de page, dans le menu mobile et dans Données ; il sert aussi de clé de cache des fichiers partagés.
+- Ce journal des modifications et le script `scripts/release.py` pour publier une version à chaque mise en ligne.
+- Guides utilisateur par mode dans `docs/` (week-end, séjour, club) et documentation technique (`docs/technique.md`).
+
+## 0.9.0 · 2026-12-10
+
+**Prise en main et menu mobile**
+
+- Toute première visite : choix du mode (week-end, séjour, club) avant le guide de ce mode.
+- Le guide remet les tuiles, les infos pratiques et Données dans leur état d'avant.
+- Bulle du guide calée sur l'écran visible ; avec le clavier ouvert, bulle compacte au-dessus du champ.
+- Menu mobile : sélecteur de mode pleine largeur, liens en lignes, panneau plus contrasté.
+
+## 0.8.0 · 2026-12-08
+
+**Page Sorties du club**
+
+- Programme 2026-2027 du Ski Club Annemassien (`data/club.json`), dates de février et mars corrigées en 2027.
+- Prochaine sortie en tête, deux dernières sorties pour comparer, sorties lointaines en attente de prévisions (15 jours avant).
+- Fichiers partagés versionnés pour éviter les vieilles versions en cache.
+
+## 0.7.0 · 2026-12-08
+
+**Séjour relié et partage**
+
+- Séjour : les jours du hero, la montagne et les tuiles sont reliés ; hero simplifié.
+- Tuile légère de la veille pour comparer.
+- Bouton Partager dans l'en-tête, sur toutes les pages : lien simple ou avec tes réglages (jamais ton adresse ni tes parkings).
+- Pied de page simplifié.
+
+## 0.6.0 · 2026-12-08
+
+**Socle partagé, page Mon séjour, neige fraîche**
+
+- Le moteur et les styles passent dans `app.js` et `app.css`, partagés par toutes les pages.
+- Page Mon séjour : une station, des dates, la météo jour par jour, sans route ; lien de partage du séjour.
+- Fraîcheur de la neige dans la note (neige des 3 jours avant, comparée au plan), tags « Neige fraîche » et « Il neige, visibilité réduite ».
+- Relevé des bulletins des pistes tous les jours à 7 h et 13 h.
+
+## 0.5.0 · 2026-12-08
+
+**Guide complété**
+
+- Étapes « Tes réglages restent ici » et hero (verdict, pastilles, montagne).
+- Réglages avant Données ; description pour les moteurs de recherche et le partage de liens.
+
+## 0.4.0 · 2026-12-07
+
+**Guide pas à pas**
+
+- Les petites phrases d'aide laissent place à un guide qui éclaire chaque réglage, avec présentation, étapes à valider et étapes sur les tuiles.
+
+## 0.3.0 · 2026-12-03
+
+**Refonte de l'affichage**
+
+- Tuiles lisibles (soleil, rafales, température, neige), jauge colorée, titres uniformisés, mobile compacté.
+- Montagne du hero : limite pluie-neige, nuages, points colorés, ressenti ; détail de la note en ligne.
+- Crête des sommets sous le hero avec parallaxe, pré-footer et pied de page.
+
+## 0.2.0 · 2026-12-03
+
+**Bulletins des pistes, parkings et forfaits**
+
+- Relevé automatique des bulletins (Lumiplan, Portes du Soleil) : neige mesurée, remontées et pistes ouvertes.
+- Prix du forfait, choix du parking par station pour le temps de route, liens officiels vérifiés.
+- Neige notée en bas et au sommet, route en pénalité fixe par demi-heure.
+
+## 0.1.0 · 2026-12-03
+
+**Premier tableau de bord du week-end**
+
+- Prévisions samedi et dimanche en bas et au sommet de tes stations favorites, note sur 100 selon tes critères, temps de route depuis ton adresse.

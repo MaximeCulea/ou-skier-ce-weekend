@@ -1,0 +1,89 @@
+# Guide · Mon séjour
+
+Une station, tes jours de ski : la météo jour par jour, le meilleur jour et la neige fraîche.
+
+Ce guide reprend, étape par étape, le guide intégré à la page [Mon séjour](https://maximeculea.github.io/ou-skier-ce-weekend/sejour/). Il se lance tout seul à la première visite et se relance depuis la section « Guide », en bas de page. Les chiffres des captures sont des exemples.
+
+## Prépare ton séjour au ski
+
+Une station, tes dates de ski, et la météo jour par jour : soleil, vent, froid et neige, en bas et au sommet. Le meilleur jour ressort tout seul et la neige fraîche est signalée. On règle tout en quelques étapes.
+
+<img src="img/sejour-00.jpg" alt="Prépare ton séjour au ski" width="300">
+
+## 1/14 · Choisis ta station
+
+Tape les premières lettres (« avo » pour Avoriaz) et touche la station de ton séjour.
+
+<img src="img/sejour-01.jpg" alt="Choisis ta station" width="300">
+
+## 2/14 · Choisis tes dates
+
+Du premier au dernier jour de ski, 7 jours au plus. Les prévisions arrivent 16 jours avant.
+
+<img src="img/sejour-02.jpg" alt="Choisis tes dates" width="300">
+
+## 3/14 · Répartis tes 100 points
+
+Les mêmes que pour le week-end : choisis un profil ou ajuste avec + et −, le total reste à 100.
+
+<img src="img/sejour-03.jpg" alt="Répartis tes 100 points" width="300">
+
+## 4/14 · Fixe tes limites
+
+Au-delà des rafales maximum au sommet, ou sous la neige minimum en bas, la note chute fortement, quel que soit le reste.
+
+<img src="img/sejour-04.jpg" alt="Fixe tes limites" width="300">
+
+## 5/14 · Tes réglages restent ici
+
+Station, dates, points et limites : tout se retrouve dans Réglages, sous les jours du séjour, et se modifie à tout moment.
+
+<img src="img/sejour-05.jpg" alt="Tes réglages restent ici" width="300">
+
+## 6/14 · Jour par jour
+
+Une tuile par jour, dans l’ordre du séjour, avec sa note et la météo clé. Le meilleur jour porte un badge, la neige fraîche et les jours de neige sont signalés.
+
+<img src="img/sejour-06.jpg" alt="Jour par jour" width="300">
+
+## 7/14 · Les infos pratiques
+
+« + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.
+
+<img src="img/sejour-07.jpg" alt="Les infos pratiques" width="300">
+
+## 8/14 · Le détail station
+
+Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.
+
+<img src="img/sejour-08.jpg" alt="Le détail station" width="300">
+
+## 9/14 · Le détail de la note
+
+Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.
+
+<img src="img/sejour-09.jpg" alt="Le détail de la note" width="300">
+
+## 10/14 · Partage
+
+Envoie ton séjour avec tes réglages à ceux qui viennent avec toi, ou juste le lien de l’app.
+
+<img src="img/sejour-10.jpg" alt="Partage" width="300">
+
+## 11/14 · Garde un œil sur les données
+
+Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin.
+
+<img src="img/sejour-11.jpg" alt="Garde un œil sur les données" width="300">
+
+## 12/14 · Le résumé du séjour
+
+En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa météo et sa tuile s’allume plus bas.
+
+<img src="img/sejour-12.jpg" alt="Le résumé du séjour" width="300">
+
+## 14/14 · La montagne de la station
+
+Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.
+
+<img src="img/sejour-13.jpg" alt="La montagne de la station" width="300">

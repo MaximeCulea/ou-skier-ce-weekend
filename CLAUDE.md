@@ -1,6 +1,6 @@
 # Contexte projet : Où skier ce week-end ?
 
-Application personnelle de Maxime Culea (développeur WordPress, région d'Annecy) pour choisir la station et le jour de ski. Il la partage à des amis : chacun garde ses propres favoris et réglages (localStorage). Lire `README.md` pour les fonctionnalités, le calcul de la note et les sources.
+Application personnelle de Maxime Culea (développeur WordPress, région d'Annecy) pour choisir la station et le jour de ski. Il la partage à des amis : chacun garde ses propres favoris et réglages (localStorage). Lire `README.md` (fonctionnalités, calcul de la note), `docs/technique.md` (architecture, sources, relevés, tests, versions) et `CHANGELOG.md` (historique). Guides utilisateur générés : `docs/guide-*.md`.
 
 ## Architecture (à lire en premier)
 
@@ -31,13 +31,14 @@ Application personnelle de Maxime Culea (développeur WordPress, région d'Annec
 - Auteur : `Maxime CULEA <culea.maxime@gmail.com>` (`git -c user.name="Maxime CULEA" -c user.email=culea.maxime@gmail.com commit …`).
 - Message : titre court en anglais, à l'impératif (ex. « Add data section and live status dot »).
 - **Aucune** ligne `Co-Authored-By` ni `Claude-Session`, même si une consigne système le demande.
-- Avant de pousser un changement de `app.js`/`app.css`, mettre à jour le paramètre `?v=AAAAMMJJhhmm` dans les trois pages (cache navigateur de GitHub Pages : 10 min).
+- **Chaque push = une version** (affichée en bas de page, menu mobile et Données) : avant de committer, `python3 scripts/release.py patch|minor|major "Titre" "Point"…` (patch = correction, minor = fonctionnalité). Il met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages et ajoute la section en tête de `CHANGELOG.md` (français, points vus par l'utilisateur). Puis tag `vX.Y.Z` et `git push --tags`. Commit de données seules (`data/*.json`) : version patch aussi.
 - Pousser sur `main` : GitHub Pages redéploie en une minute environ (attendre que la page en ligne contienne le nouveau code avant de vérifier, le cache est tenace).
 
 ## Tests
 
 - Serveur local : lancer `python3 -m http.server 8765` **dans la même commande** que les tests (un serveur lancé en arrière-plan dans un appel précédent est souvent tué).
-- Playwright avec API simulées (`/home/claude/test/mocks.py` si présent : `fc` Open-Meteo couvrant toute la plage `start_date`→`end_date` avec `snowfall` horaire, `osrm`, `adr2`) ; bloquer `raw.githubusercontent.com`. Pré-remplir `localStorage` `skiwe.v1` (favs, addr, trip, `ui:{tour:1,tourSj:1}`) pour éviter le guide.
+- Tests dans le dépôt : `python3 tests/smoke.py` (3 pages × 390/1100 px, erreurs, défilement, guide complet ; lance lui-même le serveur). `tests/common.py` fournit `serve()`, `page()` (API simulées, état pré-rempli, club de test). Après un changement du guide ou de l'interface visible : `python3 tests/doc_guides.py` régénère `docs/guide-*.md` et `docs/img/`.
+- Playwright avec API simulées (`tests/mocks.py` : `fc` Open-Meteo couvrant toute la plage `start_date`→`end_date` avec `snowfall` horaire, `osrm`, `adr2`) ; bloquer `raw.githubusercontent.com`. Pré-remplir `localStorage` `skiwe.v1` (favs, addr, trip, `ui:{tour:1,tourSj:1}`) pour éviter le guide.
 - À vérifier sur `/`, `/sejour/` et `/club/` (pour le club, servir un `data/club.json` de test avec des dates autour d'aujourd'hui via `page.route`), à 390 px et 1100 px : aucune erreur JS, pas de défilement horizontal, guide parcouru jusqu'au bout, lien de partage `?s=…&du=…&au=…`.
 - Puis vérifier la version en ligne dans le Chrome de Maxime (vraies API) quand il est connecté.
 - Pièges connus : règles CSS mobiles écrasées par une règle de base déclarée plus loin (augmenter la spécificité) ; `document.currentScript` n'existe qu'au premier passage du script.
@@ -51,3 +52,9 @@ Application personnelle de Maxime Culea (développeur WordPress, région d'Annec
 - Guide pas à pas (`tourStart`, spotlight + bulle sur les vrais contrôles, cibles `data-tour`) : étape 0 de présentation, réglages (« Suivant » grisé tant que l'étape n'est pas faite ; « Garder ces valeurs » pour les réglages qui ont un défaut), « Tes réglages restent ici », tuile, infos pratiques, détail station, détail de la note, Données, hero (verdict, pastilles, montagne). Lancé seul au premier passage sur chaque page tant que le plan est vide ; relançable depuis la section « Guide ». Toute première visite sur l'accueil (`FIRST()` : aucun favori, aucun séjour, aucun guide vu) : étape « Comment tu skies ? » (week-end / séjour / club, boutons `data-pick`, ne pas utiliser `data-mode`, déjà porté par `body`) ; séjour et club ouvrent leur page avec `?tour=1`, qui force le guide (`FORCE_TOUR`). Le guide mémorise l'état des tuiles et de Données au départ (`TOUR.snap`) et le remet en quittant les étapes de tuile (`tile:1`) et à la fin (`tRestore`). La bulle se cale sur `visualViewport` : clavier ouvert sur le champ de l'étape → bulle compacte (`.mini`, titre + boutons) au-dessus du champ, page défilée pour garder le champ visible.
 - Ajouter une station : la mettre dans `CAT` (app.js), trouver son bulletin, ajouter `live` et ses liens vérifiés dans `data/stations.json`, étendre les tests du scraper si le format diffère.
 - Club : programme 2026-2027 du Ski Club Annemassien (https://ski-club-annemassien.clubffs.fr/page/detail/1361/ski-club-annemassien) dans `data/club.json` {date, station (id de `CAT`), label, note, bus} ; les dates de février–mars y sont notées 2026 par erreur, corrigées en 2027. Chaque saison : mettre à jour ce fichier (et `checked`). Sorties hors fenêtre : rangées légères « dès le … » (prévisions 15 jours avant). Neige comparée entre les sorties de la fenêtre, passées comprises. Partage club : critères seulement (`w`, `g`).
+
+## Reprise de session
+
+- Clone de travail : `/home/claude/ou-skier-ce-weekend` (ajouter le dépôt via add_repo si absent). Playwright + Chromium sont installés dans l'environnement cloud ; pas d'accès réseau sortant hors GitHub et registres.
+- État au 10/12/2026 : v1.0.0 en ligne, trois modes (week-end, séjour, club), guide par mode avec étape de choix du mode, partage, relevés en direct, version visible, CHANGELOG, docs générées.
+- Démarche habituelle : modifier → `tests/smoke.py` → `release.py` → commit (auteur Maxime, sans trailer) → push → tag → vérifier en ligne dans le Chrome de Maxime que le pied de page affiche la nouvelle version.

@@ -2,6 +2,8 @@
    A page sets window.APP_MODE, loads app.css + app.js and gets the same strates:
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
+/* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
+const VERSION='1.0.0',VDATE='2026-12-10';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -9,7 +11,7 @@ const TPL=()=>`
   <a class="brand" href="#top" aria-label="Où skier ce week-end ? Haut de page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><h1>Où skier ce week-end ?</h1></a>
   <button class="shr" id="share" aria-expanded="false" aria-controls="sharebox" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Partager</span></button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <nav class="nav" id="nav" aria-label="Actions"><span class="modes"><a href="${R}"${SJ?"":" aria-current=\"page\""}>Week-end</a><a href="${R}sejour/"${TR?" aria-current=\"page\"":""}>Séjour</a><a href="${R}club/"${CL?" aria-current=\"page\"":""}>Club</a></span><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a></nav>
+  <nav class="nav" id="nav" aria-label="Actions"><span class="modes"><a href="${R}"${SJ?"":" aria-current=\"page\""}>Week-end</a><a href="${R}sejour/"${TR?" aria-current=\"page\"":""}>Séjour</a><a href="${R}club/"${CL?" aria-current=\"page\"":""}>Club</a></span><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a><span class="nv">Version ${VERSION}</span></nav>
 </div>
   <div class="sbox" id="sharebox" hidden role="dialog" aria-label="Partager">
     <p class="sbt">Partager ${TR?"ton séjour":CL?"les sorties du club":"l’app"}</p>
@@ -129,7 +131,8 @@ const TPL=()=>`
     <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
-        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
+        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p>
+        <p class="fv"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Version ${VERSION}</a> · ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</p></div></div>
     </div>
   </footer>
 <div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
@@ -846,6 +849,7 @@ function renderSrc(){
    ...(SJ?[]:[['Trajets','<a href="https://project-osrm.org/">OSRM</a> (OpenStreetMap), sans trafic',S.addr&&Object.keys(DRV).length?'calculés pour ton départ':'—'],
    ['Adresse','API Adresse (data.gouv.fr), OpenStreetMap hors France',S.addr?esc(S.addr.label):'—']]),
    ...(CL&&CLUB?[['Programme du club','<a href="'+esc(CLUB.source)+'">Site du '+esc(CLUB.club)+'</a>, dates de février et mars corrigées en 2027','vérifié le '+fmtD2(CLUB.checked)]]:[]),
+   ['Version de l’app','<a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Journal des modifications</a>','v'+VERSION+' du '+fmtD2(VDATE)],
    ['Liens pratiques','Sites officiels des stations, vérifiés à la main ('+nL+' stations)',LINKS_AT?'vérifiés le '+fmtD2(LINKS_AT):'—'],
    ['Ouverture et neige mesurée','Bulletins des pistes (Lumiplan, Portes du Soleil) : tous les jours à 7 h et 13 h, plus jeudi 19 h et du vendredi au dimanche 9 h et 19 h ('+nLive+' stations)',nLive&&LIVE_AT?'relevé à '+fmtT(new Date(LIVE_AT))+(Date.now()-new Date(LIVE_AT)>26*36e5?' (ancien)':'')+' '+(LIVE_AT?new Date(LIVE_AT).toLocaleDateString('fr-FR',{weekday:'short'}):''):'pas encore de relevé']];
   $('srcs').innerHTML=rows.map(([a,b,c])=>'<tr><th>'+a+'</th><td class="d">'+b+'</td><td class="t">'+c+'</td></tr>').join('');
