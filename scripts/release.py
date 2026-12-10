@@ -36,7 +36,7 @@ def main():
     entry = f'## {new} · {today}\n\n**{title}**\n\n' + ''.join(f'- {x}\n' for x in points) + '\n'
     head, sep, rest = text.partition('\n## ')
     log.write_text(head.rstrip() + '\n\n' + entry + ('## ' + rest if sep else ''))
-    print(f'{cur.group(0)[15:-1]} → {new} ({today}). Commit, puis : git tag v{new} && git push --tags')
+    print(f'{cur.group(0)[15:-1]} → {new} ({today}). Commit puis push.')
 
 
 if __name__ == '__main__':

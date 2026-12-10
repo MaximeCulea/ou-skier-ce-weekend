@@ -4,6 +4,15 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction ou un réglage, `Y` pour une fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.2.0 · 2026-12-10
+
+**Montagnes enneigées et repères**
+
+- La crête sous le verdict a des sommets plus variés, moins nombreux, avec de la neige en dégradé au sommet, et elle remonte juste sous le verdict.
+- Le bandeau de la semaine porte un titre (« D’ici samedi », « D’ici ton départ » ou « D’ici la sortie », avec la station) et affiche toujours la limite pluie-neige en mètres.
+- Pied de page : surtitres « Les modes » et « Le projet », montagnes remontées, version en tout petit en bas à gauche.
+- Le premier écran « Comment tu skies ? » rappelle qu’on change de mode en haut de page, et le guide de chaque mode a une étape « Change de mode ».
+
 ## 1.1.0 · 2026-12-10
 
 **La semaine d’ici là**

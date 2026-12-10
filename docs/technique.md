@@ -30,7 +30,7 @@ docs/                        Guides utilisateur et cette documentation
 5. **Note** : `point` (agrégats 9 h-16 h, fraîcheur), `score` (critères et tags), `snowPass` (neige relative au plan, seuils), `withRoute` (route, week-end seulement), `allScores`.
 6. **Rendu** : `renderHero`, `renderWeek`, `drawFig`, `renderList`, `wxTable`, `noteTable`, `links`/`parkBlock`, `renderPre` (pré-footer), `drawChain` (crête), `renderSrc`, `renderGuide`.
 7. **Semaine d’ici là** : `renderWeek` (sous le hero, `#sem`) lit la station du hero (meilleure en week-end, séjour, sortie choisie en club). Cumul de neige depuis `MONW` (lundi de la semaine) jusqu’à hier, puis un jour par case d’aujourd’hui à la veille du premier jour (`wkDay` : neige horaire au sommet, mini/maxi en bas, limite pluie-neige = isotherme 0 °C − 300 m). Masqué si la journée est passée, en cours ou à plus de 7 jours. Pour cela, `fetchWx` part du plus tôt entre J−4 et `MONW` (`wxFrom`).
-8. **Crête décorative** : `drawChain` dessine une fois cinq couches de sommets (`CHAIN`, tirage pseudo-aléatoire fixe) entre le hero et les tuiles ; `parallax` les décale à des vitesses différentes au défilement. Elle ne dépend plus des stations.
+8. **Crête décorative** : `drawChain` dessine une fois cinq couches de sommets variés (`CHAIN`, tirage pseudo-aléatoire fixe, neige en dégradé découpée par un `clipPath`) entre le hero et les tuiles ; `parallax` les décale à des vitesses différentes au défilement. Elle ne dépend plus des stations.
 9. **Liens entre strates** (séjour, club) : `SEL` = jour ou sortie sélectionné ; les pastilles du hero, la montagne (`figRow`) et la tuile `.sta.sel` le suivent.
 10. **Guide** : `tourStart`, étapes `STEPS_WK` / `STEPS_SJ` + `TOUR_X`, cibles `data-tour`, étape de choix du mode `TOUR_M` à la toute première visite (`FIRST()`), `?tour=1` pour forcer le guide d'une page. État des tuiles mémorisé et remis (`TOUR.snap`, `tRestore`). Bulle calée sur `visualViewport`, compacte quand le clavier est ouvert.
 11. **Partage** : `shareUrl(withSet)` ; paramètres lus à l'ouverture (`st`, `s`/`du`/`au`, `w`, `g`, `r`, `tour`) puis retirés de l'URL.
@@ -78,8 +78,10 @@ Chaque mise en ligne porte une version `X.Y.Z` (correction / fonctionnalité / c
 
 ```sh
 python3 scripts/release.py patch "Titre" "Point 1" "Point 2"   # ou minor, major, X.Y.Z
-git commit -am "Release X.Y.Z: …" && git push && git tag vX.Y.Z && git push --tags
+git commit -am "…" && git push
 ```
+
+Pas de tag git : le numéro affiché sur le site et le journal suffisent pour savoir quelle version est en ligne.
 
 Le script met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages et ajoute la section en tête de `CHANGELOG.md`. GitHub Pages redéploie en une minute environ.
 
