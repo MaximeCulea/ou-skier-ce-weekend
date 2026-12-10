@@ -374,9 +374,9 @@ const TOUR_0={id:'s0',intro:1,t:CL?'Les sorties du ski club':SJ?'Prépare ton s�
 const TOUR_X=[
  {t:'Tes réglages restent ici',d:CL?'Tes points et tes limites, les mêmes que pour le week-end, se retrouvent dans Réglages et se modifient à tout moment.':SJ?'Station, dates, points et limites : tout se retrouve dans Réglages, sous les jours du séjour, et se modifie à tout moment.':'Stations, départ, parkings, points, limites et route : tout se retrouve dans Réglages, sous le classement, et se modifie à tout moment.',tg:'#reglages',closeSet:1},
  {t:CL?'Les sorties':TR?'Jour par jour':'Lis ton classement',need:()=>!!T1(),d:CL?'Les prochaines sorties avec leur note, plus les deux dernières pour comparer. Les sorties plus lointaines s’affichent en attendant leurs prévisions, 15 jours avant.':SJ?'Une tuile par jour, dans l’ordre du séjour, avec sa note et la météo clé. Le meilleur jour porte un badge, la neige fraîche et les jours de neige sont signalés.':'Chaque tuile donne la note du jour choisi et la météo clé. Les stations sont triées de la meilleure à la moins bonne.',tg:'#rank .sta:not(.eve)',need:READY,closeSet:1},
- {t:'Les infos pratiques',d:'« + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.',tg:'#rank .sta:not(.eve) .inf',need:()=>!!T1(),closeSet:1,pre:()=>{const m=T1q('.more');if(m&&m.getAttribute('aria-expanded')!=='true')m.click()}},
- {t:'Le détail station',d:'Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.',tg:'#rank .sta:not(.eve) .sin',need:()=>!!T1(),closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="wx"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
- {t:'Le détail de la note',d:'Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.',tg:'#rank .sta:not(.eve) .sin',need:()=>!!T1(),closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="nt"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
+ {tile:1,t:'Les infos pratiques',d:'« + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.',tg:'#rank .sta:not(.eve) .inf',need:()=>!!T1(),closeSet:1,pre:()=>{const m=T1q('.more');if(m&&m.getAttribute('aria-expanded')!=='true')m.click()}},
+ {tile:1,t:'Le détail station',d:'Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.',tg:'#rank .sta:not(.eve) .sin',need:()=>!!T1(),closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="wx"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
+ {tile:1,t:'Le détail de la note',d:'Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.',tg:'#rank .sta:not(.eve) .sin',need:()=>!!T1(),closeSet:1,pre:()=>{T1open();setTimeout(()=>{const b=T1q('[data-pan="nt"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},60)}},
  {t:'Partage',d:CL?'Envoie l’app à quelqu’un du club, avec tes réglages ou sans.':SJ?'Envoie ton séjour avec tes réglages à ceux qui viennent avec toi, ou juste le lien de l’app.':'Envoie l’app telle quelle, ou avec tes stations et tes réglages : tes amis les retrouvent en un clic, sans ton adresse.',tg:'#share',closeSet:1,need:READY},
  {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin.',tg:'#donnees',need:()=>!!T1(),closeSet:1,pre:()=>{$('donnees').open=true}},
  {t:CL?'La prochaine sortie':SJ?'Le résumé du séjour':'Le verdict du week-end',d:CL?'En haut de page, la prochaine sortie et sa note, avec bus et remarques du club. Touche une autre sortie : la montagne affiche sa météo et sa tuile s’allume plus bas.':SJ?'En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa météo et sa tuile s’allume plus bas.':'En haut de page : la station et le jour conseillés, avec leur note. Juste dessous, pourquoi ce jour passe devant l’autre, et ce que donne la station la plus proche.',tg:'#hero',need:()=>!!T1(),closeSet:1,pre:()=>{$('donnees').open=false}},
@@ -408,13 +408,17 @@ const FIRST=()=>!SJ&&!S.favs.length&&!(S.trip&&S.trip.f)&&!S.ui.tour&&!S.ui.tour
 const TOUR_M={modes:1,t:'Comment tu skies ?',d:''};
 const MODES=[['weekend','Un week-end','Compare tes stations samedi et dimanche, temps de route compris.'],['sejour','Un séjour','Une station, plusieurs jours : la météo jour par jour.'],['club','Les sorties du club','Le programme du Ski Club Annemassien, sortie par sortie.']];
 function tourStart(){
+  TOUR.snap={open:[...OPEN],pan:JSON.parse(JSON.stringify(PAN)),don:$('donnees').open};
   TOUR.list=[...(FIRST()?[TOUR_M]:[]),TOUR_0,...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
   $('guide').open=false;tourGo(1);requestAnimationFrame(tPlace)}
-function tourEnd(){TOUR.on=false;$('tour').hidden=true;document.body.classList.remove('touring');S.ui[(TR?'tourSj':CL?'tourCl':'tour')]=1;save();
+/* put tiles, panels and folds back as they were before the tour */
+function tRestore(){const s=TOUR.snap;if(!s)return;OPEN.clear();s.open.forEach(k=>OPEN.add(k));Object.keys(PAN).forEach(k=>delete PAN[k]);Object.assign(PAN,JSON.parse(JSON.stringify(s.pan)));if(WX)render()}
+function tourEnd(){TOUR.on=false;tRestore();if(TOUR.snap)$('donnees').open=TOUR.snap.don;$('tbub').classList.remove('mini');$('tour').hidden=true;document.body.classList.remove('touring');S.ui[(TR?'tourSj':CL?'tourCl':'tour')]=1;save();
   if(READY())$('reglages').open=false;scrollTo({top:0,behavior:'smooth'})}
 function tourGo(d){
   let i=TOUR.i+d;while(i>=0&&i<TOUR.list.length&&TOUR.list[i].need&&!TOUR.list[i].need())i+=d;
   if(i<0)i=0;if(i>=TOUR.list.length){tourEnd();return}
+  const was=TOUR.list[TOUR.i];if(was&&was.tile&&!TOUR.list[i].tile)tRestore();if(was&&was.tg==='#donnees'&&TOUR.snap)$('donnees').open=TOUR.snap.don;
   const lead=TOUR.list.filter(x=>x.intro||x.modes).length;TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length-lead,k=i-lead+1;
   if(s.closeSet)$('reglages').open=false;else if(!s.intro)$('reglages').open=true;
   if(s.pre)s.pre();
@@ -430,15 +434,21 @@ function tPlace(){
   if(!TOUR.on)return;const s=TOUR.list[TOUR.i],el=s.tg&&document.querySelector(s.tg),sp=$('tspot'),b=$('tbub'),ar=$('tarr');
   const d=!!(s.auto&&s.auto());if(d!==TOUR.done){TOUR.done=d;b.classList.toggle('ok',d);const nx=$('tnext'),must=s.auto&&!s.opt&&!d;
     nx.disabled=!!(must&&!s.keep);nx.textContent=s.intro?'C’est parti':must&&s.keep?'Garder ces valeurs':TOUR.last?'Terminer':'Suivant'}
-  const vw=document.documentElement.clientWidth,vh=innerHeight,hd=$('bar').offsetHeight,bw=b.offsetWidth,bh=b.offsetHeight,g=14,pd=8;
-  if(!el){sp.style.cssText='left:50%;top:50%;width:0;height:0';b.style.left=(vw-bw)/2+'px';b.style.top=(vh-bh)/2+'px';ar.hidden=true;requestAnimationFrame(tPlace);return}
+  const VV=window.visualViewport,vt=VV?VV.offsetTop:0,vh=VV?VV.height:innerHeight,vw=document.documentElement.clientWidth,hd=$('bar').offsetHeight,g=14,pd=8;
+  /* keyboard open on this step's field: keep only the title and the buttons, above the field */
+  const ae=document.activeElement,kb=VV&&VV.height<innerHeight-120&&el&&ae&&el.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+  if(kb!==b.classList.contains('mini'))b.classList.toggle('mini',!!kb);
+  b.style.maxHeight=(vh-hd-24)+'px';const bw=b.offsetWidth,bh=b.offsetHeight;
+  if(!el){sp.style.cssText='left:50%;top:50%;width:0;height:0';b.style.left=(vw-bw)/2+'px';b.style.top=(vt+(vh-bh)/2)+'px';ar.hidden=true;requestAnimationFrame(tPlace);return}
   const r=el.getBoundingClientRect();
   /* content above changed (a station added, a panel opened): bring the target back */
   if(TOUR.lt!=null&&Math.abs(r.top-TOUR.lt)>30&&scrollY===TOUR.ly&&(r.top<$('bar').offsetHeight||r.bottom>innerHeight)){el.scrollIntoView({block:s.top?'center':'start'});TOUR.lt=null;requestAnimationFrame(tPlace);return}
   TOUR.lt=r.top;TOUR.ly=scrollY;
   sp.style.left=(r.left-pd)+'px';sp.style.top=(r.top-pd)+'px';sp.style.width=(r.width+2*pd)+'px';sp.style.height=(r.height+2*pd)+'px';
-  const below=vh-r.bottom-pd-g,above=r.top-pd-g-hd;let top,dir;
-  if(s.top&&above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else if(below>=bh+4){top=r.bottom+pd+g;dir='up'}else if(above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else{top=vh-bh-12;dir=''}
+  const below=vt+vh-r.bottom-pd-g,above=r.top-pd-g-hd-vt;let top,dir;
+  if(kb){const want=vt+hd+8+bh+g+pd,dl=ae.getBoundingClientRect().top-want;if(Math.abs(dl)>6&&!TOUR.kbs){TOUR.kbs=1;scrollBy(0,dl);setTimeout(()=>TOUR.kbs=0,250)}top=ae.getBoundingClientRect().top-pd-g-bh;dir='dn'}
+  else if(s.top&&above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else if(below>=bh+4){top=r.bottom+pd+g;dir='up'}else if(above>=bh+4){top=r.top-pd-g-bh;dir='dn'}else{top=vt+vh-bh-12;dir=''}
+  top=Math.min(Math.max(top,vt+hd+8),vt+vh-bh-8);
   const left=Math.min(Math.max(r.left+r.width/2-bw/2,12),vw-bw-12);
   b.style.left=left+'px';b.style.top=top+'px';ar.hidden=!dir;ar.className='tarr '+dir;ar.style.left=Math.min(Math.max(r.left+r.width/2-left,22),bw-22)+'px';
   requestAnimationFrame(tPlace)}
