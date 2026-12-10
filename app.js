@@ -402,18 +402,25 @@ $('steps').addEventListener('click',e=>{
 });
 /* ---------- step-by-step tour: spotlight + bubble on the real controls ---------- */
 const TOUR={on:false,i:0,list:[],done:null};
+/* first visit on the home page: choose how you ski before the tour of that page */
+const FORCE_TOUR=new URLSearchParams(location.search).get('tour')==='1';
+const FIRST=()=>!SJ&&!S.favs.length&&!(S.trip&&S.trip.f)&&!S.ui.tour&&!S.ui.tourSj&&!S.ui.tourCl;
+const TOUR_M={modes:1,t:'Comment tu skies ?',d:''};
+const MODES=[['weekend','Un week-end','Compare tes stations samedi et dimanche, temps de route compris.'],['sejour','Un séjour','Une station, plusieurs jours : la météo jour par jour.'],['club','Les sorties du club','Le programme du Ski Club Annemassien, sortie par sortie.']];
 function tourStart(){
-  TOUR.list=[TOUR_0,...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
+  TOUR.list=[...(FIRST()?[TOUR_M]:[]),TOUR_0,...STEPS,...TOUR_X];TOUR.i=-1;TOUR.on=true;$('tour').hidden=false;document.body.classList.add('touring');
   $('guide').open=false;tourGo(1);requestAnimationFrame(tPlace)}
 function tourEnd(){TOUR.on=false;$('tour').hidden=true;document.body.classList.remove('touring');S.ui[(TR?'tourSj':CL?'tourCl':'tour')]=1;save();
   if(READY())$('reglages').open=false;scrollTo({top:0,behavior:'smooth'})}
 function tourGo(d){
   let i=TOUR.i+d;while(i>=0&&i<TOUR.list.length&&TOUR.list[i].need&&!TOUR.list[i].need())i+=d;
   if(i<0)i=0;if(i>=TOUR.list.length){tourEnd();return}
-  TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length-1,k=i;
+  const lead=TOUR.list.filter(x=>x.intro||x.modes).length;TOUR.i=i;const s=TOUR.list[i],n=TOUR.list.length-lead,k=i-lead+1;
   if(s.closeSet)$('reglages').open=false;else if(!s.intro)$('reglages').open=true;
   if(s.pre)s.pre();
-  $('tn').textContent=s.intro?'':k+'/'+n+(s.opt?' · facultatif':'');$('ttl').textContent=s.t;$('ttx').textContent=s.d;
+  $('tn').textContent=s.intro||s.modes?'':k+'/'+n+(s.opt?' · facultatif':'');$('ttl').textContent=s.t;
+  if(s.modes)$('ttx').innerHTML='<span class="tmodes">'+MODES.map(([m,l,d])=>'<button class="sopt" data-pick="'+m+'"><b>'+l+'</b><small>'+d+'</small></button>').join('')+'</span>';else $('ttx').textContent=s.d;
+  $('tnext').hidden=!!s.modes;
   const last=!TOUR.list.slice(i+1).some(x=>!x.need||x.need());TOUR.last=last;
   TOUR.done=null;TOUR.lt=null;
   const el=s.tg&&document.querySelector(s.tg);if(s.intro)scrollTo({top:0});else if(el){el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:s.top?'center':'start'});
@@ -435,6 +442,8 @@ function tPlace(){
   const left=Math.min(Math.max(r.left+r.width/2-bw/2,12),vw-bw-12);
   b.style.left=left+'px';b.style.top=top+'px';ar.hidden=!dir;ar.className='tarr '+dir;ar.style.left=Math.min(Math.max(r.left+r.width/2-left,22),bw-22)+'px';
   requestAnimationFrame(tPlace)}
+$('ttx').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const m=b.dataset.pick;if(m==='weekend'){tourGo(1);return}
+  location.href=R+m+'/?tour=1'});
 $('tnext').onclick=()=>{const s=TOUR.list[TOUR.i];if(s.keep&&!(s.auto&&s.auto())){S.done[s.id]=true;save();renderGuide()}tourGo(1)};$('tskip').onclick=tourEnd;$('tourgo').onclick=tourStart;
 addEventListener('keydown',e=>{if(TOUR.on&&e.key==='Escape')tourEnd()});
 function goTo(id){
@@ -889,7 +898,7 @@ const onScroll=()=>$('bar').classList.toggle('compact',scrollY>30);addEventListe
 /* folds: settings folded once configured; guide open until required steps done */
 $('guide').open=false;
 $('reglages').open=CL?false:SJ?!READY():!(FAVS().length&&S.addr);
-if(!READY()&&!S.ui[(TR?'tourSj':CL?'tourCl':'tour')])setTimeout(tourStart,700);
+if(FORCE_TOUR||(!READY()&&!S.ui[(TR?'tourSj':CL?'tourCl':'tour')]))setTimeout(tourStart,700);
 function onHash(){const h=location.hash.slice(1);if(h==='guide'||h==='reglages'||h==='donnees'){$(h).open=true;$(h).scrollIntoView({behavior:'smooth',block:'start'})}}
 window.addEventListener('hashchange',onHash);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();onHash()}});
