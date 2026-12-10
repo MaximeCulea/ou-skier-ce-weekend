@@ -17,6 +17,7 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affich�
 ## Ce que montre chaque page
 
 - **Hero** : le verdict (station et jour conseillés, ou résumé du séjour, ou prochaine sortie) et la montagne de la station, avec températures, ressenti, rafales, limite pluie-neige et soleil.
+- **La semaine d’ici là** (sous le hero, à 7 jours ou moins de la journée de ski) : la neige tombée depuis lundi, puis chaque jour jusqu’à la veille (samedi, ton départ ou la sortie) avec la neige au sommet, les températures mini et maxi en bas et la limite pluie-neige. Le bandeau suit la station du hero ; il disparaît une fois la journée arrivée.
 - **Tuiles** : une par station (week-end) ou par jour / sortie (séjour, club). Note, soleil, rafales, température, neige bas/haut, tags (neige fraîche, rafales, pluie…). Elles se déplient sur le détail heure par heure, le détail de la note et les infos pratiques (liens officiels, forfait, parking).
 - **Réglages** : stations, départ et parkings (week-end), station et dates (séjour), 100 points de critères, limites, poids de la route.
 - **Données** : sources, heures de mise à jour, version de l'app, explication du calcul.

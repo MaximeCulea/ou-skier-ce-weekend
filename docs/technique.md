@@ -26,12 +26,14 @@ docs/                        Guides utilisateur et cette documentation
    - Week-end : `FAVS()` (favoris) × `DAYS` (samedi, dimanche).
    - Séjour : `S.trip.f` × jours du séjour (`buildDays()`), plus `PREV()`, la veille, en tuile légère.
    - Club : `OUT` (sorties de `data/club.json`), fenêtre `OUTW()` = deux dernières sorties passées + sorties jusqu'à J+15.
-4. **Météo** : `fetchWx` interroge Open-Meteo (un point par altitude, bas et sommet), de J-4 (veille + fraîcheur) au dernier jour, borné à J+15 ; en club, une requête par sortie, rangée sous `WX[f.wk||f.id]`. Cache 30 min en `sessionStorage`.
+4. **Météo** : `fetchWx` interroge Open-Meteo (un point par altitude, bas et sommet), du plus tôt entre J-4 (veille + fraîcheur) et le lundi de la semaine (bandeau) jusqu’au dernier jour, borné à J+15 ; en club, une requête par sortie, rangée sous `WX[f.wk||f.id]`. Cache 30 min en `sessionStorage`.
 5. **Note** : `point` (agrégats 9 h-16 h, fraîcheur), `score` (critères et tags), `snowPass` (neige relative au plan, seuils), `withRoute` (route, week-end seulement), `allScores`.
-6. **Rendu** : `renderHero`, `drawFig`, `renderList`, `wxTable`, `noteTable`, `links`/`parkBlock`, `renderPre` (pré-footer, crête, parallaxe), `renderSrc`, `renderGuide`.
-7. **Liens entre strates** (séjour, club) : `SEL` = jour ou sortie sélectionné ; les pastilles du hero, la montagne (`figRow`) et la tuile `.sta.sel` le suivent.
-8. **Guide** : `tourStart`, étapes `STEPS_WK` / `STEPS_SJ` + `TOUR_X`, cibles `data-tour`, étape de choix du mode `TOUR_M` à la toute première visite (`FIRST()`), `?tour=1` pour forcer le guide d'une page. État des tuiles mémorisé et remis (`TOUR.snap`, `tRestore`). Bulle calée sur `visualViewport`, compacte quand le clavier est ouvert.
-9. **Partage** : `shareUrl(withSet)` ; paramètres lus à l'ouverture (`st`, `s`/`du`/`au`, `w`, `g`, `r`, `tour`) puis retirés de l'URL.
+6. **Rendu** : `renderHero`, `renderWeek`, `drawFig`, `renderList`, `wxTable`, `noteTable`, `links`/`parkBlock`, `renderPre` (pré-footer), `drawChain` (crête), `renderSrc`, `renderGuide`.
+7. **Semaine d’ici là** : `renderWeek` (sous le hero, `#sem`) lit la station du hero (meilleure en week-end, séjour, sortie choisie en club). Cumul de neige depuis `MONW` (lundi de la semaine) jusqu’à hier, puis un jour par case d’aujourd’hui à la veille du premier jour (`wkDay` : neige horaire au sommet, mini/maxi en bas, limite pluie-neige = isotherme 0 °C − 300 m). Masqué si la journée est passée, en cours ou à plus de 7 jours. Pour cela, `fetchWx` part du plus tôt entre J−4 et `MONW` (`wxFrom`).
+8. **Crête décorative** : `drawChain` dessine une fois cinq couches de sommets (`CHAIN`, tirage pseudo-aléatoire fixe) entre le hero et les tuiles ; `parallax` les décale à des vitesses différentes au défilement. Elle ne dépend plus des stations.
+9. **Liens entre strates** (séjour, club) : `SEL` = jour ou sortie sélectionné ; les pastilles du hero, la montagne (`figRow`) et la tuile `.sta.sel` le suivent.
+10. **Guide** : `tourStart`, étapes `STEPS_WK` / `STEPS_SJ` + `TOUR_X`, cibles `data-tour`, étape de choix du mode `TOUR_M` à la toute première visite (`FIRST()`), `?tour=1` pour forcer le guide d'une page. État des tuiles mémorisé et remis (`TOUR.snap`, `tRestore`). Bulle calée sur `visualViewport`, compacte quand le clavier est ouvert.
+11. **Partage** : `shareUrl(withSet)` ; paramètres lus à l'ouverture (`st`, `s`/`du`/`au`, `w`, `g`, `r`, `tour`) puis retirés de l'URL.
 
 **État** (`localStorage`, clé `skiwe.v1`, commun aux pages) : `favs`, `addr`, `park`/`parkC`, `w`, `g`, `route`, `trip`, `done`/`touched`, `ui.tour`/`ui.tourSj`/`ui.tourCl`.
 

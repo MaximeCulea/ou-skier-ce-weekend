@@ -4,6 +4,15 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction ou un réglage, `Y` pour une fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.0 · 2026-12-10
+
+**La semaine d’ici là**
+
+- Sous le verdict, un bandeau fin montre la neige tombée depuis lundi puis, jour par jour jusqu’à la veille, la neige au sommet, les températures et la limite pluie-neige de la station du verdict (week-end, séjour à 7 jours ou moins, prochaine sortie du club).
+- La crête entre le verdict et les tuiles devient purement décorative : plus de noms de stations, cinq rangées de sommets et une parallaxe plus marquée.
+- Pied de page réorganisé : le nom du site d’un côté, les liens de l’autre, la version en tout petit en bas à droite.
+- Sur écran moyen, le titre passe sur deux lignes au lieu de chevaucher le choix du mode.
+
 ## 1.0.1 · 2026-12-10
 
 **Réglages : cartes des stations**

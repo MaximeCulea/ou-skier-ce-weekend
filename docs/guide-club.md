@@ -10,68 +10,74 @@ Le programme du Ski Club Annemassien, avec la météo de chaque sortie en bas et
 
 <img src="img/club-00.jpg" alt="Les sorties du ski club" width="300">
 
-## 1/12 · Répartis tes 100 points
+## 1/13 · Répartis tes 100 points
 
 Les mêmes que pour le week-end : choisis un profil ou ajuste avec + et −, le total reste à 100.
 
 <img src="img/club-01.jpg" alt="Répartis tes 100 points" width="300">
 
-## 2/12 · Fixe tes limites
+## 2/13 · Fixe tes limites
 
 Au-delà des rafales maximum au sommet, ou sous la neige minimum en bas, la note chute fortement, quel que soit le reste.
 
 <img src="img/club-02.jpg" alt="Fixe tes limites" width="300">
 
-## 3/12 · Tes réglages restent ici
+## 3/13 · Tes réglages restent ici
 
 Tes points et tes limites, les mêmes que pour le week-end, se retrouvent dans Réglages et se modifient à tout moment.
 
 <img src="img/club-03.jpg" alt="Tes réglages restent ici" width="300">
 
-## 4/12 · Les sorties
+## 4/13 · Les sorties
 
 Les prochaines sorties avec leur note, plus les deux dernières pour comparer. Les sorties plus lointaines s’affichent en attendant leurs prévisions, 15 jours avant.
 
 <img src="img/club-04.jpg" alt="Les sorties" width="300">
 
-## 5/12 · Les infos pratiques
+## 5/13 · Les infos pratiques
 
 « + d’infos pratiques » ouvre les liens officiels de la station (forfaits, plan des pistes, ouverture) et ton parking.
 
 <img src="img/club-05.jpg" alt="Les infos pratiques" width="300">
 
-## 6/12 · Le détail station
+## 6/13 · Le détail station
 
 Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.
 
 <img src="img/club-06.jpg" alt="Le détail station" width="300">
 
-## 7/12 · Le détail de la note
+## 7/13 · Le détail de la note
 
 Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.
 
 <img src="img/club-07.jpg" alt="Le détail de la note" width="300">
 
-## 8/12 · Partage
+## 8/13 · Partage
 
 Envoie l’app à quelqu’un du club, avec tes réglages ou sans.
 
 <img src="img/club-08.jpg" alt="Partage" width="300">
 
-## 9/12 · Garde un œil sur les données
+## 9/13 · Garde un œil sur les données
 
 Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin.
 
 <img src="img/club-09.jpg" alt="Garde un œil sur les données" width="300">
 
-## 10/12 · La prochaine sortie
+## 10/13 · La prochaine sortie
 
 En haut de page, la prochaine sortie et sa note, avec bus et remarques du club. Touche une autre sortie : la montagne affiche sa météo et sa tuile s’allume plus bas.
 
 <img src="img/club-10.jpg" alt="La prochaine sortie" width="300">
 
-## 12/12 · La montagne de la station
+## 12/13 · La semaine d’ici là
+
+Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à la sortie : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.
+
+<img src="img/club-11.jpg" alt="La semaine d’ici là" width="300">
+
+## 13/13 · La montagne de la station
 
 Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.
 
-<img src="img/club-11.jpg" alt="La montagne de la station" width="300">
+<img src="img/club-12.jpg" alt="La montagne de la station" width="300">

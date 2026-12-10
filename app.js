@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.0.1',VDATE='2026-12-10';
+const VERSION='1.1.0',VDATE='2026-12-10';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -28,11 +28,11 @@ const TPL=()=>`
       <div class="vcard" id="hero"><p>Chargement des prévisions…</p></div>
       <div class="fig" id="fig" aria-label="Profil de la station recommandée"><svg id="svg"></svg></div>
     </div>
+    <div class="sem" id="sem" role="group" aria-label="La semaine avant" data-tour="sem" hidden></div>
   </div>
 </section>
 
-<div class="hridge" aria-hidden="true"><svg id="chain" viewBox="0 0 1000 70" preserveAspectRatio="none"></svg></div>
-<section class="strate" id="strate" aria-hidden="true"><div class="wrap"><div class="chl" id="chl" aria-hidden="true"></div></div></section>
+<div class="hridge" aria-hidden="true"><svg id="chain" viewBox="0 0 1200 140" preserveAspectRatio="none"></svg></div>
 <main>
   <section class="band" id="sec-rank"><div class="wrap">
     <div id="note"></div>
@@ -131,9 +131,10 @@ const TPL=()=>`
     <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
-        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p>
-        <p class="fver"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Version ${VERSION}</a> · ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</p></div></div>
+        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
+      <nav class="fnav" aria-label="Pied de page"><div><a href="${R}">Week-end</a><a href="${R}sejour/">Mon séjour</a><a href="${R}club/">Sorties du club</a></div><div><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/tree/main/docs#readme">Guides</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Nouveautés</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend">Code source</a></div></nav>
     </div>
+    <p class="wrap fver"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md" title="Version du ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}">v${VERSION}</a></p>
   </footer>
 <div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
 </main>
@@ -212,6 +213,9 @@ const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
 const TODAY=ymd(new Date()),MAXD=addD(TODAY,15);
+/* Monday of this week: the week strip counts the snow fallen since then */
+const MONW=(()=>{const d=new Date(TODAY+'T12:00');return addD(TODAY,-((d.getDay()+6)%7))})();
+const wxFrom=s=>{const a=addD(s,-4);return a<MONW?a:MONW};
 let DAYS=[],OUT=[],CLUB=null;
 /* club: the season's outings (data/club.json). Forecast window: the two previous outings and the next ones up to J+15 */
 const OUTW=()=>{const past=OUT.filter(o=>o.date<TODAY).slice(-2);return [...past,...OUT.filter(o=>o.date>=TODAY&&o.date<=MAXD)]};
@@ -236,22 +240,22 @@ async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP 
 
 async function fetchWx(force){
   if(CL){const W=OUTW();if(!W.length){WX={};return}
-    const ck='skiwe.wxc.'+W.map(o=>o.f.wk).join('|');
+    const ck='skiwe.wxc.'+MONW+W.map(o=>o.f.wk).join('|');
     if(!force){try{const c=JSON.parse(sessionStorage.getItem(ck));if(c&&Date.now()-c.t<18e5){WX=c.d;updAt=new Date(c.t);return}}catch(e){}}
     const res=await Promise.all(W.map(o=>getJSON('https://api.open-meteo.com/v1/forecast?latitude='+o.f.lat+','+o.f.lat+'&longitude='+o.f.lon+','+o.f.lon+'&elevation='+o.f.base+','+o.f.top+
       '&hourly=temperature_2m,apparent_temperature,cloud_cover,wind_speed_10m,wind_gusts_10m,precipitation,sunshine_duration,snow_depth,freezing_level_height,snowfall'+
-      '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+addD(o.date,-4)+'&end_date='+o.date)));
+      '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+wxFrom(o.date)+'&end_date='+o.date)));
     WX={};W.forEach((o,i)=>{const d=Array.isArray(res[i])?res[i]:[res[i]];WX[o.f.wk]={base:d[0],top:d[1]}});
     updAt=new Date();try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:WX}))}catch(e){}return}
   if(!FAVS().length){WX=null;return}
   if(!DAYS.length){WX=null;return}
-  const ck='skiwe.wx4.'+FAVS().map(f=>f.id+f.base+f.top).join('|')+DAYS[0].date+DAYS[DAYS.length-1].date;
+  const ck='skiwe.wx5.'+MONW+FAVS().map(f=>f.id+f.base+f.top).join('|')+DAYS[0].date+DAYS[DAYS.length-1].date;
   if(!force){try{const c=JSON.parse(sessionStorage.getItem(ck));if(c&&Date.now()-c.t<18e5){WX=c.d;updAt=new Date(c.t);return}}catch(e){}}
   const lat=[],lon=[],el=[];
   FAVS().forEach(f=>{lat.push(f.lat,f.lat);lon.push(f.lon,f.lon);el.push(f.base,f.top)});
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat.join(',')+'&longitude='+lon.join(',')+'&elevation='+el.join(',')+
     '&hourly=temperature_2m,apparent_temperature,cloud_cover,wind_speed_10m,wind_gusts_10m,precipitation,sunshine_duration,snow_depth,freezing_level_height,snowfall'+
-    '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+addD(DAYS[0].date,-4)+'&end_date='+(DAYS[DAYS.length-1].date>MAXD?MAXD:DAYS[DAYS.length-1].date);
+    '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,snowfall_sum,weather_code&timezone=Europe%2FParis&wind_speed_unit=kmh&start_date='+wxFrom(DAYS[0].date)+'&end_date='+(DAYS[DAYS.length-1].date>MAXD?MAXD:DAYS[DAYS.length-1].date);
   let d=await getJSON(u);if(!Array.isArray(d))d=[d];
   WX={};FAVS().forEach((f,i)=>{WX[f.id]={base:d[2*i],top:d[2*i+1]}});
   updAt=new Date();try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:WX}))}catch(e){}
@@ -384,6 +388,7 @@ const TOUR_X=[
  {t:'Garde un œil sur les données',d:'Météo et bulletins des pistes se mettent à jour seuls ; actualise-les ici si besoin.',tg:'#donnees',need:()=>!!T1(),closeSet:1,pre:()=>{$('donnees').open=true}},
  {t:CL?'La prochaine sortie':SJ?'Le résumé du séjour':'Le verdict du week-end',d:CL?'En haut de page, la prochaine sortie et sa note, avec bus et remarques du club. Touche une autre sortie : la montagne affiche sa météo et sa tuile s’allume plus bas.':SJ?'En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa météo et sa tuile s’allume plus bas.':'En haut de page : la station et le jour conseillés, avec leur note. Juste dessous, pourquoi ce jour passe devant l’autre, et ce que donne la station la plus proche.',tg:'#hero',need:()=>!!T1(),closeSet:1,pre:()=>{$('donnees').open=false}},
  {t:SJ?'Pourquoi ce jour ?':'Samedi ou dimanche ?',d:SJ?'Ces pastilles comparent le meilleur jour au suivant, critère par critère : en vert ce qui est mieux, en rouge ce qui est moins bien.':'Ces pastilles montrent les points gagnés ou perdus par critère d’un jour à l’autre : en vert ce qui s’améliore, en rouge ce qui se dégrade.',tg:'#hero .dd',need:()=>!!document.querySelector('#hero .dd'),closeSet:1},
+ {t:'La semaine d’ici là',d:'Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à '+(CL?'la sortie':TR?'ton départ':'samedi')+' : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.',tg:'#sem',need:()=>CL?!!SEMNX():!$('sem').hidden,closeSet:1,pre:()=>{const nx=CL&&SEMNX();if(nx&&SEL!==nx.day.k){SEL=nx.day.k;render()}}},
  {t:'La montagne de la station',d:'Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.',tg:'#fig',need:READY,closeSet:1}];
 const isDone=s=>!!(S.done[s.id]||(s.auto&&s.auto()));
 const req=STEPS.filter(s=>!s.opt);
@@ -471,7 +476,7 @@ function render(){
   if(!VIEW&&best)VIEW=best.day.k;
   if(SJ&&best&&!all.some(r=>r.day.k===SEL&&!r.day.prev)){const nx=CL&&all.filter(r=>r.day.date>=TODAY).sort((a,b)=>a.day.D-b.day.D)[0];SEL=(nx||best).day.k}
   if(!SJ)['best','sat','sun'].forEach(j=>{$('v-'+j).setAttribute('aria-pressed',j===VIEW);if(j!=='best'){const d=DAYS.find(x=>x.k===j);$('v-'+j).textContent=d.label+' '+d.D.getDate()+(best&&best.day.k===j?' · conseillé':'')}});
-  renderHero(all,best);renderList(all,best);renderPre();renderFavs();renderGuide();renderSum();
+  renderHero(all,best);renderWeek(all,best);renderList(all,best);renderPre();renderFavs();renderGuide();renderSum();
   const n=[];
   if(!SJ&&WE.ahead>5)n.push('Le week-end est encore loin : prévision à confirmer d’ici jeudi.');
   if(TR&&READY()){const a=Math.round((DAYS[0].D-new Date())/864e5);
@@ -533,6 +538,26 @@ function renderHero(all,best){
     '<p class="vwhy">'+esc(dayTxt)+'</p>'+(other?dayDiff(best,other):'')+(vs?'<p class="vvs">'+esc(vs)+'</p>':'');
   drawFig(best);
 }
+
+/* the week before: snow fallen since Monday, then each day from today to the eve of the hero's day (7 days at most) */
+function wkDay(w,date){const t=w.top.hourly,b=w.base.daily,ix=[];t.time.forEach((x,i)=>{if(x.startsWith(date))ix.push(i)});const di=b.time.indexOf(date);
+  if(ix.length<20||di<0)return null;const sn=ix.reduce((s,i)=>s+((t.snowfall||[])[i]||0),0),fl=ix.reduce((s,i)=>s+(t.freezing_level_height[i]||0),0)/ix.length;
+  return {sn,tMin:b.temperature_2m_min[di],tMax:b.temperature_2m_max[di],L:Math.max(0,Math.round((fl-300)/100)*100)}}
+/* club guide: the strip step goes back to the next outing if a past one was touched */
+const SEMNX=()=>{const nx=OUT.find(o=>o.date>TODAY);return nx&&nx.date<=addD(TODAY,7)&&WX&&WX[nx.f.wk]?nx:null};
+function renderWeek(all,best){
+  const el=$('sem');let r=null,first=null;
+  if(READY()&&best){r=CL?figRow(all,best):best;first=CL?r.day.date:DAYS[0].date}
+  const w=r&&WX&&WX[r.f.wk||r.f.id],gap=first?Math.round((new Date(first+'T12:00')-new Date(TODAY+'T12:00'))/864e5):0;
+  const off=()=>{el.hidden=true;el.innerHTML=''};
+  if(!w||gap<1||gap>7)return off();
+  const cm=x=>Math.round(x)+' cm',out=[];let past=0,np=0;
+  for(let s=MONW;s<TODAY;s=addD(s,1)){const d=wkDay(w,s);if(d){past+=d.sn;np++}}
+  if(np)out.push('<div class="cum'+(past>=1?' sn':'')+'"><small>Depuis lundi</small><b>'+ic('snow')+cm(past)+'</b></div>');
+  for(let s=TODAY;s<first;s=addD(s,1)){const d=wkDay(w,s);if(!d)break;const D=new Date(s+'T12:00');
+    out.push('<div class="'+(s===TODAY?'tod':'')+(d.sn>=1?' sn':'')+'"><small>'+esc(s===TODAY?'Aujourd’hui':cap(D.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.',''))+' '+D.getDate())+'</small><b>'+ic('snow')+cm(d.sn)+'</b><span>'+deg(d.tMin)+' / '+deg(d.tMax)+'</span><span>'+(d.L<=r.f.base?'neige en bas':d.L>=r.f.top?'pluie au sommet':'pluie-neige '+d.L.toLocaleString('fr-FR')+' m')+'</span></div>')}
+  if(!out.length)return off();
+  el.innerHTML=out.join('');el.hidden=false}
 
 function drawFig(r){
   const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -870,27 +895,22 @@ function renderPre(){
     li('mtn',n?esc(n+' station'+(n>1?'s':'')):'<a href="#reglages">Ajoute une station</a>',n?'comparée'+(n>1?'s':''):''))+
     li('clk',updAt?'Météo de '+fmtT(updAt):'Météo en attente','Open-Meteo')+
     li('snow',nl&&LIVE_AT?'Bulletin de '+fmtT(new Date(LIVE_AT)):'Pas de bulletin',nl?nl+' stations':'');
-  const uq=CL?OUT.map(o=>o.f).filter((f,i,a)=>a.findIndex(x=>x.id===f.id)===i).map(f=>({...f,name:f.name.split(/[,(]/)[0].trim()})):null;
-  const pk=uq&&uq.length?uq.slice(0,9):n?[...FAVS()].slice(0,8):[{top:2300},{top:2800},{top:2100},{top:2600},{top:2400}];
-  const mx=Math.max(...pk.map(f=>f.top)),mn=Math.min(...pk.map(f=>f.top)),m=pk.length;
-  const X=i=>(i+.5)/m*1000,Y=f=>40-(mx>mn?(f.top-mn)/(mx-mn):1)*34;
-  let front='M0 72 L0 60',back='M-80 72 L-80 48';
-  pk.forEach((f,i)=>{const x=X(i),y=Y(f),w=1000/m;
-    front+=' L'+(x-w*.42).toFixed(1)+' '+(64-(i%2)*4)+' L'+(x-w*.16).toFixed(1)+' '+(y+18).toFixed(1)+' L'+(x-w*.04).toFixed(1)+' '+(y+5).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+w*.07).toFixed(1)+' '+(y+10).toFixed(1)+' L'+(x+w*.22).toFixed(1)+' '+(y+22).toFixed(1);
-    back+=' L'+(x-w*.5).toFixed(1)+' '+(52-(i%3)*4)+' L'+(x-w*.24).toFixed(1)+' '+(y+8).toFixed(1)+' L'+(x-w*.1).toFixed(1)+' '+(y-4).toFixed(1)+' L'+(x+w*.2).toFixed(1)+' '+(y+14).toFixed(1)});
-  front+=' L1000 62 L1000 72 Z';back+=' L1080 46 L1080 72 Z';
-  let far='M-120 72 L-120 34';pk.forEach((f,i)=>{const x=X(i)+1000/m*.38,y=Y(f)-12;far+=' L'+(x-1000/m*.3).toFixed(1)+' '+(y+20).toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+1000/m*.2).toFixed(1)+' '+(y+16).toFixed(1)});far+=' L1120 30 L1120 72 Z';
-  $('chain').innerHTML='<path class="pxf" d="'+far+'" style="fill:color-mix(in srgb,var(--bg) 16%,var(--blue))"/><path class="pxb" d="'+back+'" style="fill:color-mix(in srgb,var(--bg) 35%,var(--blue))"/><path d="'+front+'" style="fill:var(--bg)"/>';
-  parallax();
-  const room=(document.documentElement.clientWidth||1000)/m>=120;
-  $('chl').innerHTML=(n||uq)&&room?pk.map((f,i)=>'<span style="left:'+(X(i)/10)+'%">'+esc(f.name)+'<small>'+esc(f.top.toLocaleString('fr-FR'))+' m</small></span>').join(''):'';
+  drawChain();
 }
+/* decorative ridge between the hero and the tiles: five layers of summits, drawn once, moved by the parallax */
+const CHAIN=[[-260,1460,66,56,.16,6],[-220,1420,78,48,.32,5],[-180,1380,90,40,.5,8],[-140,1340,103,32,.7,7],[-100,1300,118,22,0,11]];
+function drawChain(){const h=$('chain');if(!h||h.firstChild)return;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  h.innerHTML=CHAIN.map(([x0,x1,yb,amp,mix,n],k)=>{const st=(x1-x0)/n;let d='M'+x0+' 140 L'+x0+' '+(yb+amp*.6).toFixed(1);
+    for(let i=0;i<n;i++){const x=x0+i*st,pk=yb-amp*(.35+.65*rnd()),sh=yb+amp*(.25+.5*rnd());
+      d+=' L'+(x+st*.18).toFixed(1)+' '+(sh+6).toFixed(1)+' L'+(x+st*.38).toFixed(1)+' '+(pk+amp*.22).toFixed(1)+' L'+(x+st*.46).toFixed(1)+' '+(pk+3).toFixed(1)+' L'+(x+st*.52).toFixed(1)+' '+pk.toFixed(1)+' L'+(x+st*.6).toFixed(1)+' '+(pk+amp*.18).toFixed(1)+' L'+(x+st*.82).toFixed(1)+' '+sh.toFixed(1)}
+    d+=' L'+x1+' '+(yb+amp*.5).toFixed(1)+' L'+x1+' 140 Z';
+    return '<path class="px'+k+'" d="'+d+'" style="fill:'+(mix?'color-mix(in srgb,var(--bg) '+r0(mix*100)+'%,var(--blue))':'var(--bg)')+'"/>'}).join('');parallax()}
 /* parallax: far ridges lag behind while the hero scrolls away */
 let pxT=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function parallax(){if(RM.matches)return;const h=$('chain');if(!h)return;const y=Math.min(Math.max(scrollY,0),900);
-  const a=h.querySelector('.pxf'),b=h.querySelector('.pxb'),fg=$('svg');
-  if(a)a.style.transform='translate('+(-Math.min(y*.1,80)).toFixed(1)+'px,'+Math.min(y*.07,28).toFixed(1)+'px)';if(b)b.style.transform='translate('+Math.min(y*.05,40).toFixed(1)+'px,'+Math.min(y*.035,14).toFixed(1)+'px)';
-  if(fg){const sun=fg.querySelector('circle');if(sun)sun.style.transform='translateY('+(y*.04).toFixed(1)+'px)'}}
+  /* far layers slide sideways and sink slower than the near ones: depth while the hero scrolls away */
+  [[-.16,.12],[.11,.085],[-.07,.055],[.04,.03]].forEach(([vx,vy],k)=>{const p=h.querySelector('.px'+k);if(p)p.style.transform='translate('+(y*vx).toFixed(1)+'px,'+Math.min(y*vy,60).toFixed(1)+'px)'});
+  const fg=$('svg');if(fg){const sun=fg.querySelector('circle');if(sun)sun.style.transform='translateY('+(y*.06).toFixed(1)+'px)'}}
 addEventListener('scroll',()=>{if(!pxT)pxT=requestAnimationFrame(()=>{pxT=0;parallax()})},{passive:true});
 addEventListener('resize',()=>{clearTimeout(window.__rp);window.__rp=setTimeout(renderPre,150)});
 function tick(){
