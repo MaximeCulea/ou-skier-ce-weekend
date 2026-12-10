@@ -74,7 +74,7 @@ Les tests Playwright simulent Open-Meteo, OSRM et l'API Adresse (`tests/mocks.py
 
 ## Mise en ligne et versions
 
-Chaque mise en ligne porte une version `X.Y.Z` (correction / fonctionnalité / changement de fond), visible en bas de page, dans le menu mobile et dans Données.
+Chaque mise en ligne porte une version `X.Y.Z` (patch par défaut pour une correction ou une retouche, minor pour une vraie nouvelle fonctionnalité, major pour une refonte), visible en bas de page, dans le menu mobile et dans Données.
 
 ```sh
 python3 scripts/release.py patch "Titre" "Point 1" "Point 2"   # ou minor, major, X.Y.Z

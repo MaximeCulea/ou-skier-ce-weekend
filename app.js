@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.2.0',VDATE='2026-12-10';
+const VERSION='1.1.1',VDATE='2026-12-10';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`

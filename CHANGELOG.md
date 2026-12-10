@@ -2,9 +2,9 @@
 
 Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans le menu mobile et dans Données. Les versions avant 1.0.0 ont été numérotées après coup, à partir de l'historique des commits.
 
-Règle : `X.Y.Z` → `Z` pour une correction ou un réglage, `Y` pour une fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
+Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
-## 1.2.0 · 2026-12-10
+## 1.1.1 · 2026-12-10
 
 **Montagnes enneigées et repères**
 
