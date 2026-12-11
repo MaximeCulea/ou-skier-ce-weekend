@@ -12,7 +12,7 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affich�
 | **Mon séjour** | [`/sejour/`](https://maximeculea.github.io/ou-skier-ce-weekend/sejour/) | Une station, 1 à 7 jours de ski : la météo jour par jour, le meilleur jour, la veille pour comparer. | [Guide Séjour](docs/guide-sejour.md) |
 | **Sorties du club** | [`/club/`](https://maximeculea.github.io/ou-skier-ce-weekend/club/) | Le programme du Ski Club Annemassien, chaque sortie notée 15 jours avant et comparée aux sorties voisines. | [Guide Club](docs/guide-club.md) |
 
-À la toute première visite, l'app demande quel mode tu veux, puis lance le guide pas à pas de ce mode. Chaque page garde ses propres réglages de plan (stations, séjour) et partage tes critères (100 points, limites). Tout reste dans ton navigateur ; rien n'est envoyé ailleurs.
+À la toute première visite, l'app demande quel mode tu veux, puis lance la visite guidée de ce mode (une fois, à refaire au besoin). Les [guides](https://maximeculea.github.io/ou-skier-ce-weekend/guides/) la reprennent étape par étape. Chaque page garde ses propres réglages de plan (stations, séjour) et partage tes critères (100 points, limites). Tout reste dans ton navigateur ; rien n'est envoyé ailleurs.
 
 ## Ce que montre chaque page
 
@@ -20,8 +20,9 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affich�
 - **La semaine d’ici là** (sous le hero, titrée « D’ici samedi », « D’ici ton départ » ou « D’ici la sortie », à 7 jours ou moins de la journée de ski) : la neige tombée depuis lundi, puis chaque jour jusqu’à la veille (samedi, ton départ ou la sortie) avec la neige au sommet, les températures mini et maxi en bas et la limite pluie-neige. Le bandeau suit la station du hero ; il disparaît une fois la journée arrivée.
 - **Tuiles** : une par station (week-end) ou par jour / sortie (séjour, club). Note, soleil, rafales, température, neige bas/haut, tags (neige fraîche, rafales, pluie…). Elles se déplient sur le détail heure par heure, le détail de la note et les infos pratiques (liens officiels, forfait, parking).
 - **Réglages** : stations, départ et parkings (week-end), station et dates (séjour), 100 points de critères, limites, poids de la route.
-- **Données** : sources, heures de mise à jour, version de l'app, explication du calcul.
-- **Pied de page** : les modes et les guides, le journal des nouveautés, et la version en ligne dans la phrase « Fait avec ♥ par Maxime CULEA en Haute-Savoie (vX.Y.Z) ».
+- **Données** (repliée par défaut) : sources, heures de mise à jour, version de l'app, explication du calcul.
+- **Visite guidée** : faite une fois à la première visite, à refaire au besoin en bas de page.
+- **Pied de page** : les modes, les pages Guides et Nouveautés, le lien GitHub, et la version dans la phrase « Fait avec ♥ par Maxime CULEA en Haute-Savoie (vX.Y.Z) », qui mène aux nouveautés.
 - **Partager** (en-tête) : le lien de l'app seul, ou avec tes réglages (jamais ton adresse ni tes parkings).
 
 ## Calcul de la note
@@ -42,7 +43,8 @@ Sur les heures de ski (9 h à 16 h) :
 
 ## Pour aller plus loin
 
-- [Documentation des guides](docs/README.md) : les trois guides pas à pas, avec captures.
+- [Guides](https://maximeculea.github.io/ou-skier-ce-weekend/guides/) : la visite guidée de chaque mode, étape par étape, avec captures (sources dans `docs/`).
+- [Nouveautés](https://maximeculea.github.io/ou-skier-ce-weekend/nouveautes/) : le journal des versions, sur le site.
 - [Documentation technique](docs/technique.md) : architecture, données, relevé des bulletins, tests, mise en ligne.
 - [Journal des modifications](CHANGELOG.md).
 - [`CLAUDE.md`](CLAUDE.md) : contexte et conventions pour les sessions de développement avec Claude.

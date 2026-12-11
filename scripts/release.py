@@ -36,6 +36,8 @@ def main():
     entry = f'## {new} · {today}\n\n**{title}**\n\n' + ''.join(f'- {x}\n' for x in points) + '\n'
     head, sep, rest = text.partition('\n## ')
     log.write_text(head.rstrip() + '\n\n' + entry + ('## ' + rest if sep else ''))
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_pages.py')], check=True)
     print(f'{cur.group(0)[15:-1]} → {new} ({today}). Commit puis push.')
 
 

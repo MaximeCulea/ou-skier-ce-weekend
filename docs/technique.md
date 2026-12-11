@@ -15,7 +15,9 @@ scripts/test_scrape_live.py  Tests du relevé
 scripts/release.py           Publication d'une version (app.js, clés de cache, CHANGELOG)
 tests/                       Tests Playwright (API simulées) et génération des guides
 .github/workflows/live.yml   Relevé planifié, publié sur la branche live-data
-docs/                        Guides utilisateur et cette documentation
+docs/                        Sources Markdown des guides et cette documentation
+guides/, nouveautes/         Pages du site générées par scripts/build_pages.py (ne pas éditer)
+scripts/build_pages.py       Génère guides/ et nouveautes/ depuis docs/*.md et CHANGELOG.md
 ```
 
 ## Moteur (`app.js`)
@@ -83,7 +85,7 @@ git commit -am "…" && git push
 
 Pas de tag git : le numéro affiché sur le site et le journal suffisent pour savoir quelle version est en ligne.
 
-Le script met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages et ajoute la section en tête de `CHANGELOG.md`. GitHub Pages redéploie en une minute environ.
+Le script met à jour `VERSION`/`VDATE` dans `app.js`, la clé de cache `?v=` des trois pages, ajoute la section en tête de `CHANGELOG.md` et régénère les pages `guides/` et `nouveautes/`. GitHub Pages redéploie en une minute environ.
 
 ## Développer en local
 

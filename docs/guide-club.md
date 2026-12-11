@@ -2,7 +2,7 @@
 
 Le programme du Ski Club Annemassien, avec la météo de chaque sortie 15 jours avant.
 
-Ce guide reprend, étape par étape, le guide intégré à la page [Sorties du club](https://maximeculea.github.io/ou-skier-ce-weekend/club/). Il se lance tout seul à la première visite et se relance depuis la section « Guide », en bas de page. Les chiffres des captures sont des exemples.
+Ce guide reprend, étape par étape, la visite guidée de la page [Sorties du club](https://maximeculea.github.io/ou-skier-ce-weekend/club/). Elle se lance toute seule à ta première visite ; tu peux la refaire depuis « Visite guidée », en bas de page. Les chiffres des captures sont des exemples.
 
 ## Les sorties du ski club
 
@@ -84,6 +84,6 @@ Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à la s
 
 ## 14/14 · La montagne de la station
 
-Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.
+Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Tu peux refaire cette visite en bas de page, dans « Visite guidée ».
 
 <img src="img/club-13.jpg" alt="La montagne de la station" width="300">

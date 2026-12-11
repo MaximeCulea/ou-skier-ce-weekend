@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.2.0',VDATE='2026-12-11';
+const VERSION='1.1.3',VDATE='2026-12-11';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -11,7 +11,7 @@ const TPL=()=>`
   <a class="brand" href="#top" aria-label="Où skier ce week-end ? Haut de page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><h1>Où skier ce week-end ?</h1></a>
   <button class="shr" id="share" aria-expanded="false" aria-controls="sharebox" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Partager</span></button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <nav class="nav" id="nav" aria-label="Actions"><span class="modes"><a href="${R}"${SJ?"":" aria-current=\"page\""}>Week-end</a><a href="${R}sejour/"${TR?" aria-current=\"page\"":""}>Séjour</a><a href="${R}club/"${CL?" aria-current=\"page\"":""}>Club</a></span><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Guide</a><span class="nv">Version ${VERSION}</span></nav>
+  <nav class="nav" id="nav" aria-label="Actions"><span class="modes"><a href="${R}"${SJ?"":" aria-current=\"page\""}>Week-end</a><a href="${R}sejour/"${TR?" aria-current=\"page\"":""}>Séjour</a><a href="${R}club/"${CL?" aria-current=\"page\"":""}>Club</a></span><a href="#reglages">Réglages</a><a href="#donnees">Données <small id="age"></small></a><a href="#guide">Visite guidée</a><span class="nv">Version ${VERSION}</span></nav>
 </div>
   <div class="sbox" id="sharebox" hidden role="dialog" aria-label="Partager">
     <p class="sbt">Partager ${TR?"ton séjour":CL?"les sorties du club":"l’app"}</p>
@@ -32,7 +32,7 @@ const TPL=()=>`
   </div>
 </section>
 
-<div class="hridge" aria-hidden="true"><svg id="chain" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice"></svg></div>
+<div class="hridge" aria-hidden="true"><svg id="chain" viewBox="-1200 0 3600 170" preserveAspectRatio="xMidYMax slice"></svg></div>
 <main>
   <section class="band" id="sec-rank"><div class="wrap">
     <div id="note"></div>
@@ -101,7 +101,7 @@ const TPL=()=>`
     </details>
   </div></section>
   <section class="band" id="sec-data" style="padding-top:0"><div class="wrap">
-    <details class="fold" id="donnees" open>
+    <details class="fold" id="donnees">
       <summary><h2>Données</h2><span class="rc" id="dsum"></span></summary>
       <div class="fold-in">
         <div class="inl" style="align-items:center;margin-bottom:10px"><button class="btn pri" id="rf">Actualiser les données</button><span class="hint" id="dage" style="margin:0"></span></div>
@@ -117,22 +117,22 @@ const TPL=()=>`
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <details class="fold" id="guide">
-      <summary><h2>Guide</h2><span class="rc" id="gsum"></span></summary>
+      <summary><h2>Visite guidée</h2><span class="rc" id="gsum"></span></summary>
       <div class="fold-in">
         <div class="prog"><i id="gprog"></i></div>
         <ol class="steps" id="steps"></ol>
-        <button class="btn pri" id="tourgo" style="margin-top:12px">Relancer le guide pas à pas</button>
+        <button class="btn pri" id="tourgo" style="margin-top:12px">Refaire la visite guidée</button>
       </div>
     </details>
   </div></section>
 
   <section class="pre" aria-label="${TR?"Ton séjour":CL?"Le club":"Ton week-end"} en bref"><div class="wrap"><ul class="pf" id="pf"></ul></div></section>
   <footer class="foot">
-    <svg class="fm" id="fmnt" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg class="fm" id="fmnt" viewBox="-1200 0 3600 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
-        <p class="fs">Fait avec <span class="fh" aria-label="amour">♥</span> par Maxime CULEA en Haute-Savoie <a class="fver" href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md" title="Version du ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}">(v${VERSION})</a></p></div></div>
-      <nav class="fnav" aria-label="Pied de page"><h2>Les modes</h2><a href="${R}">Week-end</a><a href="${R}sejour/">Mon séjour</a><a href="${R}club/">Sorties du club</a><h2>Le projet</h2><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/tree/main/docs#readme">Guides</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Nouveautés</a></nav>
+        <p class="fs">Fait avec <span class="fh" aria-label="amour">♥</span> par Maxime CULEA en Haute-Savoie <a class="fver" href="${R}nouveautes/" title="Version du ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}">(v${VERSION})</a></p></div></div>
+      <nav class="fnav" aria-label="Pied de page"><h2>Les modes</h2><a href="${R}">Week-end</a><a href="${R}sejour/">Mon séjour</a><a href="${R}club/">Sorties du club</a><h2>Le projet</h2><a href="${R}guides/">Guides</a><a href="${R}nouveautes/">Nouveautés</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend" target="_blank" rel="noopener">GitHub</a></nav>
     </div>
   </footer>
 <div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
@@ -389,14 +389,14 @@ const TOUR_X=[
  {t:CL?'La prochaine sortie':SJ?'Le résumé du séjour':'Le verdict du week-end',d:CL?'En haut de page, la prochaine sortie et sa note, avec bus et remarques du club. Touche une autre sortie : la montagne affiche sa météo et sa tuile s’allume plus bas.':SJ?'En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa météo et sa tuile s’allume plus bas.':'En haut de page : la station et le jour conseillés, avec leur note. Juste dessous, pourquoi ce jour passe devant l’autre, et ce que donne la station la plus proche.',tg:'#hero',need:()=>!!T1(),closeSet:1,pre:()=>{$('donnees').open=false}},
  {t:SJ?'Pourquoi ce jour ?':'Samedi ou dimanche ?',d:SJ?'Ces pastilles comparent le meilleur jour au suivant, critère par critère : en vert ce qui est mieux, en rouge ce qui est moins bien.':'Ces pastilles montrent les points gagnés ou perdus par critère d’un jour à l’autre : en vert ce qui s’améliore, en rouge ce qui se dégrade.',tg:'#hero .dd',need:()=>!!document.querySelector('#hero .dd'),closeSet:1},
  {t:'La semaine d’ici là',d:'Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à '+(CL?'la sortie':TR?'ton départ':'samedi')+' : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.',tg:'#sem',need:()=>CL?!!SEMNX():!$('sem').hidden,closeSet:1,pre:()=>{const nx=CL&&SEMNX();if(nx&&SEL!==nx.day.k){SEL=nx.day.k;render()}}},
- {t:'La montagne de la station',d:'Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.',tg:'#fig',need:READY,closeSet:1}];
+ {t:'La montagne de la station',d:'Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Tu peux refaire cette visite en bas de page, dans « Visite guidée ».',tg:'#fig',need:READY,closeSet:1}];
 const isDone=s=>!!(S.done[s.id]||(s.auto&&s.auto()));
 const req=STEPS.filter(s=>!s.opt);
 const allReq=()=>req.every(isDone);
 let wasAll=allReq();
 function renderGuide(){
   const n=req.filter(isDone).length;
-  $('gsum').textContent=n===req.length?'Tout est prêt':n+' / '+req.length+' étapes faites';$('guide').classList.toggle('slim',n===req.length);
+  $('gsum').textContent=n===req.length?'Faite':n+' / '+req.length+' étapes faites';$('guide').classList.toggle('slim',n===req.length);
   $('gprog').style.width=(n/req.length*100)+'%';
   $('steps').innerHTML=STEPS.map(s=>{const d=isDone(s),a=s.auto&&s.auto();
     return '<li class="step'+(d?' done':'')+'"><button class="chk" data-step="'+s.id+'" aria-pressed="'+d+'" aria-label="'+esc((d?'Fait : ':'Marquer comme fait : ')+s.t)+'"'+(a?' title="Vérifié automatiquement"':'')+'>'+CHECK+'</button>'+
@@ -903,10 +903,13 @@ function renderPre(){
 const MNT=(()=>{let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,F=n=>n.toFixed(1);
   const md=(a,b,r,d)=>{if(!d)return[b];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2+(rnd()-.5)*r*Math.abs(b[0]-a[0])];return md(a,m,r*.55,d-1).concat(md(m,b,r*.55,d-1))};
   const ridge=(c,r,d=4)=>{let p=[c[0]];for(let i=0;i<c.length-1;i++)p=p.concat(md(c[i],c[i+1],r,d));return p};
-  const path=(p,H=170)=>'M'+F(p[0][0])+' '+H+' '+p.map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' L'+F(p[p.length-1][0])+' '+H+' Z';
+  /* fills run 30 units below the frame so the bottom row is never an antialiased seam */
+  const path=(p,H=200)=>'M'+F(p[0][0])+' '+H+' '+p.map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' L'+F(p[p.length-1][0])+' '+H+' Z';
   const col=m=>m?'color-mix(in srgb,var(--bg) '+m+'%,var(--blue))':'var(--bg)';
   /* one plane of summits [x, y], with snow fading down from the tops, cut to the ridge by a clip path */
-  function layer(id,sums,colY,mix,rough,snow){const c=[[-60,colY+10]];sums.forEach((s,i)=>{c.push(s);const n=sums[i+1];if(n)c.push([(s[0]+n[0])/2+(rnd()-.5)*40,colY+(rnd()-.5)*16])});c.push([1260,colY+10]);
+  /* the 1200-wide pattern repeated left and right, slightly varied, so very wide screens never crop the summits */
+  const T=s=>[-1,0,1].flatMap(k=>s.map(([x,y])=>[x+k*1200+(k?(rnd()-.5)*50:0),y+(k?(rnd()-.5)*8:0)]));
+  function layer(id,sums,colY,mix,rough,snow){sums=T(sums);const c=[[-1300,colY+10]];sums.forEach((s,i)=>{c.push(s);const n=sums[i+1];if(n)c.push([(s[0]+n[0])/2+(rnd()-.5)*40,colY+(rnd()-.5)*16])});c.push([2500,colY+10]);
     const d=path(ridge(c,rough));
     const caps=sums.filter(s=>s[1]<colY-35).map(s=>{const h=(colY-s[1])*(.3+rnd()*.1),w=Math.min((colY-s[1])*1.1,60),e=ridge([[s[0]-w,s[1]+h],[s[0]+w,s[1]+h]],.25,3);
       return 'M'+F(s[0]-w)+' '+F(s[1]-8)+' L'+F(s[0]+w)+' '+F(s[1]-8)+' '+e.reverse().map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' Z'}).join(' ');
@@ -914,15 +917,16 @@ const MNT=(()=>{let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/21474836
   function firs(x0,x1,yg,hmin,hmax){let d='',x=x0;while(x<x1){const h=hmin+rnd()*(hmax-hmin),w=h*.42,yb=yg+rnd()*4;
     d+='M'+F(x)+' '+F(yb)+' L'+F(x+w*.5)+' '+F(yb-h*.45)+' L'+F(x+w*.3)+' '+F(yb-h*.45)+' L'+F(x+w*.62)+' '+F(yb-h*.75)+' L'+F(x+w*.45)+' '+F(yb-h*.75)+' L'+F(x+w*.75)+' '+F(yb-h)+' L'+F(x+w*1.05)+' '+F(yb-h*.75)+' L'+F(x+w*.88)+' '+F(yb-h*.75)+' L'+F(x+w*1.2)+' '+F(yb-h*.45)+' L'+F(x+w)+' '+F(yb-h*.45)+' L'+F(x+w*1.5)+' '+F(yb)+' Z ';x+=w*(.7+rnd())}return d}
   /* two snowy planes, then a marked foreground with groves of firs */
-  const hero=()=>{seed=5;const fg=ridge([[-60,138],[90,128],[330,120],[600,132],[860,118],[1100,130],[1260,126]],.08,4);
+  const hero=()=>{seed=5;const fg=ridge([[-1300,130]].concat(T([[90,128],[330,120],[600,132],[860,118],[1100,130]]),[[2500,128]]),.08,4);
     const gr=fg.filter((q,i)=>i%2==0&&rnd()<.55).map(q=>firs(q[0],q[0]+18+rnd()*40,q[1]+3,12,30)).join('');
     return '<defs><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
       layer(0,[[60,52],[250,18],[430,60],[620,6],[800,44],[990,24],[1170,58]],96,18,.16,1)+
       layer(1,[[150,74],[360,58],[540,84],[730,50],[930,78],[1110,62]],122,45,.14,.8)+
       '<g class="px2"><path d="'+path(fg)+'" style="fill:var(--bg)"/><path d="'+gr+'" style="fill:var(--bg)"/></g>'};
-  const foot=()=>{seed=21;const p=ridge([[-60,70],[110,24],[260,56],[400,10],[560,50],[720,18],[880,54],[1030,14],[1170,46],[1260,60]],.15,4),
-    g=ridge([[-60,104],[200,94],[460,102],[720,90],[980,100],[1260,94]],.06,4),gr=g.filter((q,i)=>i%2==0&&rnd()<.6).map(q=>firs(q[0],q[0]+20+rnd()*50,q[1]+3,10,26)).join('');
-    return '<path d="'+path(p,140)+'" fill="rgba(255,255,255,.05)"/><path d="'+path(g,140)+' '+gr+'" fill="rgba(255,255,255,.07)"/>'};
+  /* footer: a ridge with firs in the footer colour, rising into the pre-footer */
+  const foot=()=>{seed=21;const far=ridge([[-1300,70]].concat(T([[110,30],[300,52],[460,18],[650,48],[830,26],[1030,50],[1150,34]]),[[2500,70]]),.14,4),
+    g=ridge([[-1300,74]].concat(T([[200,66],[460,72],[720,62],[980,70]]),[[2500,72]]),.06,4),gr=g.filter((q,i)=>i%2==0&&rnd()<.6).map(q=>firs(q[0],q[0]+20+rnd()*50,q[1]+3,10,24)).join('');
+    return '<path d="'+path(far,120)+'" style="fill:color-mix(in srgb,var(--foot) 45%,color-mix(in srgb,var(--blue) 22%,var(--bg)))"/><path d="'+path(g,120)+' '+gr+'" style="fill:var(--foot)"/>'};
   return {hero,foot}})();
 function drawChain(){const h=$('chain');if(h&&!h.firstChild){h.innerHTML=MNT.hero();parallax()}const f=$('fmnt');if(f&&!f.firstChild)f.innerHTML=MNT.foot()}
 /* parallax: far ridges lag behind while the hero scrolls away */

@@ -45,8 +45,8 @@ def run(b, mode, path, label, pitch):
         pg.evaluate("document.getElementById('tnext').click()"); pg.wait_for_timeout(900)
     pg.context.close()
     md = [f'# Guide · {label}\n', f'{pitch}\n',
-          f'Ce guide reprend, étape par étape, le guide intégré à la page [{label}](https://maximeculea.github.io/ou-skier-ce-weekend/{path}). '
-          'Il se lance tout seul à la première visite et se relance depuis la section « Guide », en bas de page. Les chiffres des captures sont des exemples.\n']
+          f'Ce guide reprend, étape par étape, la visite guidée de la page [{label}](https://maximeculea.github.io/ou-skier-ce-weekend/{path}). '
+          'Elle se lance toute seule à ta première visite ; tu peux la refaire depuis « Visite guidée », en bas de page. Les chiffres des captures sont des exemples.\n']
     for tn, tt, tx, name in rows:
         md.append(f'## {(tn + " · ") if tn else ""}{tt}\n\n{tx.strip()}\n\n<img src="img/{name}" alt="{tt}" width="300">\n')
     open(os.path.join(DOCS, f'guide-{mode}.md'), 'w').write('\n'.join(md))
@@ -63,6 +63,8 @@ def main():
         for m in MODES: run(b, *m)
         b.close()
     if srv: srv.terminate()
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts', 'build_pages.py')], check=True)
 
 
 if __name__ == '__main__':

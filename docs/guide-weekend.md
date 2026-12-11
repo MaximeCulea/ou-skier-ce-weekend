@@ -2,7 +2,7 @@
 
 Compare tes stations favorites samedi et dimanche, temps de route compris, et sache où et quand skier.
 
-Ce guide reprend, étape par étape, le guide intégré à la page [Week-end](https://maximeculea.github.io/ou-skier-ce-weekend/). Il se lance tout seul à la première visite et se relance depuis la section « Guide », en bas de page. Les chiffres des captures sont des exemples.
+Ce guide reprend, étape par étape, la visite guidée de la page [Week-end](https://maximeculea.github.io/ou-skier-ce-weekend/). Elle se lance toute seule à ta première visite ; tu peux la refaire depuis « Visite guidée », en bas de page. Les chiffres des captures sont des exemples.
 
 ## Bienvenue sur Où skier ce week-end ?
 
@@ -114,6 +114,6 @@ Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à same
 
 ## 18/18 · La montagne de la station
 
-Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.
+Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Tu peux refaire cette visite en bas de page, dans « Visite guidée ».
 
 <img src="img/weekend-18.jpg" alt="La montagne de la station" width="300">

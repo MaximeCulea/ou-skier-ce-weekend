@@ -4,7 +4,16 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
-## 1.2.0 · 2026-12-11
+## 1.1.3 · 2026-12-11
+
+**Montagnes entières, guides et nouveautés sur le site**
+
+- Les montagnes sous le verdict ne sont plus coupées sur les grands écrans, sans liseré dessous, et « Jour par jour » remonte.
+- Le pied de page s’ouvre sur une crête de montagnes et de sapins, à la largeur du contenu ; les infos au-dessus occupent toute la ligne.
+- Nouvelles pages Guides (un guide par mode) et Nouveautés, dans le site ; la version du pied de page mène aux nouveautés, et un lien GitHub s’ouvre dans un nouvel onglet.
+- La section « Guide » devient « Visite guidée » : elle se fait une fois et se refait au besoin. « Données » est repliée par défaut.
+
+## 1.1.2 · 2026-12-11
 
 **Montagnes et pied de page**
 

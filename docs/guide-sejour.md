@@ -2,7 +2,7 @@
 
 Une station, tes jours de ski : la météo jour par jour, le meilleur jour et la neige fraîche.
 
-Ce guide reprend, étape par étape, le guide intégré à la page [Mon séjour](https://maximeculea.github.io/ou-skier-ce-weekend/sejour/). Il se lance tout seul à la première visite et se relance depuis la section « Guide », en bas de page. Les chiffres des captures sont des exemples.
+Ce guide reprend, étape par étape, la visite guidée de la page [Mon séjour](https://maximeculea.github.io/ou-skier-ce-weekend/sejour/). Elle se lance toute seule à ta première visite ; tu peux la refaire depuis « Visite guidée », en bas de page. Les chiffres des captures sont des exemples.
 
 ## Prépare ton séjour au ski
 
@@ -96,6 +96,6 @@ Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à ton 
 
 ## 16/16 · La montagne de la station
 
-Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Ce guide reste en bas de page si tu veux y revenir.
+Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Tu peux refaire cette visite en bas de page, dans « Visite guidée ».
 
 <img src="img/sejour-15.jpg" alt="La montagne de la station" width="300">
