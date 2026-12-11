@@ -4,6 +4,14 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.2.0 · 2026-12-11
+
+**Montagnes et pied de page**
+
+- Entre le verdict et les tuiles, de vraies montagnes : deux plans de sommets enneigés en dégradé et un premier plan avec des bosquets de sapins.
+- Nouveau pied de page : sur ordinateur, le site à gauche et un menu à deux niveaux à droite ; sur mobile, les liens centrés en deux colonnes et la barre du site dessous. Montagnes et sapins discrets en fond, qui ne s’étirent plus sur mobile.
+- La version s’affiche dans la phrase « Fait avec ♥ par Maxime CULEA en Haute-Savoie » et mène au journal des nouveautés.
+
 ## 1.1.1 · 2026-12-10
 
 **Montagnes enneigées et repères**

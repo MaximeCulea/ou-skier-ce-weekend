@@ -21,6 +21,7 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affich�
 - **Tuiles** : une par station (week-end) ou par jour / sortie (séjour, club). Note, soleil, rafales, température, neige bas/haut, tags (neige fraîche, rafales, pluie…). Elles se déplient sur le détail heure par heure, le détail de la note et les infos pratiques (liens officiels, forfait, parking).
 - **Réglages** : stations, départ et parkings (week-end), station et dates (séjour), 100 points de critères, limites, poids de la route.
 - **Données** : sources, heures de mise à jour, version de l'app, explication du calcul.
+- **Pied de page** : les modes et les guides, le journal des nouveautés, et la version en ligne dans la phrase « Fait avec ♥ par Maxime CULEA en Haute-Savoie (vX.Y.Z) ».
 - **Partager** (en-tête) : le lien de l'app seul, ou avec tes réglages (jamais ton adresse ni tes parkings).
 
 ## Calcul de la note

@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.1.1',VDATE='2026-12-10';
+const VERSION='1.2.0',VDATE='2026-12-11';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -128,13 +128,12 @@ const TPL=()=>`
 
   <section class="pre" aria-label="${TR?"Ton séjour":CL?"Le club":"Ton week-end"} en bref"><div class="wrap"><ul class="pf" id="pf"></ul></div></section>
   <footer class="foot">
-    <svg class="fm" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84l60-30 50 22 90-58 70 46 60-28 110 64 80-44 60 24 100-70 90 56 60-26 120 62 70-36 60 20 70-48 50 26v76Z"/><path d="M0 120v-18l90-26 80 20 120-36 100 34 90-20 130 30 110-34 90 22 120-30 110 28 100-18 60 14v34Z"/></svg>
+    <svg class="fm" id="fmnt" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     <div class="wrap fin">
       <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fd8"/><circle cx="46" cy="18" r="8" fill="#ffc21a"/><path d="M4 54 22 26l8 10 8-14 22 32Z" fill="#fff"/><path d="M38 22 60 54H47L41 37Z" fill="#c9d8ff"/><path d="M22 26 30 36l-5-2-6 4Z" fill="#c9d8ff"/></svg><div><p class="fname">Où skier ce week-end ?</p>
-        <p class="fs">Imaginé et conçu par Maxime Culea, en Haute-Savoie.</p></div></div>
-      <nav class="fnav" aria-label="Pied de page"><div><h2>Les modes</h2><a href="${R}">Week-end</a><a href="${R}sejour/">Mon séjour</a><a href="${R}club/">Sorties du club</a></div><div><h2>Le projet</h2><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/tree/main/docs#readme">Guides</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Nouveautés</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend">Code source</a></div></nav>
+        <p class="fs">Fait avec <span class="fh" aria-label="amour">♥</span> par Maxime CULEA en Haute-Savoie <a class="fver" href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md" title="Version du ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}">(v${VERSION})</a></p></div></div>
+      <nav class="fnav" aria-label="Pied de page"><h2>Les modes</h2><a href="${R}">Week-end</a><a href="${R}sejour/">Mon séjour</a><a href="${R}club/">Sorties du club</a><h2>Le projet</h2><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/tree/main/docs#readme">Guides</a><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md">Nouveautés</a></nav>
     </div>
-    <p class="fver"><a href="https://github.com/MaximeCulea/ou-skier-ce-weekend/blob/main/CHANGELOG.md" title="Version du ${new Date(VDATE+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}">v${VERSION}</a></p>
   </footer>
 <div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tbub" id="tbub" role="dialog" aria-modal="false" aria-labelledby="ttl"><span class="tarr" id="tarr"></span><p class="tn" id="tn"></p><h3 id="ttl"></h3><p id="ttx"></p><div class="tact"><button class="tskip" id="tskip">Passer</button><button class="btn pri" id="tnext">Suivant</button></div></div></div>
 </main>
@@ -900,30 +899,37 @@ function renderPre(){
   drawChain();
 }
 /* decorative ridge between the hero and the tiles: five layers of summits, drawn once, moved by the parallax */
-/* layers far → near: [base y, max peak height, min/max summit width, colour mix with the page, snow caps opacity] */
-const CHAIN=[[90,88,170,320,.16,1],[104,74,150,280,.32,.95],[117,56,130,250,.5,.8],[130,38,120,220,.7,.4],[142,20,110,200,0,0]];
-function drawChain(){const h=$('chain');if(!h||h.firstChild)return;let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,R=(a,b)=>a+(b-a)*rnd(),F=n=>n.toFixed(1);
-  let defs='<linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
-  const layers=CHAIN.map(([yb,amp,wMin,wMax,mix,cap],k)=>{const pts=[[-320,yb+6]],caps=[];let x=-320;
-    while(x<1520){const w=R(wMin,wMax),cx=x+w*R(.35,.65),r=rnd(),pk=yb-amp*(r<.3?R(.85,1):r<.7?R(.5,.8):R(.2,.45)),sad=yb-amp*R(0,.2),dh=sad-pk,sharp=rnd()<.5;
-      /* each summit is different: sharp or rounded top, a notch on one side, a longer ridge on the other */
-      pts.push([x+w*R(.02,.12),sad],[cx-w*R(.25,.4),pk+dh*R(.4,.65)],[cx-w*R(.06,.14),pk+dh*(sharp?R(.12,.25):R(.02,.08))]);
-      if(!sharp)pts.push([cx-w*.03,pk+R(1,3)]);
-      pts.push([cx,pk]);if(!sharp)pts.push([cx+w*R(.04,.08),pk+R(1,4)]);
-      pts.push([cx+w*R(.1,.2),pk+dh*R(.2,.4)],[cx+w*R(.18,.26),pk+dh*R(.15,.3)],[cx+w*R(.3,.45),pk+dh*R(.55,.8)]);
-      /* snow: a jagged band below the summit, cut to the mountain shape by the clip path */
-      if(cap&&dh>amp*.35){const d=pk+dh*R(.3,.45);let s='M'+F(cx-w*.5)+' '+F(pk-4)+' L'+F(cx+w*.5)+' '+F(pk-4);
-        for(let i=0;i<=8;i++){const xx=cx+w*.5-i*w/8;s+=' L'+F(xx)+' '+F(d+(i%2?R(-.12,-.02):R(.02,.12))*dh)}caps.push(s+' Z')}
-      x+=w*R(.7,.95)}
-    pts.push([1520,yb+6]);const d='M-320 170 '+pts.map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' L1520 170 Z';
-    if(caps.length)defs+='<clipPath id="chc'+k+'"><path d="'+d+'"/></clipPath>';
-    return '<g class="px'+k+'"><path d="'+d+'" style="fill:'+(mix?'color-mix(in srgb,var(--bg) '+r0(mix*100)+'%,var(--blue))':'var(--bg)')+'"/>'+(caps.length?'<path d="'+caps.join(' ')+'" fill="url(#snowg)" opacity="'+cap+'" clip-path="url(#chc'+k+')"/>':'')+'</g>'}).join('');
-  h.innerHTML='<defs>'+defs+'</defs>'+layers;parallax()}
+/* decorative mountains (hero → tiles, and the footer background): fixed random seed, ridges by midpoint displacement */
+const MNT=(()=>{let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,F=n=>n.toFixed(1);
+  const md=(a,b,r,d)=>{if(!d)return[b];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2+(rnd()-.5)*r*Math.abs(b[0]-a[0])];return md(a,m,r*.55,d-1).concat(md(m,b,r*.55,d-1))};
+  const ridge=(c,r,d=4)=>{let p=[c[0]];for(let i=0;i<c.length-1;i++)p=p.concat(md(c[i],c[i+1],r,d));return p};
+  const path=(p,H=170)=>'M'+F(p[0][0])+' '+H+' '+p.map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' L'+F(p[p.length-1][0])+' '+H+' Z';
+  const col=m=>m?'color-mix(in srgb,var(--bg) '+m+'%,var(--blue))':'var(--bg)';
+  /* one plane of summits [x, y], with snow fading down from the tops, cut to the ridge by a clip path */
+  function layer(id,sums,colY,mix,rough,snow){const c=[[-60,colY+10]];sums.forEach((s,i)=>{c.push(s);const n=sums[i+1];if(n)c.push([(s[0]+n[0])/2+(rnd()-.5)*40,colY+(rnd()-.5)*16])});c.push([1260,colY+10]);
+    const d=path(ridge(c,rough));
+    const caps=sums.filter(s=>s[1]<colY-35).map(s=>{const h=(colY-s[1])*(.3+rnd()*.1),w=Math.min((colY-s[1])*1.1,60),e=ridge([[s[0]-w,s[1]+h],[s[0]+w,s[1]+h]],.25,3);
+      return 'M'+F(s[0]-w)+' '+F(s[1]-8)+' L'+F(s[0]+w)+' '+F(s[1]-8)+' '+e.reverse().map(q=>'L'+F(q[0])+' '+F(q[1])).join(' ')+' Z'}).join(' ');
+    return '<g class="px'+id+'"><path d="'+d+'" style="fill:'+col(mix)+'"/>'+(snow&&caps?'<clipPath id="chc'+id+'"><path d="'+d+'"/></clipPath><path clip-path="url(#chc'+id+')" fill="url(#snowg)" opacity="'+snow+'" d="'+caps+'"/>':'')+'</g>'}
+  function firs(x0,x1,yg,hmin,hmax){let d='',x=x0;while(x<x1){const h=hmin+rnd()*(hmax-hmin),w=h*.42,yb=yg+rnd()*4;
+    d+='M'+F(x)+' '+F(yb)+' L'+F(x+w*.5)+' '+F(yb-h*.45)+' L'+F(x+w*.3)+' '+F(yb-h*.45)+' L'+F(x+w*.62)+' '+F(yb-h*.75)+' L'+F(x+w*.45)+' '+F(yb-h*.75)+' L'+F(x+w*.75)+' '+F(yb-h)+' L'+F(x+w*1.05)+' '+F(yb-h*.75)+' L'+F(x+w*.88)+' '+F(yb-h*.75)+' L'+F(x+w*1.2)+' '+F(yb-h*.45)+' L'+F(x+w)+' '+F(yb-h*.45)+' L'+F(x+w*1.5)+' '+F(yb)+' Z ';x+=w*(.7+rnd())}return d}
+  /* two snowy planes, then a marked foreground with groves of firs */
+  const hero=()=>{seed=5;const fg=ridge([[-60,138],[90,128],[330,120],[600,132],[860,118],[1100,130],[1260,126]],.08,4);
+    const gr=fg.filter((q,i)=>i%2==0&&rnd()<.55).map(q=>firs(q[0],q[0]+18+rnd()*40,q[1]+3,12,30)).join('');
+    return '<defs><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+      layer(0,[[60,52],[250,18],[430,60],[620,6],[800,44],[990,24],[1170,58]],96,18,.16,1)+
+      layer(1,[[150,74],[360,58],[540,84],[730,50],[930,78],[1110,62]],122,45,.14,.8)+
+      '<g class="px2"><path d="'+path(fg)+'" style="fill:var(--bg)"/><path d="'+gr+'" style="fill:var(--bg)"/></g>'};
+  const foot=()=>{seed=21;const p=ridge([[-60,70],[110,24],[260,56],[400,10],[560,50],[720,18],[880,54],[1030,14],[1170,46],[1260,60]],.15,4),
+    g=ridge([[-60,104],[200,94],[460,102],[720,90],[980,100],[1260,94]],.06,4),gr=g.filter((q,i)=>i%2==0&&rnd()<.6).map(q=>firs(q[0],q[0]+20+rnd()*50,q[1]+3,10,26)).join('');
+    return '<path d="'+path(p,140)+'" fill="rgba(255,255,255,.05)"/><path d="'+path(g,140)+' '+gr+'" fill="rgba(255,255,255,.07)"/>'};
+  return {hero,foot}})();
+function drawChain(){const h=$('chain');if(h&&!h.firstChild){h.innerHTML=MNT.hero();parallax()}const f=$('fmnt');if(f&&!f.firstChild)f.innerHTML=MNT.foot()}
 /* parallax: far ridges lag behind while the hero scrolls away */
 let pxT=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function parallax(){if(RM.matches)return;const h=$('chain');if(!h)return;const y=Math.min(Math.max(scrollY,0),900);
   /* far layers slide sideways and sink slower than the near ones: depth while the hero scrolls away */
-  [[-.16,.12],[.11,.085],[-.07,.055],[.04,.03]].forEach(([vx,vy],k)=>{const p=h.querySelector('.px'+k);if(p)p.style.transform='translate('+(y*vx).toFixed(1)+'px,'+Math.min(y*vy,60).toFixed(1)+'px)'});
+  [[-.14,.11],[.09,.07],[-.035,.03]].forEach(([vx,vy],k)=>{const p=h.querySelector('.px'+k);if(p)p.style.transform='translate('+(y*vx).toFixed(1)+'px,'+Math.min(y*vy,60).toFixed(1)+'px)'});
   const fg=$('svg');if(fg){const sun=fg.querySelector('circle');if(sun)sun.style.transform='translateY('+(y*.06).toFixed(1)+'px)'}}
 addEventListener('scroll',()=>{if(!pxT)pxT=requestAnimationFrame(()=>{pxT=0;parallax()})},{passive:true});
 addEventListener('resize',()=>{clearTimeout(window.__rp);window.__rp=setTimeout(renderPre,150)});
