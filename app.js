@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.1.4',VDATE='2026-12-14';
+const VERSION='1.1.5',VDATE='2026-12-14';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -183,12 +183,16 @@ const LIVE_URLS=['https://raw.githubusercontent.com/MaximeCulea/ou-skier-ce-week
 (async()=>{for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(j&&j.stations){LIVE=j.stations;LIVE_AT=j.generated||null;if(WX)render();else tick();return}}catch(e){}}})();
 function liveFor(id){const l=LIVE[id];if(!l||!LIVE_AT)return null;const g=Date.now()-new Date(LIVE_AT),a=Date.now()-new Date(l.at);return g<26*36e5&&a<30*36e5?l:null}
 const hhmm=s=>new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-/* lifts open now, or the opening hours when the domain is closed */
-function liveNow(l,pre){const hm2=s=>s.replace(/^0/,'').replace(':',' h '),now=new Date(),cur=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),H=l.hours;
+/* lifts open now, or the opening hours when the domain is closed.
+   The count is shown only if the bulletin was read today during the opening hours: a night reading says 0 open. */
+function liveNow(l,pre){const hm2=s=>s.replace(/^0/,'').replace(':',' h '),p2=n=>String(n).padStart(2,'0'),hhmm=d=>p2(d.getHours())+':'+p2(d.getMinutes()),
+    now=new Date(),cur=hhmm(now),H=l.hours,at=l.at?new Date(l.at):null,atToday=at&&ymd(at)===TODAY,atH=at?hhmm(at):'';
   const cnt=l.lifts?l.lifts.open+'/'+l.lifts.total+' remontées':l.slopes?l.slopes.open+'/'+l.slopes.total+' pistes':'';
   if(H&&cur<H.from)return 'Ouvre à '+hm2(H.from)+' · jusqu’à '+hm2(H.to);
   if(H&&cur>=H.to)return 'Fermé · '+hm2(H.from)+' – '+hm2(H.to);
-  return cnt?(pre?'Aujourd’hui : ':'')+cnt+(H?' · jusqu’à '+hm2(H.to):''):''}
+  const fresh=atToday&&(!H||atH>=H.from);
+  if(H)return fresh&&cnt?(pre?'Aujourd’hui : ':'')+cnt+' · jusqu’à '+hm2(H.to):'Ouvert jusqu’à '+hm2(H.to);
+  return fresh&&cnt?(pre?'Aujourd’hui : ':'')+cnt:''}
 
 function normW(){const t=CRIT.reduce((s,[k])=>s+(+S.w[k]||0),0);
   if(!t){S.w={...DEFW};return}
@@ -665,7 +669,8 @@ function renderList(all,best){
     const tb=(k,l)=>'<button data-pan="'+k+'" data-f="'+id+'" aria-pressed="'+P[k]+'">'+l+'</button>';
     const PK=parkingOf(f),PA=passOf(f);
     const it=(x,c)=>'<span class="it'+(c?' '+c:'')+'">'+x+'</span>';
-    const meta=CL?(OC&&OC.bus?it('Bus obligatoire'):'')+(OC&&OC.note?it(esc(OC.note)):'')+(r.wet?it('pluie/neige '+esc(snowLine(r))):'')+(r.day.date<TODAY?it('sortie passée'):''):SJ?(r.wet?it('pluie/neige '+esc(snowLine(r))):'')+it(esc(f.base+' → '+f.top+' m'),'dm'):(r.drive!=null?it(esc(hm(r.drive))+' de route'+(PK?'<span class="dm"> jusqu\u2019à '+esc(PK.name.split(/[,(]/)[0].trim())+'</span>':'')+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':'')):'')+
+    const lv=L?liveNow(L,!SJ):'',LV=lv?it(esc(lv)):'';
+    const meta=CL?(OC&&OC.bus?it('Bus obligatoire'):'')+(OC&&OC.note?it(esc(OC.note)):'')+(r.wet?it('pluie/neige '+esc(snowLine(r))):'')+(r.day.date<TODAY?it('sortie passée'):'')+LV:SJ?(r.wet?it('pluie/neige '+esc(snowLine(r))):'')+LV+it(esc(f.base+' → '+f.top+' m'),'dm'):(r.drive!=null?it(esc(hm(r.drive))+' de route'+(PK?'<span class="dm"> jusqu\u2019à '+esc(PK.name.split(/[,(]/)[0].trim())+'</span>':'')+(r.pen>0.5?' (−'+r0(r.pen)+' pts)':'')):'')+LV+
       it(esc(f.base+' → '+f.top+' m'),'dm')+(PA?it('forfait '+esc(euro(PA.day))+(PA.season!=='2026-2027'?' ('+esc(PA.season)+')':''),'dm'):'')+(r.wet?it('pluie/neige '+esc(snowLine(r)),'dm'):'');
     const kp=(l,v,bad,tip,x)=>'<span'+(bad?' class="bad"':'')+' title="'+esc(tip)+'"><small>'+l+'</small><b>'+v+'</b>'+(x?'<small>'+x+'</small>':'')+'</span>';
     const kpi='<div class="kpi">'+kp('Soleil',dec(r.t.sunH)+' h',false,'Heures de soleil au sommet, de 9 h à 16 h')+kp('Rafales',r0(r.t.gust)+' km/h',r.windF<1,'Rafales max au sommet (ta limite : '+S.g.gust+' km/h)')+
@@ -675,7 +680,7 @@ function renderList(all,best){
       '<div class="hd" role="button" tabindex="0" aria-expanded="'+open+'" data-toggle="'+id+'">'+
         '<span class="n">'+(SJ?'':(i+1))+'</span>'+
         '<div class="mid"><h3>'+(SJ?'':'<span class="ni">'+(i+1)+'.</span>')+esc(TR?r.day.label+' '+r.day.D.getDate()+' '+r.day.D.toLocaleDateString('fr-FR',{month:'long'}):f.name)+(key===topK?'<span class="tag best">'+(CL?'Meilleure sortie':'Meilleur jour')+'</span>':'')+(tg.length?'<span class="tags">'+tg.map(([c,t])=>'<span class="tag '+c+'">'+esc(t)+'</span>').join('')+'</span>':'')+'</h3>'+
-          '<span class="alt">'+meta+(L&&liveNow(L,!SJ)?it(esc(liveNow(L,!SJ))):'')+(TR&&i>0?'':'<a href="#" class="more" data-info="'+id+'" aria-expanded="'+P.info+'">'+(P.info?'− d’infos pratiques':'+ d’infos pratiques')+'</a>')+'</span></div>'+
+          '<span class="alt">'+meta+(TR&&i>0?'':'<a href="#" class="more" data-info="'+id+'" aria-expanded="'+P.info+'">'+(P.info?'− d’infos pratiques':'+ d’infos pratiques')+'</a>')+'</span></div>'+
         '<span class="scr"><b>'+r0(r.total)+'</b><span>'+(CL?esc(r.day.label.slice(0,3)+'. '+MON(r.day.D)):TR?'':esc(r.day.label))+'</span></span>'+
         '<span class="chev" aria-hidden="true"></span>'+
         kpi+'<span class="gauge"><i class="'+gc+'" style="width:'+clamp(r.total)+'%"></i></span>'+

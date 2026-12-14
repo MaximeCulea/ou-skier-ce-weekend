@@ -4,6 +4,14 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.5 · 2026-12-14
+
+**Remontées ouvertes fiables**
+
+- Le nombre de remontées ouvertes ne s’affiche que si le bulletin a été relevé aujourd’hui, pendant les horaires d’ouverture ; sinon « Ouvert jusqu’à … ». Un relevé de la nuit affichait 0 remontée ouverte en pleine journée.
+- Les bulletins des pistes sont relevés toutes les heures de 7 h à 17 h.
+- Sur mobile, plus de « · » isolé en tête de ligne sous le nom du jour.
+
 ## 1.1.4 · 2026-12-14
 
 **Tuiles plus sobres, brouillard et horaires**

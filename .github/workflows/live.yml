@@ -2,12 +2,11 @@ name: Relevé des bulletins des pistes
 
 on:
   schedule:
-    # Heures en UTC (Paris en hiver = UTC+1).
-    # Tous les jours 7 h (neige de la nuit, damage) et 13 h (point de mi-journée) : utile aussi en séjour.
-    # Jeudi 19 h et du vendredi au dimanche 9 h et 19 h en plus, pour préparer le week-end.
-    - cron: "0 6,12 * * *"        # tous les jours : 7 h et 13 h
-    - cron: "0 18 * * 4"          # jeudi : 19 h
-    - cron: "0 8,18 * * 5,6,0"    # vendredi au dimanche : 9 h et 19 h
+    # Heures en UTC (Paris en hiver = UTC+1). GitHub retarde ou saute souvent les tâches planifiées,
+    # d'où un relevé toutes les heures de 7 h à 17 h (heure de Paris), à la minute 17 (moins chargée que :00),
+    # plus un relevé du soir du jeudi au dimanche pour préparer le lendemain.
+    - cron: "17 6-16 * * *"       # tous les jours, 7 h 17 à 17 h 17
+    - cron: "47 18 * * 4,5,6,0"   # jeudi au dimanche : 19 h 47
   workflow_dispatch:
   push:
     branches: [main]

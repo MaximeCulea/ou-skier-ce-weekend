@@ -48,7 +48,7 @@ scripts/build_pages.py       Génère guides/ et nouveautes/ depuis docs/*.md et
 | Adresse | API Adresse (data.gouv.fr), Nominatim (OpenStreetMap) | Autocomplétion et géolocalisation inverse. |
 | Trajets | OSRM (serveur public) | Sans trafic ni conditions hivernales. |
 | Liens pratiques, forfaits, parkings | `data/stations.json` | Vérifiés à la main (sites officiels, offices de tourisme, guides cités dans `src`). Coordonnées des parkings : OpenStreetMap ou pointées par Maxime. |
-| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : tous les jours à 7 h et 13 h, plus le jeudi à 19 h et du vendredi au dimanche à 9 h et 19 h. Lançable à la main par le propriétaire du dépôt uniquement (onglet Actions). |
+| Ouverture et neige mesurée | Branche `live-data`, fichier `live.json` | Relevé des bulletins des pistes par `.github/workflows/live.yml` : toutes les heures de 7 h 17 à 17 h 17, plus 19 h 47 du jeudi au dimanche (GitHub retarde ou saute des tâches planifiées). Le nombre de remontées n’est affiché que si le relevé date d’aujourd’hui, pendant les horaires d’ouverture. |
 
 ## Relevé des bulletins des pistes
 
