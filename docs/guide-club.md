@@ -42,13 +42,13 @@ Les prochaines sorties avec leur note, plus les deux dernières pour comparer. L
 
 ## 6/14 · Le détail station
 
-Touche la tuile pour la météo heure par heure, au sommet et en bas : température, ressenti, vent, soleil et neige.
+La météo heure par heure, au sommet et en bas. Soleil : minutes de soleil dans l’heure. Ressenti : la température perçue avec le vent. Visibilité en rouge sous 1 km (brouillard). Journée : de 9 h à 16 h, températures mini et maxi sur 24 h. Rafales en rouge au-dessus de ta limite.
 
 <img src="img/club-06.jpg" alt="Le détail station" width="300">
 
 ## 7/14 · Le détail de la note
 
-Les points gagnés sur chaque critère, puis les malus (rafales, neige, route) : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.
+Chaque critère rapporte au plus les points que tu lui as donnés, puis les malus (rafales, neige, route) sont retirés : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.
 
 <img src="img/club-07.jpg" alt="Le détail de la note" width="300">
 

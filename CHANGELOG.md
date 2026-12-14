@@ -4,6 +4,15 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.4 · 2026-12-14
+
+**Tuiles plus sobres, brouillard et horaires**
+
+- Nouvelle étiquette « Brouillard probable » ou « Jour blanc probable » quand la visibilité prévue passe sous 1 km, qui fait aussi baisser la note ; la visibilité heure par heure remplace les nuages dans le détail station.
+- Remontées ouvertes avec l’heure de fermeture ; hors horaires, l’heure d’ouverture et de fermeture à la place du compte.
+- La limite pluie-neige ne s’affiche que les jours où il tombe quelque chose.
+- Moins de doublons : plus de pastille verte, plus de jour répété ni de phrases d’explication dans les détails (elles sont dans la visite guidée), étiquettes de vent et de neige sans les chiffres déjà affichés. Le nom du jour n’est plus décalé.
+
 ## 1.1.3 · 2026-12-11
 
 **Montagnes entières, guides et nouveautés sur le site**

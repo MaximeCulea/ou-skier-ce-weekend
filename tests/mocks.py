@@ -19,8 +19,10 @@ def fc(route):
             for k in range(24*(len(days)-3),24*(len(days)-3)+10): sf[k]=1.5   # ~15 cm the night before the second-to-last day
         h={'time':times,'temperature_2m':[base_t+3*math.sin(k/24*6.28) for k in range(N)],'apparent_temperature':[base_t-6+3*math.sin(k/24*6.28) for k in range(N)],'cloud_cover':cl,
            'wind_speed_10m':[10+el/200 for _ in times],'wind_gusts_10m':[20+el/80+random.random()*20 for _ in times],
-           'precipitation':[0]*N,'sunshine_duration':[3600*(1-c/100) if 8<=k%24<=16 else 0 for k,c in enumerate(cl)],
-           'snow_depth':[0.2+el/4000]*N,'freezing_level_height':[1800]*N,'snowfall':sf}
+           'precipitation':[x*1.0 for x in sf],'sunshine_duration':[3600*(1-c/100) if 8<=k%24<=16 else 0 for k,c in enumerate(cl)],
+           'snow_depth':[0.2+el/4000]*N,'freezing_level_height':[1800]*N,'snowfall':sf,
+           # fog on the last day of the range, 8 h–17 h: shows the visibility tag in tests
+           'visibility':[300 if k>=24*(len(days)-1) and 8<=k%24<=17 else 30000 for k in range(N)]}
         dly={'time':days,'temperature_2m_max':[base_t+3-(j%2) for j in range(len(days))],'temperature_2m_min':[base_t-3-(j%2) for j in range(len(days))],'snowfall_sum':[0]*len(days),'weather_code':[1]*len(days)}
         out.append({'hourly':h,'daily':dly})
     route.fulfill(status=200,content_type='application/json',body=json.dumps(out),headers={'Access-Control-Allow-Origin':'*'})

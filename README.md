@@ -41,6 +41,8 @@ Sur les heures de ski (9 h à 16 h) :
    - Neige sous le minimum (15 cm par défaut) : jusqu'à −50 %.
 3. **Route** (week-end seulement) : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
 
+Les tuiles signalent aussi le **brouillard probable** (visibilité prévue sous 1 km), affichent la limite pluie-neige seulement quand il tombe quelque chose, et donnent les remontées ouvertes avec l'horaire du jour (ou l'heure d'ouverture et de fermeture quand le domaine est fermé).
+
 ## Pour aller plus loin
 
 - [Guides](https://maximeculea.github.io/ou-skier-ce-weekend/guides/) : la visite guidée de chaque mode, étape par étape, avec captures (sources dans `docs/`).
