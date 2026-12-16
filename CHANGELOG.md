@@ -4,6 +4,18 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.6 · 2026-12-16
+
+**Neige, sommet et réseau faible**
+
+- Nouveau repère « Dernière neige » en tête du bandeau, dans les trois modes : « ~24 cm le 11 déc. », un épisode cumulé « du 9 au 12 déc. », « Il neige » ou « Rien depuis 10 jours » (2 cm minimum par jour ; un jour sec coupe l’épisode, sauf 10 cm ou plus de chaque côté).
+- Neige fraîche plus fiable : une chute passée que la hauteur de neige du modèle ne confirme pas n’est plus comptée.
+- Quand le bulletin ne donne qu’une hauteur de neige, elle s’affiche seule (« Neige mesurée »), sans la mêler à une estimation.
+- La température du sommet tient compte des inversions (douceur en altitude au-dessus d’une vallée froide).
+- Sans réseau, la dernière météo reçue reste affichée avec son heure (« Hors connexion ») et se met à jour en arrière-plan dès que possible.
+- Séjour en cours : l’en-tête rappelle les vraies dates du séjour, le verdict compare les jours qui restent, et le dernier jour n’affiche plus « meilleur ».
+- Le dessin de la montagne n’affiche plus la limite pluie-neige quand rien ne tombe, et l’étiquette ne chevauche plus les textes.
+
 ## 1.1.5 · 2026-12-14
 
 **Remontées ouvertes fiables**

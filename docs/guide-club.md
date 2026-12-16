@@ -76,14 +76,8 @@ En haut de page, la prochaine sortie et sa note, avec bus et remarques du club. 
 
 <img src="img/club-11.jpg" alt="La prochaine sortie" width="300">
 
-## 13/14 · La semaine d’ici là
-
-Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à la sortie : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.
-
-<img src="img/club-12.jpg" alt="La semaine d’ici là" width="300">
-
 ## 14/14 · La montagne de la station
 
 Le sommet et le bas, avec température, ressenti et rafales. Les points passent au rouge quand le vent ou la neige posent problème, le pointillé marque la limite pluie-neige et le soleil se voile avec les nuages. Tu peux refaire cette visite en bas de page, dans « Visite guidée ».
 
-<img src="img/club-13.jpg" alt="La montagne de la station" width="300">
+<img src="img/club-12.jpg" alt="La montagne de la station" width="300">

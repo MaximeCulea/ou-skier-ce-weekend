@@ -108,7 +108,7 @@ Ces pastilles montrent les points gagnés ou perdus par critère d’un jour à 
 
 ## 17/18 · La semaine d’ici là
 
-Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à samedi : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.
+Sous le verdict, la dernière neige à cette station (quantité et date, ou « Il neige »), estimée par le modèle météo, d’où le ~. À 7 jours ou moins, chaque jour jusqu’à samedi : neige au sommet, températures mini et maxi en bas, limite pluie-neige quand il tombe quelque chose. Il suit la station du verdict.
 
 <img src="img/weekend-17.jpg" alt="La semaine d’ici là" width="300">
 

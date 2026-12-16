@@ -90,7 +90,7 @@ En haut de page, la note de chaque jour. Touche un jour : la montagne affiche sa
 
 ## 15/16 · La semaine d’ici là
 
-Sous le verdict, la neige tombée depuis lundi, puis chaque jour jusqu’à ton départ : neige au sommet, températures mini et maxi en bas, limite pluie-neige. Il suit la station du verdict et n’apparaît qu’à 7 jours ou moins.
+Sous le verdict, la dernière neige à cette station (quantité et date, ou « Il neige »), estimée par le modèle météo, d’où le ~. À 7 jours ou moins, chaque jour jusqu’à ton départ : neige au sommet, températures mini et maxi en bas, limite pluie-neige quand il tombe quelque chose. Il suit la station du verdict.
 
 <img src="img/sejour-14.jpg" alt="La semaine d’ici là" width="300">
 

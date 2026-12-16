@@ -17,7 +17,7 @@ En ligne : https://maximeculea.github.io/ou-skier-ce-weekend/ · version affich�
 ## Ce que montre chaque page
 
 - **Hero** : le verdict (station et jour conseillés, ou résumé du séjour, ou prochaine sortie) et la montagne de la station, avec températures, ressenti, rafales, limite pluie-neige et soleil.
-- **La semaine d’ici là** (sous le hero, titrée « D’ici samedi », « D’ici ton départ » ou « D’ici la sortie », à 7 jours ou moins de la journée de ski) : la neige tombée depuis lundi, puis chaque jour jusqu’à la veille (samedi, ton départ ou la sortie) avec la neige au sommet, les températures mini et maxi en bas et la limite pluie-neige. Le bandeau suit la station du hero ; il disparaît une fois la journée arrivée.
+- **Neige et semaine** (bandeau sous le hero, toujours visible) : la **dernière neige** à la station du hero, dans les trois modes : « ~24 cm le 11 déc. », un épisode cumulé « ~45 cm du 9 au 12 déc. », « Il neige depuis le 13 déc. » ou « Rien depuis 10 jours ». Un jour de neige compte à partir de 2 cm, un épisode réunit des jours de neige consécutifs (un jour sec le coupe, sauf s’il est tombé au moins 10 cm de chaque côté), et une chute passée ne compte que si la hauteur de neige du modèle a monté. À 7 jours ou moins de la journée de ski, le bandeau ajoute chaque jour jusqu’à la veille (« D’ici samedi », « D’ici ton départ », « D’ici la sortie ») : neige au sommet, températures mini et maxi en bas, limite pluie-neige quand il tombe quelque chose.
 - **Tuiles** : une par station (week-end) ou par jour / sortie (séjour, club). Note, soleil, rafales, température, neige bas/haut, tags (neige fraîche, rafales, pluie…). Elles se déplient sur le détail heure par heure, le détail de la note et les infos pratiques (liens officiels, forfait, parking).
 - **Réglages** : stations, départ et parkings (week-end), station et dates (séjour), 100 points de critères, limites, poids de la route.
 - **Données** (repliée par défaut) : sources, heures de mise à jour, version de l'app, explication du calcul.
@@ -42,6 +42,8 @@ Sur les heures de ski (9 h à 16 h) :
 3. **Route** (week-end seulement) : chaque demi-heure de trajet jusqu'au parking retire N points (5 par défaut), indépendamment de la météo.
 
 Les tuiles signalent aussi le **brouillard probable** (visibilité prévue sous 1 km), affichent la limite pluie-neige seulement quand il tombe quelque chose, et donnent les remontées ouvertes avec l'horaire du jour (ou l'heure d'ouverture et de fermeture quand le domaine est fermé).
+
+Sans réseau (fréquent en station), l'app affiche la dernière météo reçue avec son heure (« Hors connexion : météo de 8 h 12 ») et se met à jour dès que le réseau revient. En séjour, l'en-tête rappelle toujours les vraies dates du séjour ; le verdict compare les jours qui restent. La température du sommet tient compte des inversions (douceur en altitude au-dessus d'une vallée froide). Quand le bulletin ne donne qu'une hauteur de neige, elle s'affiche seule (« Neige mesurée »), sans la mêler à une estimation.
 
 ## Pour aller plus loin
 
