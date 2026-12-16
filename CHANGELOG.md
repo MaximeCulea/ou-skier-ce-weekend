@@ -4,6 +4,12 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.7 · 2026-12-16
+
+**Neige fraîche cohérente**
+
+- Une chute passée ne compte plus que si la hauteur de neige a monté d’au moins 40 % de cette chute : les étiquettes « Neige fraîche » et le repère « Dernière neige » disent désormais la même chose.
+
 ## 1.1.6 · 2026-12-16
 
 **Neige, sommet et réseau faible**

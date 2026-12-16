@@ -3,7 +3,7 @@
    header, hero + mountain, ridge, tiles, settings, data, guide, pre-footer, footer, tour. */
 (function(){
 /* version shown in the footer, the menu and Données; bumped on every push by scripts/release.py */
-const VERSION='1.1.6',VDATE='2026-12-16';
+const VERSION='1.1.7',VDATE='2026-12-16';
 const MODE=window.APP_MODE||'weekend',TR=MODE==='sejour',CL=MODE==='club',SJ=TR||CL;
 const BASE=new URL('.',document.currentScript.src).href,R=BASE;
 const TPL=()=>`
@@ -312,8 +312,8 @@ function point(o,date){
   const di=o.daily.time.indexOf(date),noon=h.time.indexOf(date+'T12:00');if(di<0||!idx.length)return null;
   /* fresh snow fallen before 8 am: night before 100 %, day before 70 %, two days before 40 % */
   const sf=h.snowfall||[],sd=h.snow_depth||[],i8=h.time.indexOf(date+'T08:00'),win=(a,b)=>{const i0=Math.max(0,i8-b),i1=i8-a;let s=0;for(let i=i0;i<i1;i++)s+=sf[i]||0;
-    /* past snowfall the snow depth does not confirm (rise under 1 cm) did not settle: it is not fresh snow */
-    if(sd[i0]!=null&&sd[i1]!=null&&h.time[i1]<=new Date().toISOString().slice(0,13)&&(sd[i1]-sd[i0])*100<1)return 0;return s};
+    /* past snowfall the snow depth does not confirm (rise under 40 % of it, 1 cm at least) did not settle: it is not fresh snow */
+    if(sd[i0]!=null&&sd[i1]!=null&&h.time[i1]<=new Date().toISOString().slice(0,13)&&(sd[i1]-sd[i0])*100<Math.max(1,.4*s))return 0;return s};
   const f1=i8>=0?win(0,24):0,f2=i8>=0?win(24,48):0,f3=i8>=0?win(48,72):0;
   return {tMin:o.daily.temperature_2m_min[di],tMax:o.daily.temperature_2m_max[di],tSki:avg(h.temperature_2m),fSki:h.apparent_temperature?avg(h.apparent_temperature):avg(h.temperature_2m),fMin:(o.daily.apparent_temperature_min||o.daily.temperature_2m_min)[di],fMax:(o.daily.apparent_temperature_max||o.daily.temperature_2m_max)[di],cloud:avg(h.cloud_cover),
     sunH:sum(h.sunshine_duration)/3600,gust:mx(h.wind_gusts_10m),wind:avg(h.wind_speed_10m),precip:sum(h.precipitation),
@@ -580,7 +580,7 @@ function renderHero(all,best){
 function wkDay(w,date){const t=w.top.hourly,b=w.base.daily,ix=[];t.time.forEach((x,i)=>{if(x.startsWith(date))ix.push(i)});const di=b.time.indexOf(date);
   if(ix.length<20||di<0)return null;const sn=ix.reduce((s,i)=>s+((t.snowfall||[])[i]||0),0),pr=ix.reduce((s,i)=>s+((t.precipitation||[])[i]||0),0),fl=ix.reduce((s,i)=>s+(t.freezing_level_height[i]||0),0)/ix.length;
   const sd=t.snow_depth||[],rise=sd[ix[0]]!=null&&sd[ix[ix.length-1]]!=null?(sd[ix[ix.length-1]]-sd[ix[0]])*100:null;
-  return {sn,snc:date<TODAY&&rise!=null&&rise<1?0:sn,wet:pr>=.5||sn>=1,tMin:b.temperature_2m_min[di],tMax:b.temperature_2m_max[di],L:Math.max(0,Math.round((fl-300)/100)*100)}}
+  return {sn,snc:date<TODAY&&rise!=null&&rise<Math.max(1,.4*sn)?0:sn,wet:pr>=.5||sn>=1,tMin:b.temperature_2m_min[di],tMax:b.temperature_2m_max[di],L:Math.max(0,Math.round((fl-300)/100)*100)}}
 function lastSnow(w){const days=[];for(let k=0;k<=10;k++){const s=addD(TODAY,-k),d=wkDay(w,s);if(!d)break;days.push({s,cm:d.snc})}
   if(!days.length)return null;
   const run=i=>{let j=i,t=0;while(j<days.length&&days[j].cm>=2){t+=days[j].cm;j++}return {end:j,t}};
