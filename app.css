@@ -352,3 +352,8 @@ body[data-mode=club] .wk{display:none!important}
 .doc figure{margin:12px 0 0;max-width:100%}.doc img{display:block;width:min(300px,100%);height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(13,19,33,.12)}
 .doc table{width:100%;border-collapse:collapse;margin:16px 0}.doc th,.doc td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}.doc th{color:var(--mut);font-weight:600}
 .doc code{font-size:.9em;background:var(--card);padding:1px 5px;border-radius:5px}
+/* score change since yesterday (or since the previous load today) */
+.sta .scr b .dlt{display:block;font:600 13px/1.1 Barlow,sans-serif;font-style:normal;margin-top:2px}
+.dlt.up{color:light-dark(#15803d,#4ade80)}.dlt.down{color:var(--red)}
+.ndl{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.vbef{margin:8px 0 0;font-size:14px;color:var(--mut)}

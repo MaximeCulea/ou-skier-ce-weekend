@@ -72,7 +72,7 @@ La météo heure par heure, au sommet et en bas. Soleil : minutes de soleil dans
 
 ## 11/18 · Le détail de la note
 
-Chaque critère rapporte au plus les points que tu lui as donnés, puis les malus (rafales, neige, route) sont retirés : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant.
+Chaque critère rapporte au plus les points que tu lui as donnés, puis les malus (rafales, neige, route) sont retirés : tu vois d’un coup d’œil pourquoi une station ou un jour passe devant. La flèche à côté d’une note (↑6, ↓4) dit de combien elle a bougé depuis hier, ou depuis ton passage précédent du jour si elle a bougé de 5 points ou plus ; ici, la ligne du dessous dit quels critères ont changé. Changer tes réglages remet ce suivi à zéro.
 
 <img src="img/weekend-11.jpg" alt="Le détail de la note" width="300">
 

@@ -45,6 +45,8 @@ Les tuiles signalent aussi le **brouillard probable** (visibilité prévue sous 
 
 Sans réseau (fréquent en station), l'app affiche la dernière météo reçue avec son heure (« Hors connexion : météo de 8 h 12 ») et se met à jour dès que le réseau revient. En séjour, l'en-tête rappelle toujours les vraies dates du séjour ; le verdict compare les jours qui restent. La température du sommet tient compte des inversions (douceur en altitude au-dessus d'une vallée froide). Quand le bulletin ne donne qu'une hauteur de neige, elle s'affiche seule (« Neige mesurée »), sans la mêler à une estimation.
 
+**Évolution des notes** : à côté d'une note, une flèche (↑6, ↓4) indique de combien elle a bougé depuis hier, ou depuis ton passage précédent du jour si elle a bougé de 5 points ou plus. Le détail de la note dit quels critères ont changé, et le verdict signale si la station ou le jour conseillé n'est plus celui d'hier. La flèche n'apparaît qu'à partir de 3 points ; changer tes réglages remet ce suivi à zéro. Le suivi est propre à chaque navigateur.
+
 ## Pour aller plus loin
 
 - [Guides](https://maximeculea.github.io/ou-skier-ce-weekend/guides/) : la visite guidée de chaque mode, étape par étape, avec captures (sources dans `docs/`).

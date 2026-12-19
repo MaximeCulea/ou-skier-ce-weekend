@@ -4,6 +4,15 @@ Chaque mise en ligne porte un numéro de version, affiché en bas de page, dans 
 
 Règle : `X.Y.Z` → `Z` pour une correction, une retouche ou un ajustement (le cas courant), `Y` pour une vraie nouvelle fonctionnalité, `X` pour un changement de fond. Publier avec `python3 scripts/release.py patch|minor|major "Titre" "Point" …`.
 
+## 1.1.8 · 2026-12-19
+
+**Évolution des notes**
+
+- Une flèche à côté de la note (↑6, ↓4) indique de combien elle a bougé depuis hier, ou depuis ton passage précédent du jour si elle a bougé de 5 points ou plus ; rien sous 3 points.
+- Le détail de la note dit quels critères ont changé (« Hier 31 → 37 : soleil +5 »).
+- Le verdict signale quand la station ou le jour conseillé n’est plus celui d’hier.
+- Changer tes réglages remet ce suivi à zéro, pour ne montrer que les changements de météo.
+
 ## 1.1.7 · 2026-12-16
 
 **Neige fraîche cohérente**
